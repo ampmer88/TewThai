@@ -1,0 +1,49 @@
+// Lesson 4: ไม่เข้าใจ พูดช้าๆ ได้ไหม (survival phrases when you miss what they said) — Unit 1 closer
+(function(){
+const PH=[
+ {th:'ไม่เข้าใจ#',ro:'mâi kâo-jai #',en:"I don't understand.",t:'gen'},
+ {th:'พูดช้าๆ ได้ไหม#',ro:'pûut cháa-cháa dâi-mǎi #',en:'Can you speak slowly?',t:'pol'},
+ {th:'พูดอีกครั้งได้ไหม#',ro:'pûut ìik kráng dâi-mǎi #',en:'Can you say that again?',t:'pol'},
+ {th:'พูดภาษาอังกฤษได้ไหม#',ro:'pûut paa-sǎa ang-grìt dâi-mǎi #',en:'Can you speak English?',t:'pol'},
+ {th:'ขอโทษ ฟังไม่ทัน#',ro:'kɔ̌ɔ-tôot fang mâi tan #',en:"Sorry, I couldn't keep up.",t:'pol'},
+ {th:'...ภาษาไทยเรียกว่าอะไร#',ro:'... paa-sǎa tai rîak wâa a-rai #',en:'What do you call ... in Thai?',t:'gen'},
+ {th:'เขียนให้ดูได้ไหม#',ro:'kǐan hâi duu dâi-mǎi #',en:'Can you write it down for me?',t:'pol'},
+ {th:'เข้าใจแล้ว#',ro:'kâo-jai lɛ́ɛo #',en:'Now I understand.',t:'gen'},
+ {th:'รู้คำนี้#',ro:'rúu kam níi #',en:'I know this word.',t:'gen'},
+ {th:'ไม่รู้คำนี้#',ro:'mâi rúu kam níi #',en:"I don't know this word.",t:'gen'}];
+const cfg={
+ t:['บท 4 ไม่เข้าใจ พูดช้าๆ ได้ไหม','Lesson 4: I don\'t understand, can you repeat?'],
+ s:['ยูนิต 1 ทักทาย · บทปิดยูนิต · ประมาณ 15 นาที · 10 วลี','Unit 1 Greetings · unit closer · about 15 min · 10 phrases'],
+ PH,
+ RP:[
+  {v:'เอ่อ... แล้วก็... จานนี้ใส่พริกเยอะหน่อยนะคะ อ้อ แล้วก็...',vr:'ə̀ə... lɛ́ɛo-gɔ̂ ... jaan-níi sài prík yə́ mâak ná ká',ve:'(speaks fast, half to herself)',me:"Sorry, I didn't catch that.",
+   o:[['ขอโทษ ฟังไม่ทัน#','kɔ̌ɔ-tôot fang mâi tan #',1,'ถูกต้อง เริ่มจากขอโทษก่อน','Right — open with a polite apology.'],
+      ['รู้คำนี้#','rúu kam níi #',0,'ยังไม่ได้บอกว่าฟังไม่ทัน','Does not say you missed it yet.']]},
+  {v:'อ๋อ ได้ค่ะ พูดช้าๆ นะคะ',vr:'ɔ̌ɔ dâi kâ, pûut cháa-cháa ná ká',ve:"Oh okay, I'll speak slowly.",me:'Can you say that again, please?',
+   o:[['พูดอีกครั้งได้ไหม#','pûut ìik kráng dâi-mǎi #',1,'ถูกต้อง','Correct.'],
+      ['เขียนให้ดูได้ไหม#','kǐan hâi duu dâi-mǎi #',1,'ก็ได้ ถ้าอยากเห็นตัวหนังสือแทน','Also fine, if you'+"'"+'d rather see it written.']]},
+  {v:'แม่บ้านพูดชื่ออาหารไทยคำหนึ่งที่คุณไม่รู้จัก',vr:'(she says a Thai food word you don\'t know)',ve:'(she says a Thai food word you don\'t know)',me:'What do you call this in Thai?',
+   o:[['...ภาษาไทยเรียกว่าอะไร#','... paa-sǎa tai rîak wâa a-rai #',1,'ถูกต้อง ใช้ถามชื่อสิ่งของได้ทุกอย่าง','Right — use this to ask the name of anything.'],
+      ['ไม่รู้คำนี้#','mâi rúu kam níi #',1,'ก็บอกได้เหมือนกัน ก่อนจะถามต่อ','Also fine, as an opener before you ask.']]},
+  {v:'(อธิบายซ้ำช้าๆ อีกครั้ง)',vr:'(explains again, slowly)',ve:'(explains again, slowly)',me:'Ah, now I understand.',
+   o:[['เข้าใจแล้ว#','kâo-jai lɛ́ɛo #',1,'ถูกต้อง ปิดจบได้ดี','Correct — nice way to close the loop.'],
+      ['ไม่เข้าใจ#','mâi kâo-jai #',0,'ตรงข้ามกับสิ่งที่เกิดขึ้นจริง','The opposite of what just happened.']]},
+  {v:'เข้าใจละเนอะ เก่งนะคะ',vr:'kâo-jai lá nə́ gèng ná ká',ve:'You got it — well done!',me:'Thank you.',
+   o:[['ขอบคุณ#','kɔ̀ɔp-kun #',1,'ปิดบทสนทนาแบบสุภาพ','A polite close.'],
+      ['ไม่รู้คำนี้#','mâi rúu kam níi #',0,'ไม่เกี่ยวกับสิ่งที่เพิ่งพูด','Unrelated to what was just said.']]}],
+ otherTh:'แม่บ้าน', otherEn:'Housekeeper',
+ soundPair:{a:{th:'ช้า',ro:'cháa',en:'slow — high tone'},b:{th:'ชา',ro:'chaa',en:'tea — mid tone'},
+  titleTh:'ช้า หรือ ชา?',titleEn:'cháa or chaa?',shortEn:'cháa / chaa',
+  introTh:'คำเดียวกันเกือบหมด ต่างแค่วรรณยุกต์',introEn:'Almost the same word — only the tone differs.'},
+ speakIdx:[0,1,2],
+ real:[
+  {th:'พูดไรอ่ะ ไม่ทันเลย',ro:'pûut rai à mâi tan ləəi',en:'what did you say, I totally missed it (very casual)',t:'cas'},
+  {th:'เดี๋ยวๆ พูดอีกทีสิ',ro:'dǐao-dǐao pûut ìik tii sì',en:'wait wait, say it again (casual, to friends)',t:'cas'}],
+ doneTh:'จบยูนิต 1!',doneEn:'Unit 1 complete!',
+ doneSubTh:'คุณรับมือกับตอนฟังไม่ทันได้แล้ว นี่คือทักษะที่ใช้ได้ทุกบทต่อจากนี้',doneSubEn:'You can now handle not catching what someone said — useful in every lesson from here on.',
+ nextTh:'ยูนิตหน้า: ตัวเลข เวลา และนัดหมาย',nextEn:'Next unit: numbers, time, and making plans.'
+};
+cfg.makeViews=App=>window.TEWTHAI_MAKE_STANDARD_LESSON(App,cfg);
+window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
+window.TEWTHAI_LESSONS[4]=Object.assign({steps:window.TEWTHAI_STANDARD_STEPS},cfg);
+})();

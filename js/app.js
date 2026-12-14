@@ -66,7 +66,7 @@ document.addEventListener('click',e=>{
  if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-lang'){S.en=!S.en;return render()}
  if(b.dataset.say)return say(b.dataset.say,b);
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
- if(b.id==='pairplay'){S.pair.cur=Math.random()<.5?'ไก่':'ไข่';$('pairfb').textContent='';document.querySelectorAll('[data-pair]').forEach(x=>x.className='opt');return say(S.pair.cur,b)}
+ if(b.id==='pairplay'){const SP=data().soundPair;if(!SP)return;S.pair.cur=Math.random()<.5?SP.a.th:SP.b.th;$('pairfb').textContent='';document.querySelectorAll('[data-pair]').forEach(x=>x.className='opt');return say(S.pair.cur,b)}
  if(b.dataset.pair){const p=S.pair;if(!p.cur){$('pairfb').textContent=T('กด "เริ่มฟัง" ก่อน','Tap Start first');return}
   const ok=b.dataset.pair===p.cur;p.n++;if(ok){p.ok++;S.xp+=2}const was=p.cur;p.cur=null;render();
   const fb=$('pairfb');fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก! ','Right! ')+was:T('ยังไม่ใช่ เสียงนั้นคือ ','Not quite, it was ')+was;
@@ -76,8 +76,7 @@ document.addEventListener('click',e=>{
   fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];
   if(o[2]){S.xp+=5;b.disabled=true;say(fill(o[0])).then(()=>{setTimeout(()=>{S.rp++;render()},500)})}return}
  if(b.id==='rpreset'){S.rp=0;return render()}
- if(b.dataset.pol){const fb=$('polfb');document.querySelectorAll('[data-pol]').forEach(x=>x.className='opt');const ok=b.dataset.pol!=='no';b.classList.add(ok?'ok':'no');fb.className='fb '+(ok?'good':'bad');
-  fb.textContent=b.dataset.pol==='ok'?T('ถูก "ป้า" เหมาะกับคนวัยแม่','Right: "bpâa" fits someone your mum\'s age'):b.dataset.pol==='ok2'?T('ได้ "พี่" ฟังดูเป็นมิตรและไม่ทำให้รู้สึกแก่ หลายคนชอบ','Also fine: "pîi" is friendly and flattering'):T('ระวัง "แก" ใช้กับเพื่อนสนิท ถ้าพูดกับคนแปลกหน้าจะฟังหยาบ','Careful: "gɛɛ" is for close friends; rude to a stranger');if(ok)S.xp+=3;return}
+ if(b.dataset.pol!==undefined){const RQ=data().realQuiz;if(!RQ)return;const o=RQ.opts[+b.dataset.pol];const fb=$('polfb');document.querySelectorAll('[data-pol]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];if(o[2])S.xp+=3;return}
  if(b.dataset.mic&&dict){const PH=data().PH;const i=+b.dataset.mic,h=$('h'+i),target=fill(PH[i].th);let txt='';h.textContent=T('กำลังฟัง...','Listening...');
   dict.start().catch(()=>{h.textContent=T('เปิดไมค์ไม่ได้','Mic unavailable')});
   const off=dict.onFinal(({text})=>{txt+=text;});

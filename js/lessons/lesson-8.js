@@ -74,7 +74,7 @@ function views(App){
   <div class="real"><div class="th">กะเพราหมูไข่ดาวจานนึง${P()}</div><div class="ro">gà-prao mǔu kài-daao jaan-nʉng ${PR()}</div><div class="en">${T('"จานนึง" คือ "หนึ่งจาน" แบบพูดเร็ว และตัดคำว่า "ผัด" กับ "เอา" ทิ้ง','"jaan-nʉng" is a fast "one plate"; "pàt" and "ao" get dropped.')}</div>${tag('gen')}</div>
   <div class="real"><div class="th">ป้า เอากะเพราไก่ไม่เผ็ด</div><div class="ro">bpâa, ao gà-prao gài mâi pèt</div><div class="en">${T('เรียกแม่ค้าวัยแม่ว่า "ป้า" เรียกคนวัยใกล้กันว่า "พี่"','Call an older vendor "bpâa" (auntie); someone near your age "pîi".')}</div>${tag('cas')}</div>
   <h3 style="margin-top:18px">${T('ทดสอบ: คนขายอายุราวแม่คุณ ควรเรียกว่าอะไร','Quick check: the vendor is your mum\'s age. What do you call her?')}</h3>
-  <div class="big"><button class="opt" data-pol="ok"><div class="th">ป้า</div><div class="ro">bpâa</div></button><button class="opt" data-pol="ok2"><div class="th">พี่</div><div class="ro">pîi</div></button><button class="opt" data-pol="no"><div class="th">แก</div><div class="ro">gɛɛ</div>${tag('warn')}</button></div><div class="fb" id="polfb"></div>`,
+  <div class="big"><button class="opt" data-pol="0"><div class="th">ป้า</div><div class="ro">bpâa</div></button><button class="opt" data-pol="1"><div class="th">พี่</div><div class="ro">pîi</div></button><button class="opt" data-pol="2"><div class="th">แก</div><div class="ro">gɛɛ</div>${tag('warn')}</button></div><div class="fb" id="polfb"></div>`,
  ()=>`<h2>${T('จบบท 8','Lesson 8 done')}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">12</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div><div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยก ไก่/ไข่','gài / kài')}</div></div></div>
   <p class="lead">${T('พรุ่งนี้แอปจะเรียกวลีที่ยังไม่แม่นมาทบทวนก่อน แล้วไปต่อบท 9 "เผ็ดไหม แพ้อะไร"','Tomorrow, review comes first, then Lesson 9: "Spicy? Any allergies?"')}</p>`];
 }
@@ -83,6 +83,11 @@ window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
 window.TEWTHAI_LESSONS[8]={
  t:['บท 8 สั่งที่ร้านตามสั่ง','Lesson 8: Ordering at a food stall'],
  s:['ยูนิต 3 อาหาร · ประมาณ 15 นาที · 12 วลี','Unit 3 Food · about 15 min · 12 phrases'],
- steps:STEPS, makeViews:views, PH, RP, MENU
+ steps:STEPS, makeViews:views, PH, RP, MENU,
+ soundPair:{a:{th:'ไก่',ro:'gài',en:'chicken'},b:{th:'ไข่',ro:'kài',en:'egg'}},
+ realQuiz:{opts:[
+  ['ป้า','bpâa',1,'ถูก "ป้า" เหมาะกับคนวัยแม่','Right: "bpâa" fits someone your mum\'s age'],
+  ['พี่','pîi',1,'ได้ "พี่" ฟังดูเป็นมิตรและไม่ทำให้รู้สึกแก่ หลายคนชอบ','Also fine: "pîi" is friendly and flattering'],
+  ['แก','gɛɛ',0,'ระวัง "แก" ใช้กับเพื่อนสนิท ถ้าพูดกับคนแปลกหน้าจะฟังหยาบ','Careful: "gɛɛ" is for close friends; rude to a stranger']]}
 };
 })();

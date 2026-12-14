@@ -1,0 +1,49 @@
+// Lesson 7: ชอบ อยาก ไม่เอา (likes, wants, polite refusals) — Unit 2 closer
+(function(){
+const PH=[
+ {th:'ชอบ#',ro:'chɔ̂ɔp',en:'I like it.',t:'gen'},
+ {th:'ไม่ชอบ#',ro:'mâi chɔ̂ɔp',en:"I don't like it.",t:'gen'},
+ {th:'อยากไป#',ro:'yàak bpai',en:'I want to go.',t:'gen'},
+ {th:'อยากกิน#',ro:'yàak gin',en:'I want to eat.',t:'gen'},
+ {th:'ไม่เอา ขอบคุณ#',ro:'mâi ao, kɔ̀ɔp-kun #',en:'No thanks.',t:'pol'},
+ {th:'เอา#',ro:'ao',en:"I'll take it. / Yes please.",t:'gen'},
+ {th:'สนใจ#',ro:'sǒn-jai',en:"I'm interested.",t:'gen'},
+ {th:'ไม่สนใจเท่าไหร่#',ro:'mâi sǒn-jai tâo-rài #',en:"I'm not that interested.",t:'gen'},
+ {th:'แล้วแต่คุณ#',ro:'lɛ́ɛo-dtɛ̀ɛ kun #',en:"It's up to you.",t:'gen'},
+ {th:'ไปเที่ยวด้วยกันไหม#',ro:'bpai tîao dûai-gan mǎi #',en:'Want to go hang out together?',t:'gen'}];
+const cfg={
+ t:['บท 7 ชอบ อยาก ไม่เอา','Lesson 7: Likes, wants, no thanks'],
+ s:['ยูนิต 2 ชีวิตประจำวัน · บทปิดยูนิต · ประมาณ 15 นาที · 10 วลี','Unit 2 Daily life · unit closer · about 15 min · 10 phrases'],
+ PH,
+ RP:[
+  {v:'เสาร์นี้ว่างไหม อยากชวนไปเที่ยวทะเล',vr:'sǎo-níi wâang-mǎi, yàak chuan bpai tîao tá-lee',ve:'Free this Saturday? Want to invite you to the beach.',me:'I want to go!',
+   o:[['อยากไป#','yàak bpai',1,'ถูกต้อง ตอบรับด้วยความอยาก','Right — confirm with "want to".'],
+      ['ไม่สนใจเท่าไหร่#','mâi sǒn-jai tâo-rài #',0,'นี่คือการปฏิเสธ ไม่ตรงกับสิ่งที่จะตอบ','This is a decline, not what we want here.']]},
+  {v:'ชอบทะเลไหม',vr:'chɔ̂ɔp tá-lee mǎi',ve:'Do you like the beach?',me:'I like it.',
+   o:[['ชอบ#','chɔ̂ɔp',1,'ถูกต้อง สั้นและตรงไปตรงมา','Correct — short and direct.'],
+      ['ไม่ชอบ#','mâi chɔ̂ɔp',0,'ตรงข้ามกับความรู้สึกจริง','The opposite of how you feel.']]},
+  {v:'ระหว่างทางแวะกินส้มตำกันไหม',vr:'rá-wàang taang wɛ́ dûai gin sôm-dtam gan mǎi',ve:'Want to stop for papaya salad on the way?',me:'I want to eat it.',
+   o:[['อยากกิน#','yàak gin',1,'ถูกต้อง','Correct.'],
+      ['แล้วแต่คุณ#','lɛ́ɛo-dtɛ̀ɛ kun #',1,'ก็ได้ ถ้าไม่ได้มีความเห็นชัดเจน','Also fine, if you genuinely don\'t mind.']]},
+  {v:'เผ็ดได้ไหม จะได้ใส่พริกเยอะๆ',vr:'pèt dâi-mǎi, jà-dâi sài prík yə́-yə́',ve:'Can you handle spicy? So I can add lots of chili.',me:'No thanks — not too spicy for me.',
+   o:[['ไม่เอา ขอบคุณ#','mâi ao, kɔ̀ɔp-kun #',1,'ปฏิเสธแบบสุภาพ','A polite way to decline.'],
+      ['สนใจ#','sǒn-jai',0,'ไม่เกี่ยวกับคำถามเรื่องความเผ็ด','Does not answer the spice question.']]},
+  {v:'งั้นสั่งแบบไม่เผ็ดให้ แล้วเจอกันเสาร์นี้นะ',vr:'ngán sàng bɛ̀ɛp mâi pèt hâi, lɛ́ɛo jəə gan sǎo-níi ná',ve:'Okay, I\'ll order it mild then. See you Saturday!',me:'Want to hang out together then.',
+   o:[['ไปเที่ยวด้วยกันไหม#','bpai tîao dûai-gan mǎi #',1,'เป็นการตอบรับนัดแบบอบอุ่น','A warm way to confirm the plan.'],
+      ['ไม่สนใจเท่าไหร่#','mâi sǒn-jai tâo-rài #',0,'ขัดกับสิ่งที่คุยกันมาทั้งบท','Contradicts the whole conversation so far.']]}],
+ otherTh:'เพื่อน', otherEn:'Friend',
+ soundPair:{a:{th:'ชอบ',ro:'chɔ̂ɔp',en:'to like — falling tone'},b:{th:'ชอป',ro:'chɔ́ɔp',en:'(borrowed "shop") — high tone'},
+  titleTh:'ฟังวรรณยุกต์: ชอบ',titleEn:'Listen for the tone: chɔ̂ɔp',shortEn:'chɔ̂ɔp tones',
+  introTh:'คำยืมจากอังกฤษก็มีวรรณยุกต์ของตัวเองในภาษาไทย',introEn:'Even borrowed English words get their own Thai tone.'},
+ speakIdx:[0,2,4],
+ real:[
+  {th:'เอาด้วย',ro:'ao dûai',en:"I'm in! (casual way to say yes to a plan)",t:'cas'},
+  {th:'งั้นไม่เอาดีกว่า',ro:'ngán mâi ao dii-gwàa',en:"I'll pass then (softer casual decline)",t:'cas'}],
+ doneTh:'จบยูนิต 2!',doneEn:'Unit 2 complete!',
+ doneSubTh:'คุณบอกความชอบ ความต้องการ และปฏิเสธอย่างสุภาพได้แล้ว',doneSubEn:'You can now say what you like, want, and politely say no.',
+ nextTh:'ยูนิตหน้า: สั่งอาหารและร้านกาแฟ',nextEn:'Next unit: ordering food and cafés.'
+};
+cfg.makeViews=App=>window.TEWTHAI_MAKE_STANDARD_LESSON(App,cfg);
+window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
+window.TEWTHAI_LESSONS[7]=Object.assign({steps:window.TEWTHAI_STANDARD_STEPS},cfg);
+})();

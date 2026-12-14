@@ -1,0 +1,50 @@
+// Lesson 2: ฉันชื่อ... มาจาก... (name, country, asking back)
+(function(){
+const PH=[
+ {th:'ผมชื่อ...#',ro:'pǒm chʉ̂ʉ ... #',en:'My name is... (male speaker)',t:'gen'},
+ {th:'ฉันชื่อ...#',ro:'chǎn chʉ̂ʉ ... #',en:'My name is... (female speaker)',t:'gen'},
+ {th:'คุณชื่ออะไร#',ro:'kun chʉ̂ʉ a-rai #',en:"What's your name?",t:'gen'},
+ {th:'ผมมาจากอเมริกา#',ro:'pǒm maa jàak a-mee-rí-gaa #',en:'I am from America. (male)',t:'gen'},
+ {th:'ฉันมาจากอังกฤษ#',ro:'chǎn maa jàak ang-grìt #',en:'I am from England. (female)',t:'gen'},
+ {th:'คุณมาจากไหน#',ro:'kun maa jàak nǎi #',en:'Where are you from?',t:'gen'},
+ {th:'ผมอยู่ไทยหนึ่งปีแล้ว#',ro:'pǒm yùu tai nʉ̀ng bpii lɛ́ɛo #',en:'I have lived in Thailand one year. (male)',t:'gen'},
+ {th:'ยินดีที่ได้รู้จัก#',ro:'yin-dii tîi dâi rúu-jàk #',en:'Nice to meet you.',t:'pol'},
+ {th:'คุณล่ะ#',ro:'kun lâ #',en:'And you? (asking back)',t:'gen'},
+ {th:'เหมือนกัน#',ro:'mʉ̌an-gan #',en:'Same here. / Likewise.',t:'gen'},
+ {th:'พูดไทยได้นิดหน่อย#',ro:'pûut tai dâi nít-nɔ̀i #',en:'I can speak a little Thai.',t:'gen'},
+ {th:'กำลังเรียนภาษาไทย#',ro:'gam-lang rian paa-sǎa tai #',en:'I am learning Thai.',t:'gen'}];
+const RP=[
+ {v:'สวัสดีครับ คุณชื่ออะไร',vr:'sà-wàt-dii kráp, kun chʉ̂ʉ a-rai',ve:"Hi, what's your name?",me:'My name is... .',
+  o:[['ฉันชื่อ...#','chǎn chʉ̂ʉ ... #',1,'ถูกต้อง บอกชื่อตัวเอง','Right — give your name.'],
+     ['คุณล่ะ#','kun lâ #',0,'ยังไม่ได้ตอบคำถามเลย','You have not answered yet.']]},
+ {v:'มาจากไหนคะ',vr:'maa jàak nǎi ká',ve:'Where are you from?',me:'I am from England.',
+  o:[['ฉันมาจากอังกฤษ#','chǎn maa jàak ang-grìt #',1,'ถูกต้อง','Correct.'],
+     ['ผมอยู่ไทยหนึ่งปีแล้ว#','pǒm yùu tai nʉ̀ng bpii lɛ́ɛo #',0,'นี่ตอบคำถามอื่น ไม่ใช่เรื่องประเทศ','Answers a different question.']]},
+ {v:'มาไทยนานหรือยังคะ',vr:'maa tai naan rʉ̌ʉ yang ká',ve:'Have you been in Thailand long?',me:'I have been here one year.',
+  o:[['ผมอยู่ไทยหนึ่งปีแล้ว#','pǒm yùu tai nʉ̀ng bpii lɛ́ɛo #',1,'ถูกต้อง','Correct.'],
+     ['เหมือนกัน#','mʉ̌an-gan #',0,'ไม่ใช่คำตอบของคำถามนี้','Does not answer this question.']]},
+ {v:'พูดไทยเก่งจังเลยค่ะ',vr:'pûut tai gèng jang ləəi kâ',ve:'Your Thai is so good!',me:'I can speak a little.',
+  o:[['พูดไทยได้นิดหน่อย#','pûut tai dâi nít-nɔ̀i #',1,'ถูกต้อง ถ่อมตัวแบบคนไทยชอบ','Right — modest, the way Thais like.'],
+     ['คุณล่ะ#','kun lâ #',0,'นี่คือคำชม ไม่ใช่คำถามที่ต้องถามกลับ','This is a compliment, not a question to turn around.']]},
+ {v:'ยินดีที่ได้รู้จักเช่นกันค่ะ',vr:'yin-dii tîi dâi rúu-jàk chên-gan kâ',ve:'Nice to meet you too.',me:'Likewise.',
+  o:[['เหมือนกัน#','mʉ̌an-gan #',1,'จบบทสนทนาแบบเป็นมิตร','Friendly way to close the exchange.'],
+     ['ผมมาจากอเมริกา#','pǒm maa jàak a-mee-rí-gaa #',0,'พูดไปแล้วก่อนหน้านี้ ไม่ต้องซ้ำ','Already said earlier — no need to repeat.']]}];
+const cfg={
+ t:['บท 2 ฉันชื่อ... มาจาก...','Lesson 2: My name is... I am from...'],
+ s:['ยูนิต 1 ทักทาย · ประมาณ 15 นาที · 12 วลี','Unit 1 Greetings · about 15 min · 12 phrases'],
+ PH, RP, otherTh:'คนขับแท็กซี่', otherEn:'Taxi driver',
+ soundPair:{a:{th:'มา',ro:'maa',en:'to come — mid tone'},b:{th:'ม้า',ro:'máa',en:'horse — high tone'},
+  titleTh:'มา หรือ ม้า?',titleEn:'maa or máa?',shortEn:'maa / máa',
+  introTh:'วรรณยุกต์เปลี่ยนความหมายได้แม้คำสั้นๆ',introEn:'Tone alone changes the meaning, even in a short word.'},
+ speakIdx:[0,1,7],
+ real:[
+  {th:'มาจากไหนอ่ะ',ro:'maa jàak nǎi à',en:'where are you from (very casual, "à" instead of a particle)',t:'cas'},
+  {th:'เก่งมากเลย',ro:'gèng mâak ləəi',en:"you're so good at it! (common casual praise)",t:'gen'}],
+ doneTh:'แนะนำตัวสำเร็จ!',doneEn:'Introduction complete!',
+ doneSubTh:'ตอนนี้คุณแนะนำชื่อและประเทศของตัวเองได้แล้ว',doneSubEn:'You can now introduce your name and country.',
+ nextTh:'บทหน้า: บอกอาชีพและที่พัก',nextEn:'Next: talk about your job and where you live.'
+};
+cfg.makeViews=App=>window.TEWTHAI_MAKE_STANDARD_LESSON(App,cfg);
+window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
+window.TEWTHAI_LESSONS[2]=Object.assign({steps:window.TEWTHAI_STANDARD_STEPS},cfg);
+})();

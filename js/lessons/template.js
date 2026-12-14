@@ -1,0 +1,37 @@
+// Shared view-builder for "standard shape" lessons: Listen, Phrases, Sounds, Speak, Role-play, Real talk, Review.
+// A lesson module can use this instead of writing its own 7 view functions by hand.
+(function(){
+window.TEWTHAI_STANDARD_STEPS=[['ฟังก่อน','Listen'],['วลีหลัก','Phrases'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['บทสนทนา','Role-play'],['พูดจริงๆ','Real talk'],['สรุป','Review']];
+
+window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
+ const {T,fill,fillr,tag,pb,S}=App;
+ const PH=cfg.PH, RP=cfg.RP, SP=cfg.soundPair, REAL=cfg.real||[], RQ=cfg.realQuiz, SPEAK=cfg.speakIdx||[0,1,2];
+ const other=()=>T(cfg.otherTh||'คู่สนทนา',cfg.otherEn||'They');
+ return [
+  ()=>`<h2>${T('ฟังบทสนทนาทั้งหมดก่อน','Listen to the whole conversation first')}</h2>
+   <p class="lead">${T('ยังไม่ต้องเข้าใจทุกคำ ลองจับใจความ','No need to catch every word. Just get the gist.')}</p>
+   <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
+   <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${other()}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
+  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases`)}</h2><p class="lead">${T('กดฟังทีละวลี ป้ายสีบอกว่าพูดกับใครได้','Tap to hear each one. The coloured tag says who you can say it to.')}</p>
+   ${PH.map(p=>`<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}${tag(p.t)}</div><div class="ro">${fillr(p.ro)}</div><div class="en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div></div>`).join('')}
+   <p class="note">${T('ป้าย: สุภาพ = ใช้กับทุกคน · ทั่วไป = ใช้ได้ทั่วไป · กันเอง = เพื่อนหรือคนคุ้นเคย · ระวัง = อย่าใช้กับคนไม่สนิท','Tags: Polite = anyone · Everyday = fine generally · Casual = friends · Careful = not with strangers')}</p>`,
+  ()=>{if(!SP)return `<h2>${T('ทบทวนเสียง','Sound review')}</h2><p class="lead">${T('บทนี้ไม่มีคู่เสียงใหม่ ลองกลับไปฟังวลีหลักอีกรอบแทน','No new sound pair this lesson — go back and re-listen to the phrases instead.')}</p>`;
+   const p=S.pair;return `<h2>${T(SP.titleTh||`${SP.a.th} หรือ ${SP.b.th}?`,SP.titleEn||`${SP.a.en} or ${SP.b.en}?`)}</h2>
+   <p class="lead">${T(SP.introTh||'ฟังแล้วเลือกคำที่ได้ยิน',SP.introEn||'Listen and pick which one you heard.')}</p>
+   <div class="big"><button class="opt" data-pair="${SP.a.th}"><div class="th">${SP.a.th}</div><div class="ro">${SP.a.ro}</div><div class="en">${SP.a.en}</div></button><button class="opt" data-pair="${SP.b.th}"><div class="th">${SP.b.th}</div><div class="ro">${SP.b.ro}</div><div class="en">${SP.b.en}</div></button></div>
+   <div class="row"><button class="btn" id="pairplay">${p.n?T('▶ ข้อถัดไป','▶ Next sound'):T('▶ เริ่มฟัง','▶ Start')}</button><span>${T('ถูก','Correct')} ${p.ok}/${p.n}</span></div>
+   <div class="fb" id="pairfb"></div>`},
+  ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
+   ${SPEAK.map(i=>{const p=PH[i];return `<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="row"><button class="btn mic" data-mic="${i}">${T('● พูด','● Speak')}</button><span class="heard" id="h${i}"></span></div></div>`}).join('')}`,
+  ()=>{const r=RP[Math.min(S.rp,RP.length-1)];if(S.rp>=RP.length)return `<h2>${T(cfg.doneTh||'สำเร็จ!',cfg.doneEn||'Done!')}</h2><p class="lead">${T(cfg.doneSubTh||'จบบทสนทนาแล้ว',cfg.doneSubEn||'You made it through the conversation.')}</p><button class="btn sec" id="rpreset">${T('เล่นอีกครั้ง','Play again')}</button>`;
+   return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('เลือกสิ่งที่จะพูด','Choose what to say.')}</p>
+   <div class="chat"><div class="msg"><div class="who">${other()} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
+   <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
+  ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('ภาษาพูดจริงสั้นและเร็วกว่าในตำรา','Real spoken Thai is shorter and faster than the textbook.')}</p>
+   ${REAL.map(r=>`<div class="real"><div class="th">${fill(r.th)}</div><div class="ro">${fillr(r.ro)}</div><div class="en">${T(r.noteTh||r.en||'',r.noteEn||r.en||'')}</div>${tag(r.t||'cas')}</div>`).join('')}
+   ${RQ?`<h3 style="margin-top:18px">${T(RQ.qTh,RQ.qEn)}</h3><div class="big">${RQ.opts.map((o,i)=>`<button class="opt" data-pol="${i}"><div class="th">${o[0]}</div><div class="ro">${o[1]}</div>${o[2]?'':tag('warn')}</button>`).join('')}</div><div class="fb" id="polfb"></div>`:''}`,
+  ()=>`<h2>${T(`จบ${cfg.t?cfg.t[0].replace(/^บท ?\d+ ?/,''):'บทนี้'}`,`${cfg.t?cfg.t[1]:'Lesson'} done`)}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">${PH.length}</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div>${SP?`<div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยกเสียง',SP.shortEn||'sound pair')}</div></div>`:''}</div>
+   <p class="lead">${T(cfg.nextTh||'ไปต่อบทถัดไปได้เลย',cfg.nextEn||'On to the next lesson.')}</p>`
+ ];
+};
+})();
