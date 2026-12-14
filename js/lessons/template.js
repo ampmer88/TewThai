@@ -1,7 +1,7 @@
 // Shared view-builder for "standard shape" lessons: Listen, Phrases, Sounds, Speak, Role-play, Real talk, Review.
 // A lesson module can use this instead of writing its own 7 view functions by hand.
 (function(){
-window.TEWTHAI_STANDARD_STEPS=[['ฟังก่อน','Listen'],['วลีหลัก','Phrases'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['บทสนทนา','Role-play'],['พูดจริงๆ','Real talk'],['สรุป','Review']];
+window.TEWTHAI_STANDARD_STEPS=[['พูดจริง','Real talk'],['แบบสุภาพ','Polite version'],['วลีหลัก','Phrases'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['บทสนทนา','Role-play'],['สรุป','Review']];
 
 window.TEWTHAI_CASUAL_CHAT=function(App,casual,otherTh,otherEn){
  const {T,fill,fillr,pb}=App;
@@ -14,9 +14,9 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
  const {T,fill,fillr,tag,pb,S}=App;
  const PH=cfg.PH, RP=cfg.RP, SP=cfg.soundPair, REAL=cfg.real||[], RQ=cfg.realQuiz, SPEAK=cfg.speakIdx||[0,1,2];
  const other=()=>T(cfg.otherTh||'คู่สนทนา',cfg.otherEn||'They');
- return [
-  ()=>`<h2>${T('ฟังบทสนทนาทั้งหมดก่อน','Listen to the whole conversation first')}</h2>
-   <p class="lead">${T('ยังไม่ต้องเข้าใจทุกคำ ลองจับใจความ','No need to catch every word. Just get the gist.')}</p>
+ const V=[
+  ()=>`<h2>${T('แบบสุภาพ: ใช้ได้กับทุกคน','Polite version: safe with anyone')}</h2>
+   <p class="lead">${T('บทสนทนาเดียวกัน แต่พูดเต็มประโยคแบบสุภาพ ใช้กับคนแปลกหน้า ผู้ใหญ่ หรือพนักงานร้าน ถ้าไม่แน่ใจว่าจะพูดแบบไหน ใช้แบบนี้ไว้ก่อน','The same conversation in full, polite sentences. Use this with strangers, older people and staff. When in doubt, use this one.')}</p>
    <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
    <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${other()}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
   ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases`)}</h2><p class="lead">${T('กดฟังทีละวลี ป้ายสีบอกว่าพูดกับใครได้','Tap to hear each one. The coloured tag says who you can say it to.')}</p>
@@ -34,7 +34,8 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
    return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('เลือกสิ่งที่จะพูด','Choose what to say.')}</p>
    <div class="chat"><div class="msg"><div class="who">${other()} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
    <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
-  ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('บทสนทนาเดิม แต่พูดแบบที่คนไทยพูดกันจริง สั้นกว่า เร็วกว่า ตัดคำได้เยอะ','The same conversation, the way Thais really say it: shorter, faster, lots of words dropped.')}</p>
+  ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('เริ่มจากแบบที่คนไทยพูดกันจริงในชีวิตประจำวัน สั้น เร็ว ตัดคำเยอะ ฟังให้คุ้นหูก่อน ยังไม่ต้องเข้าใจทุกคำ','Start with how Thais really talk day to day: short, fast, lots of words dropped. Just let your ear get used to it — no need to catch every word.')}</p>
+   <p class="note">${T('ใช้กับเพื่อน คนคุ้นเคย หรือคนวัยใกล้กัน ขั้นถัดไปจะเป็นแบบสุภาพที่ใช้ได้กับทุกคน','Use this with friends, people you know, or people around your age. Next step: the polite version that works with anyone.')}</p>
    ${window.TEWTHAI_CASUAL_CHAT(App,cfg.casual,cfg.otherTh||'คู่สนทนา',cfg.otherEn||'They')}
    ${REAL.length?`<h3 style="margin-top:22px">${T('คำพูดจริงที่ควรรู้','Real-talk words to know')}</h3>`:''}
    ${REAL.map(r=>`<div class="real"><div class="th">${fill(r.th)}</div><div class="ro">${fillr(r.ro)}</div><div class="en">${T(r.noteTh||r.en||'',r.noteEn||r.en||'')}</div>${tag(r.t||'cas')}</div>`).join('')}
@@ -42,5 +43,6 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
   ()=>`<h2>${T(`จบ${cfg.t?cfg.t[0].replace(/^บท ?\d+ ?/,''):'บทนี้'}`,`${cfg.t?cfg.t[1]:'Lesson'} done`)}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">${PH.length}</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div>${SP?`<div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยกเสียง',SP.shortEn||'sound pair')}</div></div>`:''}</div>
    <p class="lead">${T(cfg.nextTh||'ไปต่อบทถัดไปได้เลย',cfg.nextEn||'On to the next lesson.')}</p>`
  ];
+ return [V[5],V[0],V[1],V[2],V[3],V[4],V[6]];
 };
 })();

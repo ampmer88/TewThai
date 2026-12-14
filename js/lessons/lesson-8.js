@@ -48,13 +48,13 @@ const RP=[
  {v:'หกสิบบาทค่ะ',vr:'hòk-sìp bàat kâ',ve:'Sixty baht.',me:'Thank you.',
   o:[['ขอบคุณ#','kɔ̀ɔp-kun #',1,'จบมื้อแบบสุภาพ ได้ XP เต็ม','Polite finish. Full XP.'],['เท่าไหร่#','tâo-rài #',0,'แม่ค้าเพิ่งบอกราคาไปแล้ว 60 บาท','She just told you: 60 baht.']]}];
 const CASUAL=[{"v":"เอาไรคะ","vr":"ao rai ká","ve":"What'll it be?","m":"กะเพราหมูจานนึง#","mr":"gà-prao mǔu jaan nʉng #","me":"One pork basil.","n":["แม่ค้าพูด \"เอาไร\" แทน \"รับอะไรดี\" ส่วนลูกค้าตัด \"ผัด\" และ \"เอา\" ทิ้ง","Vendors say \"ao rai\" instead of \"ráp a-rai dii\"; customers drop \"pàt\" and \"ao\"."]},{"v":"ไข่ดาวมั้ย","vr":"kài-daao mái","ve":"Fried egg?","m":"ใส่#","mr":"sài #","me":"Yes."},{"v":"เผ็ดมั้ย","vr":"pèt mái","ve":"Spicy?","m":"เผ็ดน้อย#","mr":"pèt nɔ́ɔi #","me":"Mild.","n":["\"เผ็ดน้อย\" ใช้บ่อยกว่า \"เผ็ดนิดหน่อย\"","\"pèt nɔ́ɔi\" is used more than \"pèt nít-nɔ̀i\"."]},{"v":"กินนี่หรือใส่ถุง","vr":"gin nîi rʉ̌ʉ sài tǔng","ve":"Eat here or bag it?","m":"ใส่ถุง#","mr":"sài tǔng #","me":"To go.","n":["ร้านข้างทางพูด \"ใส่ถุง\" (ถุงพลาสติก) บ่อยกว่า \"ใส่กล่อง\"","Street stalls say \"sài tǔng\" (in a bag) more than \"sài glɔ̀ng\"."]},{"v":"รอแป๊บนะ","vr":"rɔɔ bpɛ́p ná","ve":"Wait a sec.","m":"ได้#","mr":"dâi #","me":"Sure."},{"v":"ได้แล้วจ้า","vr":"dâi lɛ́ɛo jâa","ve":"Here you go!","m":"ขอบคุณ#","mr":"kɔ̀ɔp-kun #","me":"Thanks.","n":["\"จ้า\" คือหางเสียงที่แม่ค้าใช้บ่อย ฟังเป็นกันเองและอบอุ่น","\"jâa\" is a warm, friendly particle vendors use a lot."]},{"v":"หกสิบจ้า","vr":"hòk-sìp jâa","ve":"Sixty.","m":"โอนได้มั้ย#","mr":"oon dâi mái #","me":"Can I transfer?","n":["ร้านข้างทางเกือบทุกร้านมี QR ให้สแกนโอน","Almost every street stall has a QR code for transfers."]}];
-const STEPS=[['ฟังก่อน','Listen'],['วลีหลัก','Phrases'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['บทสนทนา','Role-play'],['พูดจริงๆ','Real talk'],['สรุป','Review']];
+const STEPS=window.TEWTHAI_STANDARD_STEPS;
 
 function views(App){
  const {T,P,PR,fill,fillr,tag,pb,w,S,$}=App;
- return [
- ()=>`<h2>${T('ฟังบทสนทนาทั้งหมดก่อน','Listen to the whole conversation first')}</h2>
-  <p class="lead">${T('ยังไม่ต้องเข้าใจทุกคำ ลองจับว่าลูกค้าสั่งอะไร','No need to catch every word. What did the customer order?')}</p>
+ const V=[
+ ()=>`<h2>${T('แบบสุภาพ: ใช้ได้กับทุกคน','Polite version: safe with anyone')}</h2>
+  <p class="lead">${T('บทสนทนาเดียวกัน แต่พูดเต็มประโยคแบบสุภาพ ใช้ได้ทุกร้าน ทุกคน ถ้าไม่แน่ใจว่าจะพูดแบบไหน ใช้แบบนี้ไว้ก่อน','The same order in full, polite sentences. Works at any shop, with anyone. When in doubt, use this one.')}</p>
   <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
   <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${T('แม่ค้า','Vendor')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases + bonus dishes`)}</h2><p class="lead">${T('กดฟังทีละวลี ป้ายสีบอกว่าพูดกับใครได้','Tap to hear each one. The coloured tag says who you can say it to.')}</p>
@@ -80,7 +80,8 @@ function views(App){
   return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('คุณคือลูกค้า เลือกสิ่งที่จะพูด','You are the customer. Choose what to say.')}</p>
   <div class="chat"><div class="msg"><div class="who">${T('แม่ค้า','Vendor')} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
   <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
- ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('บทสนทนาเดิม แต่พูดแบบที่ร้านจริง แม่ค้าพูดเร็วและสั้นกว่าในตำรามาก','The same conversation as it really sounds at a stall: much faster and shorter than the textbook.')}</p>
+ ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('เริ่มจากเสียงที่ได้ยินจริงที่ร้านตามสั่ง แม่ค้าพูดเร็วและสั้นกว่าในตำรามาก ฟังให้คุ้นหูก่อน ยังไม่ต้องเข้าใจทุกคำ ลองจับว่าลูกค้าสั่งอะไร','Start with what you actually hear at a food stall: much faster and shorter than the textbook. Just get used to it — what did the customer order?')}</p>
+  <p class="note">${T('ภาษาแบบนี้ใช้ได้ที่ร้านข้างทางทั่วไป ขั้นถัดไปจะเป็นแบบสุภาพที่ใช้ได้กับทุกคน','This style is normal at street stalls. Next step: the polite version that works with anyone.')}</p>
   ${window.TEWTHAI_CASUAL_CHAT(App,CASUAL,'แม่ค้า','Vendor')}
   <h3 style="margin-top:22px">${T('คำพูดจริงที่ควรรู้','Real-talk words to know')}</h3>
   <div class="real"><div class="th">กะเพราหมูไข่ดาวจานนึง${P()}</div><div class="ro">gà-prao mǔu kài-daao jaan-nʉng ${PR()}</div><div class="en">${T('"จานนึง" คือ "หนึ่งจาน" แบบพูดเร็ว และตัดคำว่า "ผัด" กับ "เอา" ทิ้ง','"jaan-nʉng" is a fast "one plate"; "pàt" and "ao" get dropped.')}</div>${tag('gen')}</div>
@@ -89,6 +90,7 @@ function views(App){
   <div class="big"><button class="opt" data-pol="0"><div class="th">ป้า</div><div class="ro">bpâa</div></button><button class="opt" data-pol="1"><div class="th">พี่</div><div class="ro">pîi</div></button><button class="opt" data-pol="2"><div class="th">แก</div><div class="ro">gɛɛ</div>${tag('warn')}</button></div><div class="fb" id="polfb"></div>`,
  ()=>`<h2>${T('จบบท 8','Lesson 8 done')}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">${PH.length}</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div><div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยก ไก่/ไข่','gài / kài')}</div></div></div>
   <p class="lead">${T('พรุ่งนี้แอปจะเรียกวลีที่ยังไม่แม่นมาทบทวนก่อน แล้วไปต่อบท 9 "เผ็ดไหม แพ้อะไร"','Tomorrow, review comes first, then Lesson 9: "Spicy? Any allergies?"')}</p>`];
+ return [V[5],V[0],V[1],V[2],V[3],V[4],V[6]];
 }
 
 window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
