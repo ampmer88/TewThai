@@ -1,6 +1,6 @@
 // Lesson 0: Thai sounds & our spelling (tones, vowel length, aspiration, special letters, cheat sheet)
 (function(){
-const STEPS=[['วรรณยุกต์','Tones'],['สั้น-ยาว','Long & short'],['ลมพ่น','Puff of air'],['อักษรพิเศษ','Special letters'],['ฝึก','Practice'],['ตารางเทียบ','Cheat sheet']];
+const STEPS=[['วรรณยุกต์','Tones'],['สั้น-ยาว','Long & short'],['ลมพ่น g↔k','Puff: g↔k'],['ลมพ่น dt↔t','Puff: dt↔t'],['ลมพ่น bp↔p','Puff: bp↔p'],['อักษรพิเศษ','Special letters'],['ฝึก','Practice'],['ตารางเทียบ','Cheat sheet']];
 const Q0=[
  {q:['ฟังแล้วเลือกคำที่ได้ยิน','Listen. Which one did you hear?'],o:[['ไก่','gài'],['ไข่','kài']],r:1},
  {q:['ฟังแล้วเลือกคำที่ได้ยิน','Listen. Which one did you hear?'],o:[['ข้าว','kâao'],['เข้า','kâo']],r:1},
@@ -28,16 +28,17 @@ function views(App){
   <h3 style="margin-top:18px">${T('อีก 2 เสียงที่ควรรู้ไว้ก่อน','Two more sounds to know')}</h3>
   <ul class="how"><li><b>ng ${T('ต้นคำ','at the start')}</b>: ${T('พูด singing แล้วตัด si ออก','say singing, then drop the si')} ${w('งาน','ngaan','work')}</li>
   <li><b>${T('ตัวสะกดเงียบ','Quiet endings')}</b>: ${T('k t p ท้ายคำ หยุดเสียงแต่ไม่ปล่อยลม','k, t, p at the end: stop the sound, but don\'t let the air out')} ${w('ปาก','bpàak','mouth')} ${w('รถ','rót','car')}</li></ul>`,
- ()=>`<h2>${T('ลมพ่น','The puff of air')}</h2><p class="lead">${T('ภาษาไทยมีพยัญชนะคู่ที่ออกเสียงคล้ายกันมาก ต่างกันแค่ "ลมที่พ่นออกจากปาก" ตอนเริ่มพูด ถ้าฟังไม่ออก ฟังดูเหมือนเดาสุ่มว่าใช้ตัวไหน แต่จริงๆ มีกฎชัดเจน','Thai has pairs of consonants that sound almost identical except for one thing: a small puff of air at the start. Miss it, and words can seem random — but the rule is simple once you feel it.')}</p>
+() =>`<h2>${T('ลมพ่น: g ↔ k','Puff of air: g ↔ k')}</h2><p class="lead">${T('ภาษาไทยมีพยัญชนะคู่ที่ออกเสียงคล้ายกันมาก ต่างกันแค่ "ลมที่พ่นออกจากปาก" ตอนเริ่มพูด ถ้าฟังไม่ออก ฟังดูเหมือนเดาสุ่มว่าใช้ตัวไหน แต่จริงๆ มีกฎชัดเจน','Thai has pairs of consonants that sound almost identical except for one thing: a small puff of air at the start. Miss it, and words can seem random — but the rule is simple once you feel it.')}</p>
   <p class="lead sm">${T('ลองวิธีนี้: เอากระดาษแผ่นบางๆ หรือมือ ไว้หน้าปากห่างสัก 5 ซม. แล้วพูดคำด้านล่าง','Try this: hold a thin piece of paper, or your hand, about 5cm from your mouth. Then say the words below.')}</p>
   <ul class="how"><li><b>k, t, p</b> ${T('= มีลมพ่นแรงออกมาชัดเจน กระดาษจะสะบัด เหมือน','= a strong puff of air — the paper should flutter. Like the')} <i>k, t, p</i> ${T('ในคำว่า','in')} <i>key, tea, pea</i></li><li><b>g, dt, bp</b> ${T('= แทบไม่มีลมออกมาเลย กระดาษแทบไม่ขยับ เหมือน','= almost no air — the paper barely moves. Like the')} <i>k, t, p</i> ${T('ในคำว่า','in')} <i>sky, stay, spy</i> (${T('ไม่ใช่ ก ด บ ของไทย ที่คนไทยได้ยินเป็นเสียง g, d, b ก็จริง แต่จุดสำคัญคือไม่มีลม ไม่ใช่ความ "นุ่ม" ของเสียง','not quite g, d, b — the key point is no air, not a "softer" sound')})</li></ul>
-  <h3 style="margin-top:18px">${T('g ↔ k','g ↔ k')}</h3>
   <div class="pairs">${w('ไก่','gài','chicken — no air')}${w('ไข่','kài','egg — puff of air')}</div>
-  <h3 style="margin-top:14px">${T('dt ↔ t','dt ↔ t')}</h3>
+  <p class="note">${T('g ในที่นี้ไม่ใช่ g ใน go ถ้าคุณพูดแล้วเผลอมีลมพ่นออกมาตอนพูด ไก่ คนไทยมักจะได้ยินเป็น ไข่ แทน','g here is not the English g in go. If you accidentally add a puff of air when saying gài (chicken), Thai listeners will often hear kài (egg) instead.')}</p>`,
+ ()=>`<h2>${T('ลมพ่น: dt ↔ t','Puff of air: dt ↔ t')}</h2><p class="lead">${T('ใช้วิธีเดียวกัน: กระดาษหน้าปาก ลมพ่นแรง = t สะกดด้วย t, ไม่มีลม = dt','Same test: paper in front of your mouth. A strong puff = spelled t; no puff = spelled dt.')}</p>
   <div class="pairs">${w('ตา','dtaa','eye — no air')}${w('ทา','taa','to apply — puff of air')}</div>
-  <h3 style="margin-top:14px">${T('bp ↔ p','bp ↔ p')}</h3>
+  <p class="note">${T('dt เป็นเสียงเดียว ไม่ใช่สองเสียงที่พูดต่อกัน','dt is one single sound, not two sounds said quickly together.')}</p>`,
+ ()=>`<h2>${T('ลมพ่น: bp ↔ p','Puff of air: bp ↔ p')}</h2><p class="lead">${T('อีกคู่สุดท้าย: ลองกระดาษหน้าปากแบบเดิม','One last pair: try the same paper test.')}</p>
   <div class="pairs">${w('ป่า','bpàa','forest — no air')}${w('ผ้า','pâa','cloth — puff of air')}</div>
-  <p class="note">${T('g ในที่นี้ไม่ใช่ g ใน go และ dt, bp เป็นเสียงเดียว ไม่ใช่สองเสียงที่พูดต่อกัน ถ้าคุณพูดแล้วเผลอมีลมพ่นออกมาตอนพูด ไก่ คนไทยมักจะได้ยินเป็น ไข่ แทน การแยกคู่เสียงนี้สำคัญกว่าการออกเสียงให้ตรงเป๊ะ','g here is not the English g in go, and dt/bp are single sounds, not two sounds said quickly together. If you accidentally add a puff of air when saying gài (chicken), Thai listeners will often hear kài (egg) instead. Getting this distinction right matters more than a perfect accent.')}</p>`,
+  <p class="note">${T('การแยกคู่เสียงนี้สำคัญกว่าการออกเสียงให้ตรงเป๊ะ','Getting this distinction right matters more than a perfect accent.')}</p>`,
  ()=>`<h2>${T('อักษรพิเศษ 4 ตัว','Four special letters')}</h2>
   <div class="spec">${[['ɛ','a in cat','แม่','mɛ̂ɛ','mother'],['ɔ','aw in law (British)','พ่อ','pɔ̂ɔ','father'],['ə','u in fur, without the r','เดิน','dəən','to walk'],['ʉ','say oo, but smile instead of rounding your lips','มือ','mʉʉ','hand']].map(x=>`<div class="sp"><div class="big1">${x[0]}</div><div><div class="en">${x[1]}</div>${w(x[2],x[3],x[4])}</div></div>`).join('')}</div>`,
  ()=>{const q=S.q;if(q.i>=Q0.length)return `<h2>${T('พร้อมแล้ว!','You\'re ready!')}</h2><div class="score">${q.ok}/${Q0.length}</div><p class="lead">${T('คำแรกของคุณ: ','Your first word: ')}</p>${w('สวัสดี','sà-wàt-dii','hello')}<p class="lead">${T('บทหน้า: ทักทายด้วย kráp หรือ kâ','Next lesson: say hello with kráp or kâ.')}</p><button class="btn sec" id="qreset">${T('ทำอีกครั้ง','Try again')}</button>`;
