@@ -52,9 +52,11 @@ const homeTabHTML=()=>{const nk=nextLessonKey();
   </button>`:`<p class="lead">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`}
  </section>`};
 
-const conversationsHTML=()=>`<p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ','Pick any lesson to start — no fixed order.')}</p>
- ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div><div class="lesson-grid">${u.keys.filter(k=>LES[k]).map(k=>{const l=LES[k],done=S.completedLessons.has(k);
-   return `<button class="lesson-card ${done?'done':''}" data-open-lesson="${k}"><div class="lnum">${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${done?'<div class="check">✓</div>':''}</button>`}).join('')}</div>`).join('')}`;
+const conversationsHTML=()=>{const nk=nextLessonKey();
+ return `<p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ','Pick any lesson to start — no fixed order.')}</p>
+ ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div><div class="lesson-grid">${u.keys.filter(k=>LES[k]).map(k=>{const l=LES[k],done=S.completedLessons.has(k),isNext=k===nk;
+   const badge=done?`<div class="badge badge-done">✓ ${T('เรียนจบ','Done')}</div>`:isNext?`<div class="badge badge-next">${T('ต่อไป','Next')}</div>`:'';
+   return `<button class="lesson-card ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><div class="lnum">${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${badge}</button>`}).join('')}</div>`).join('')}`};
 
 const vocabHTML=()=>`<p class="lead">${T('รวมคำศัพท์และวลีจากทุกบทที่มี กดเพื่อฟังเสียง','All words & phrases from every lesson so far. Tap to hear them.')}</p>
  ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div>

@@ -94,11 +94,14 @@ main{padding-bottom:84px}
 .unit-h .n{color:var(--mute);font-size:14px}
 .lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .lesson-card{position:relative;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px;min-height:96px;display:block}
-.lesson-card.done{border-color:var(--basil)}
+.lesson-card.done{border-color:var(--line);opacity:.62}
+.lesson-card.next{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
 .lesson-card .lnum{font-family:Mitr,sans-serif;font-size:13px;color:var(--mute)}
-.lesson-card .ltitle{font-size:17px;font-weight:600;margin:3px 0 4px;line-height:1.25}
+.lesson-card .ltitle{font-size:17px;font-weight:600;margin:3px 0 4px;line-height:1.25;padding-inline-end:70px}
 .lesson-card .lsub{font-size:13px;color:var(--mute)}
-.lesson-card .check{position:absolute;top:12px;right:12px;color:var(--basil);font-weight:700;font-size:18px}
+.badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge-done{background:var(--basil);color:#fff}
+.badge-next{background:var(--red);color:#fff}
 .gohome{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:0 14px;min-height:40px;color:#fff;font-size:14px}
 @media (prefers-reduced-motion:no-preference){.opt,.steps button,.lesson-card{transition:background .15s,border-color .15s}}
 @media(max-width:520px){.big{grid-template-columns:minmax(0,1fr)}.top .in{grid-template-columns:minmax(0,1fr)}.top svg{position:absolute;right:-24px;top:8px;width:120px;opacity:.9}}
