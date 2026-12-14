@@ -1,6 +1,6 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
-const S={view:'home',les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
+const S={view:'home',studySub:'conversations',les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4]},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7]},
@@ -52,11 +52,24 @@ const homeTabHTML=()=>{const nk=nextLessonKey();
   </button>`:`<p class="lead">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`}
  </section>`};
 
+const conversationsHTML=()=>`<p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ','Pick any lesson to start — no fixed order.')}</p>
+ ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div><div class="lesson-grid">${u.keys.filter(k=>LES[k]).map(k=>{const l=LES[k],done=S.completedLessons.has(k);
+   return `<button class="lesson-card ${done?'done':''}" data-open-lesson="${k}"><div class="lnum">${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${done?'<div class="check">✓</div>':''}</button>`}).join('')}</div>`).join('')}`;
+
+const vocabHTML=()=>`<p class="lead">${T('รวมคำศัพท์และวลีจากทุกบทที่มี กดเพื่อฟังเสียง','All words & phrases from every lesson so far. Tap to hear them.')}</p>
+ ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div>
+  ${u.keys.filter(k=>LES[k]&&LES[k].data.PH).map(k=>{const l=LES[k],ph=l.data.PH;
+    return `<h4 class="vocab-lh">${T('บท','Lesson')} ${k} · ${T(l.t[0],l.t[1])}</h4>
+     ${ph.map(p=>`<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}${tag(p.t)}</div><div class="ro">${fillr(p.ro)}</div><div class="en">${p.en}</div></div>`).join('')}`;
+  }).join('')}`).join('')}`;
+
 const studyTabHTML=()=>`<section class="card home">
  <h2>${T('บทเรียนทั้งหมด','All lessons')}</h2>
- <p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ','Pick any lesson to start — no fixed order.')}</p>
- ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div><div class="lesson-grid">${u.keys.filter(k=>LES[k]).map(k=>{const l=LES[k],done=S.completedLessons.has(k);
-   return `<button class="lesson-card ${done?'done':''}" data-open-lesson="${k}"><div class="lnum">${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${done?'<div class="check">✓</div>':''}</button>`}).join('')}</div>`).join('')}
+ <div class="subtabs" role="group" aria-label="study sections">
+  <button class="subtab" data-sub="conversations" aria-pressed="${S.studySub!=='vocabulary'}">${T('บทสนทนา','Conversations')}</button>
+  <button class="subtab" data-sub="vocabulary" aria-pressed="${S.studySub==='vocabulary'}">${T('คำศัพท์','Vocabulary')}</button>
+ </div>
+ ${S.studySub==='vocabulary'?vocabHTML():conversationsHTML()}
 </section>`;
 
 const meTabHTML=()=>`<section class="card home">
@@ -99,6 +112,7 @@ document.addEventListener('click',e=>{
 
  if(b.id==='go-home'){S.view='study';render();window.scrollTo({top:0});return}
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
+ if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;

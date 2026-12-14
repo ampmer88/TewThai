@@ -82,6 +82,10 @@ main{padding-bottom:84px}
 .settings-grp .bar{padding-bottom:0}
 .continue-card{border:2px solid var(--red);border-radius:14px;padding:16px;margin:14px 0;background:var(--tag4)}
 .continue-card .ltitle{font-size:18px;font-weight:600;margin:4px 0}
+.subtabs{display:flex;gap:8px;margin:6px 0 16px}
+.subtab{flex:1;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mute);min-height:40px}
+.subtab[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);font-weight:600}
+.vocab-lh{margin-top:16px;font-size:16px}
 .stats-row{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 20px;text-align:center;min-width:88px}
 .stat .score{font-size:30px;margin-bottom:2px}
