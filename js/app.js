@@ -41,6 +41,19 @@ const settingsHTML=()=>`<div class="bar settings-grp" role="group" aria-label="s
 
 const nextLessonKey=()=>lessonKeys.find(k=>!S.completedLessons.has(k));
 
+const pathHTML=()=>{const nk=nextLessonKey();
+ const rowH=92,nodeR=28,colL=22,colR=78;
+ const nodes=lessonKeys.map((k,i)=>({k,x:i%2===0?colL:colR,y:i*rowH+rowH/2}));
+ const totalH=lessonKeys.length*rowH;
+ const line=nodes.map((n,i)=>(i===0?'M':'L')+' '+n.x+' '+n.y).join(' ');
+ const dots=nodes.map(n=>{const done=S.completedLessons.has(n.k),isNext=n.k===nk;
+  const cls=done?'done':isNext?'next':'';
+  return `<button class="path-node ${cls}" style="left:${n.x}%;top:${n.y}px" data-open-lesson="${n.k}">${done?'✓':n.k}<span class="lbl">${T(LES[n.k].t[0].replace(/^บท ?\d+ ?/,''),LES[n.k].t[1].replace(/^Lesson \d+:? ?/,''))}</span></button>`}).join('');
+ return `<div class="path-wrap" style="height:${totalH}px">
+  <svg class="path-svg" viewBox="0 0 100 ${totalH}" preserveAspectRatio="none"><path d="${line}" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+  ${dots}
+ </div>`};
+
 const homeTabHTML=()=>{const nk=nextLessonKey();
  return `<section class="card home">
  <h2>${T('เรียนพูดไทย','Learn to speak Thai')}</h2>
@@ -50,6 +63,8 @@ const homeTabHTML=()=>{const nk=nextLessonKey();
   <button class="continue-card" data-open-lesson="${nk}" style="display:block;width:100%;text-align:start">
    <div class="lnum">${T('บท','Lesson')} ${nk}</div><div class="ltitle">${T(LES[nk].t[0],LES[nk].t[1])}</div><div class="lsub">${T(LES[nk].s[0],LES[nk].s[1])}</div>
   </button>`:`<p class="lead">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`}
+ <h3 style="margin-top:28px">${T('เส้นทางการเรียน','Your path')}</h3>
+ ${pathHTML()}
  </section>`};
 
 const conversationsHTML=()=>{const nk=nextLessonKey();
