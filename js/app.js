@@ -2,9 +2,10 @@
 (function(){
 const S={view:'home',studySub:'conversations',les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
 const UNITS=[
- {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4]},
- {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7]},
- {title:['ยูนิต 3 อาหารและการสั่ง','Unit 3 Food & ordering'],keys:[8,9,10,11]}];
+ {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
+ {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
+ {title:['ยูนิต 3 อาหารและการสั่ง','Unit 3 Food & ordering'],keys:[8,9,10,11],color:'#e08610'}];
+const LESSON_ICON={0:'🔊',1:'👋',2:'🙋',3:'💼',4:'❓',5:'🔢',6:'📅',7:'😊',8:'🍜',9:'🌶️',10:'☕',11:'🧾'};
 const P=()=>S.male?'ครับ':'ค่ะ', PR=()=>S.male?'kráp':'kâ';
 const TAGS={pol:['t1','สุภาพ','Polite'],gen:['t2','ทั่วไป','Everyday'],cas:['t3','กันเอง','Casual'],warn:['t4','ระวัง','Careful']};
 const tag=k=>`<span class="tag ${TAGS[k][0]}">${S.en?TAGS[k][2]:TAGS[k][1]}</span>`;
@@ -42,15 +43,26 @@ const settingsHTML=()=>`<div class="bar settings-grp" role="group" aria-label="s
 const nextLessonKey=()=>lessonKeys.find(k=>!S.completedLessons.has(k));
 
 const pathHTML=()=>{const nk=nextLessonKey();
- const rowH=92,nodeR=28,colL=22,colR=78;
- const nodes=lessonKeys.map((k,i)=>({k,x:i%2===0?colL:colR,y:i*rowH+rowH/2}));
- const totalH=lessonKeys.length*rowH;
- const line=nodes.map((n,i)=>(i===0?'M':'L')+' '+n.x+' '+n.y).join(' ');
- const dots=nodes.map(n=>{const done=S.completedLessons.has(n.k),isNext=n.k===nk;
+ const rowH=92,colL=22,colR=78;
+ const seq=[];
+ UNITS.forEach((u,ui)=>{
+  u.keys.filter(k=>LES[k]).forEach(k=>seq.push({type:'lesson',k,color:u.color}));
+  seq.push({type:'milestone',color:u.color,unitIdx:ui,keys:u.keys,labelTh:u.title[0].replace(/^ยูนิต \d+ /,'')+' สำเร็จ!',labelEn:'Unit '+(ui+1)+' complete!'});
+ });
+ const nodes=seq.map((n,i)=>({...n,x:i%2===0?colL:colR,y:i*rowH+rowH/2}));
+ const totalH=nodes.length*rowH;
+ const segs=nodes.slice(1).map((n,i)=>`<path d="M ${nodes[i].x} ${nodes[i].y} L ${n.x} ${n.y}" fill="none" stroke="${n.color}" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".55"/>`).join('');
+ const dots=nodes.map(n=>{
+  if(n.type==='milestone'){
+   const achieved=n.keys.every(k=>!LES[k]||S.completedLessons.has(k));
+   return `<div class="path-milestone ${achieved?'achieved':''}" style="left:${n.x}%;top:${n.y}px;${achieved?`background:${n.color};border-color:${n.color}`:''}">🏆<span class="lbl">${T(n.labelTh,n.labelEn)}</span></div>`;
+  }
+  const done=S.completedLessons.has(n.k),isNext=n.k===nk;
   const cls=done?'done':isNext?'next':'';
-  return `<button class="path-node ${cls}" style="left:${n.x}%;top:${n.y}px" data-open-lesson="${n.k}">${done?'✓':n.k}<span class="lbl">${T(LES[n.k].t[0].replace(/^บท ?\d+ ?/,''),LES[n.k].t[1].replace(/^Lesson \d+:? ?/,''))}</span></button>`}).join('');
+  const borderStyle=!done&&!isNext?`border-color:${n.color}`:'';
+  return `<button class="path-node ${cls}" style="left:${n.x}%;top:${n.y}px;${borderStyle}" data-open-lesson="${n.k}">${done?'✓':LESSON_ICON[n.k]||n.k}<span class="lbl">${T(LES[n.k].t[0].replace(/^บท ?\d+ ?/,''),LES[n.k].t[1].replace(/^Lesson \d+:? ?/,''))}</span></button>`}).join('');
  return `<div class="path-wrap" style="height:${totalH}px">
-  <svg class="path-svg" viewBox="0 0 100 ${totalH}" preserveAspectRatio="none"><path d="${line}" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+  <svg class="path-svg" viewBox="0 0 100 ${totalH}" preserveAspectRatio="none">${segs}</svg>
   ${dots}
  </div>`};
 

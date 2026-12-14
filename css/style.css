@@ -92,6 +92,10 @@ main{padding-bottom:84px}
 .path-node.done{background:var(--basil);border-color:var(--basil);color:#fff}
 .path-node.next{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 0 6px var(--tag4)}
 .path-node .lbl{position:absolute;top:100%;margin-top:6px;font-size:11px;color:var(--mute);white-space:normal;left:50%;transform:translateX(-50%);width:92px;text-align:center;line-height:1.25}
+.path-node{font-size:24px}
+.path-milestone{position:absolute;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:3px dashed var(--line);background:var(--card);display:grid;place-items:center;font-size:24px;z-index:1;color:var(--mute);opacity:.6}
+.path-milestone.achieved{border-style:solid;color:#fff;opacity:1}
+.path-milestone .lbl{position:absolute;top:100%;margin-top:6px;font-size:11px;color:var(--mute);white-space:normal;left:50%;transform:translateX(-50%);width:100px;text-align:center;line-height:1.25;font-weight:600}
 .stats-row{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 20px;text-align:center;min-width:88px}
 .stat .score{font-size:30px;margin-bottom:2px}
