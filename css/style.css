@@ -128,3 +128,8 @@ main{padding-bottom:84px}
 .side .th{font-size:17px;line-height:1.3}
 .side .ro{font-size:13px}
 .same{font-size:13px;color:var(--mute);padding:6px 0}
+.modal-bg{position:fixed;inset:0;background:rgba(20,14,10,.55);display:grid;place-items:center;padding:20px;z-index:50}
+.modal{background:var(--card);color:var(--ink);border-radius:18px;padding:22px 20px 18px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.modal h3{font-size:21px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mute)}
+.modal-acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}

@@ -135,11 +135,21 @@ const render=()=>{
 const go=i=>{S.done.add(S.step);S.step=(i+L().st.length)%L().st.length;render();window.scrollTo({top:0})};
 const norm=s=>s.replace(/\s|ครับ|ค่ะ|คะ/g,'');
 
+const openLeave=()=>{closeLeave();const m=document.createElement('div');m.className='modal-bg';m.id='leave-modal';
+ m.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="leave-h"><h3 id="leave-h">${T('ออกจากบทเรียนนี้?','Leave this lesson?')}</h3>
+  <p>${T('ความคืบหน้าในบทนี้จะหายไป ถ้ากลับมาจะต้องเริ่มบทนี้ใหม่ตั้งแต่ต้น','Your progress in this lesson will be lost. If you come back, it starts again from the beginning.')}</p>
+  <div class="modal-acts"><button class="btn sec" id="leave-stay">${T('เรียนต่อ','Keep learning')}</button><button class="btn" id="leave-go">${T('ออกจากบทเรียน','Leave lesson')}</button></div></div>`;
+ m.addEventListener('click',e=>{if(e.target===m)closeLeave()});document.body.appendChild(m);$('leave-stay').focus()};
+const closeLeave=()=>{const m=$('leave-modal');if(m){m.remove();const g=$('go-home');g&&g.focus()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('leave-modal'))closeLeave()});
+
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const data=()=>L().data;
 
- if(b.id==='go-home'){S.view='study';render();window.scrollTo({top:0});return}
+ if(b.id==='go-home'){if(S.step>0&&S.step<L().st.length-1)return openLeave();S.view='study';render();window.scrollTo({top:0});return}
+ if(b.id==='leave-stay')return closeLeave();
+ if(b.id==='leave-go'){closeLeave();S.view='study';render();window.scrollTo({top:0});return}
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;render();window.scrollTo({top:0});return}
