@@ -1,0 +1,59 @@
+// Lesson 0: Thai sounds & our spelling (tones, vowel length, aspiration, special letters, cheat sheet)
+(function(){
+const STEPS=[['วรรณยุกต์','Tones'],['สั้น-ยาว','Long & short'],['ลมพ่น','Puff of air'],['อักษรพิเศษ','Special letters'],['ฝึก','Practice'],['ตารางเทียบ','Cheat sheet']];
+const Q0=[
+ {q:['ฟังแล้วเลือกคำที่ได้ยิน','Listen. Which one did you hear?'],o:[['ไก่','gài'],['ไข่','kài']],r:1},
+ {q:['ฟังแล้วเลือกคำที่ได้ยิน','Listen. Which one did you hear?'],o:[['ข้าว','kâao'],['เข้า','kâo']],r:1},
+ {q:['ฟังแล้วเลือกเสียงวรรณยุกต์','Listen. Which tone?'],o:[['คา','kaa'],['ข่า','kàa'],['ค่า','kâa'],['ค้า','káa'],['ขา','kǎa']],r:1},
+ {q:['เครื่องหมายไหนคือเสียงตก (falling)','Which mark means a falling tone?'],o:[['','à'],['','â'],['','á'],['','ǎ']],a:1},
+ {q:['คำไหนสระยาว','Which word has a long vowel?'],o:[['แกะ','gɛ̀'],['แก่','gɛ̀ɛ']],a:1},
+ {q:['คำไหนมีลมพ่น','Which one has a puff of air?'],o:[['ตา','dtaa'],['ทา','taa']],a:1},
+ {q:['มือ mʉʉ: ออกเสียง ʉ อย่างไร','มือ mʉʉ (hand): how do you make ʉ?'],o:[['','round your lips and say oo'],['','smile and say oo']],a:1},
+ {q:['พูดตาม: สวัสดี','Say it: hello'],o:[['สวัสดี','sà-wàt-dii']],a:0,say:1}];
+const CONS=[['g','ก','','ไก่ gài'],['k (puff)','ข ค ฆ','ก ข ค ฆ → k','ไข่ kài · ปาก bpàak'],['ng','ง','ง','งาน ngaan'],['j','จ','','จาน jaan'],['ch','ฉ ช ฌ','','ช้าง cháang'],['s','ซ ศ ษ ส','','ซื้อ sʉ́ʉ'],['d','ด ฎ','','ดี dii'],['dt','ต ฏ','','ตา dtaa'],['t (puff)','ถ ท ธ ฐ ฑ ฒ','ด ต ถ ท ธ จ ช ซ ศ ษ ส → t','ทา taa · รถ rót'],['n','น ณ','น ณ ญ ร ล ฬ → n','คน kon'],['b','บ','','บ้าน bâan'],['bp','ป','','ไป bpai'],['p (puff)','ผ พ ภ','บ ป พ ฟ ภ → p','พ่อ pɔ̂ɔ · สิบ sìp'],['f','ฝ ฟ','','ฟ้า fáa'],['m','ม','ม','มา maa'],['y','ย ญ','ย → i','ยา yaa · น้อย nɔ́ɔi'],['r','ร','','รถ rót'],['l','ล ฬ','','ลูก lûuk'],['w','ว','ว → o / u','วัน wan · ข้าว kâao'],['h','ห ฮ','','หิว hǐu'],['(silent)','อ','','อาหาร aa-hǎan']];
+const VOW=[['-ะ -ั','-า','a / aa','วัน wan · จาน jaan'],['-ิ','-ี','i / ii','กิน gin · ดี dii'],['-ึ','-ือ','ʉ / ʉʉ','ขึ้น kʉ̂n · มือ mʉʉ'],['-ุ','-ู','u / uu','ทุก túk · ดู duu'],['เ-ะ เ-็','เ-','e / ee','เล็ก lék · เลข lêek'],['แ-ะ','แ-','ɛ / ɛɛ','แกะ gɛ̀ · แม่ mɛ̂ɛ'],['โ-ะ','โ-','o / oo','คน kon · โทร too'],['เ-าะ','-อ','ɔ / ɔɔ','เกาะ gɔ̀ · พ่อ pɔ̂ɔ'],['เ-อะ','เ-อ เ-ิ','ə / əə','เยอะ yə́ · เดิน dəən'],['','เ-ีย','ia','เรียน rian'],['','เ-ือ','ʉa','เรือ rʉa'],['','-ัว','ua','ตัว dtua'],['ไ- ใ-','','ai','ไป bpai'],['เ-า','','ao','เขา kǎo'],['-ำ','','am','ดำ dam']];
+
+function views(App){
+ const {T,w,S,$}=App;
+ return [
+ ()=>`<h2>${T('วรรณยุกต์ 5 เสียง','Tones: the 5 marks')}</h2><p class="lead">${T('ในภาษาไทย เสียงเดียวกันแปลต่างกันได้ ขึ้นกับวรรณยุกต์ (ระดับเสียง) ฟังดู:','In Thai, the same sound can mean different things, depending on the tone (the pitch of your voice). Listen:')}</p>
+  <div class="words">${w('ข้าว','kâao','rice')}${w('ขาว','kǎao','white')}</div>
+  <p class="lead">${T('เครื่องหมายบนสระบอกวรรณยุกต์ หน้าตาคล้ายทิศทางของเสียง','The little mark above the vowel shows the tone. It looks like the shape of your voice.')}</p>
+  <div class="tones">${[['','mid','flat, normal','คา','kaa','stuck','M2 20 L46 20'],['à','low','flat, lower','ข่า','kàa','galangal','M2 18 L46 30'],['â','falling','up, then down','ค่า','kâa','price','M2 22 Q16 4 46 32'],['á','high','high, rising a little','ค้า','káa','to trade','M2 16 Q30 14 46 4'],['ǎ','rising','dips, then up','ขา','kǎa','leg','M2 22 Q20 34 46 6']].map(t=>`<div class="tone"><svg viewBox="0 0 48 36"><path d="${t[6]}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><div><b>${t[0]||'—'}</b> ${t[1]}<div class="en">${t[2]}</div></div>${w(t[3],t[4],t[5])}</div>`).join('')}</div>
+  <p class="note">${T('เคล็ดลับ: พูด "Huh?" แบบถาม จะใกล้เคียงเสียงจัตวา','Tip: say "Huh?" as a question. That is close to the rising tone.')}</p>`,
+ ()=>`<h2>${T('สระสั้น สระยาว','Long and short vowels')}</h2><p class="lead">${T('ตัวอักษรซ้ำ = ลากเสียงให้ยาวขึ้น ความหมายเปลี่ยนได้ เหมือนภาษาอังกฤษที่ "ship" กับ "sheep" ออกเสียงสระต่างกัน แต่ในภาษาไทยความยาวของสระเปลี่ยนความหมายได้เกือบทุกคำ','A double letter means: hold the vowel about twice as long. It can completely change the meaning — a bit like how English "ship" and "sheep" differ, except in Thai this happens with almost every vowel.')}</p>
+  <p class="lead sm">${T('ลองฟังทีละคู่ สระยาวจะลากเสียงนานกว่าเห็นชัด','Listen to each pair. The long one clearly drags out longer.')}</p>
+  <div class="pairs">${w('ข้าว','kâao','rice')}${w('เข้า','kâo','to enter')}${w('แก่','gɛ̀ɛ','old')}${w('แกะ','gɛ̀','sheep')}${w('มา','maa','come')}${w('มะ-','má','(fruit prefix)')}${w('ดู','duu','to look')}${w('ดุ','dù','fierce')}${w('ชาม','chaam','bowl')}${w('ไม้','máai','wood')}</div>
+  <p class="note">${T('เคล็ดลับ: ถ้าไม่แน่ใจว่ายาวพอหรือยัง ให้นับในใจ 1 จังหวะสำหรับสระสั้น และ 2 จังหวะสำหรับสระยาว','Tip: if unsure, count one beat for a short vowel and two beats for a long one.')}</p>
+  <h3 style="margin-top:18px">${T('อีก 2 เสียงที่ควรรู้ไว้ก่อน','Two more sounds to know')}</h3>
+  <ul class="how"><li><b>ng ${T('ต้นคำ','at the start')}</b>: ${T('พูด singing แล้วตัด si ออก','say singing, then drop the si')} ${w('งาน','ngaan','work')}</li>
+  <li><b>${T('ตัวสะกดเงียบ','Quiet endings')}</b>: ${T('k t p ท้ายคำ หยุดเสียงแต่ไม่ปล่อยลม','k, t, p at the end: stop the sound, but don\'t let the air out')} ${w('ปาก','bpàak','mouth')} ${w('รถ','rót','car')}</li></ul>`,
+ ()=>`<h2>${T('ลมพ่น','The puff of air')}</h2><p class="lead">${T('ภาษาไทยมีพยัญชนะคู่ที่ออกเสียงคล้ายกันมาก ต่างกันแค่ "ลมที่พ่นออกจากปาก" ตอนเริ่มพูด ถ้าฟังไม่ออก ฟังดูเหมือนเดาสุ่มว่าใช้ตัวไหน แต่จริงๆ มีกฎชัดเจน','Thai has pairs of consonants that sound almost identical except for one thing: a small puff of air at the start. Miss it, and words can seem random — but the rule is simple once you feel it.')}</p>
+  <p class="lead sm">${T('ลองวิธีนี้: เอากระดาษแผ่นบางๆ หรือมือ ไว้หน้าปากห่างสัก 5 ซม. แล้วพูดคำด้านล่าง','Try this: hold a thin piece of paper, or your hand, about 5cm from your mouth. Then say the words below.')}</p>
+  <ul class="how"><li><b>k, t, p</b> ${T('= มีลมพ่นแรงออกมาชัดเจน กระดาษจะสะบัด เหมือน','= a strong puff of air — the paper should flutter. Like the')} <i>k, t, p</i> ${T('ในคำว่า','in')} <i>key, tea, pea</i></li><li><b>g, dt, bp</b> ${T('= แทบไม่มีลมออกมาเลย กระดาษแทบไม่ขยับ เหมือน','= almost no air — the paper barely moves. Like the')} <i>k, t, p</i> ${T('ในคำว่า','in')} <i>sky, stay, spy</i> (${T('ไม่ใช่ ก ด บ ของไทย ที่คนไทยได้ยินเป็นเสียง g, d, b ก็จริง แต่จุดสำคัญคือไม่มีลม ไม่ใช่ความ "นุ่ม" ของเสียง','not quite g, d, b — the key point is no air, not a "softer" sound')})</li></ul>
+  <h3 style="margin-top:18px">${T('g ↔ k','g ↔ k')}</h3>
+  <div class="pairs">${w('ไก่','gài','chicken — no air')}${w('ไข่','kài','egg — puff of air')}</div>
+  <h3 style="margin-top:14px">${T('dt ↔ t','dt ↔ t')}</h3>
+  <div class="pairs">${w('ตา','dtaa','eye — no air')}${w('ทา','taa','to apply — puff of air')}</div>
+  <h3 style="margin-top:14px">${T('bp ↔ p','bp ↔ p')}</h3>
+  <div class="pairs">${w('ป่า','bpàa','forest — no air')}${w('ผ้า','pâa','cloth — puff of air')}</div>
+  <p class="note">${T('g ในที่นี้ไม่ใช่ g ใน go และ dt, bp เป็นเสียงเดียว ไม่ใช่สองเสียงที่พูดต่อกัน ถ้าคุณพูดแล้วเผลอมีลมพ่นออกมาตอนพูด ไก่ คนไทยมักจะได้ยินเป็น ไข่ แทน การแยกคู่เสียงนี้สำคัญกว่าการออกเสียงให้ตรงเป๊ะ','g here is not the English g in go, and dt/bp are single sounds, not two sounds said quickly together. If you accidentally add a puff of air when saying gài (chicken), Thai listeners will often hear kài (egg) instead. Getting this distinction right matters more than a perfect accent.')}</p>`,
+ ()=>`<h2>${T('อักษรพิเศษ 4 ตัว','Four special letters')}</h2>
+  <div class="spec">${[['ɛ','a in cat','แม่','mɛ̂ɛ','mother'],['ɔ','aw in law (British)','พ่อ','pɔ̂ɔ','father'],['ə','u in fur, without the r','เดิน','dəən','to walk'],['ʉ','say oo, but smile instead of rounding your lips','มือ','mʉʉ','hand']].map(x=>`<div class="sp"><div class="big1">${x[0]}</div><div><div class="en">${x[1]}</div>${w(x[2],x[3],x[4])}</div></div>`).join('')}</div>`,
+ ()=>{const q=S.q;if(q.i>=Q0.length)return `<h2>${T('พร้อมแล้ว!','You\'re ready!')}</h2><div class="score">${q.ok}/${Q0.length}</div><p class="lead">${T('คำแรกของคุณ: ','Your first word: ')}</p>${w('สวัสดี','sà-wàt-dii','hello')}<p class="lead">${T('บทหน้า: ทักทายด้วย kráp หรือ kâ','Next lesson: say hello with kráp or kâ.')}</p><button class="btn sec" id="qreset">${T('ทำอีกครั้ง','Try again')}</button>`;
+  const it=Q0[q.i];const listen=it.r!==undefined;
+  return `<h2>${T('ฝึก','Quick practice')} ${q.i+1}/${Q0.length}</h2><p class="lead">${T(it.q[0],it.q[1])}</p>
+  ${listen?`<button class="btn" id="qplay">▶ ${T('ฟัง','Play')}</button>`:''}${it.say?`<div class="pairs">${w(it.o[0][0],it.o[0][1],'hello')}</div><button class="btn mic" data-mic0="1">● ${T('พูด','Speak')}</button> <button class="btn sec" id="qnext">${T('ข้าม','Skip')}</button><div class="heard" id="h0"></div>`:`<div class="big">${it.o.map((o,i)=>`<button class="opt" data-q="${i}"><div class="th">${o[0]}</div><div class="ro">${o[1]}</div></button>`).join('')}</div>`}<div class="fb" id="qfb"></div>`},
+ ()=>`<h2>${T('ตารางเทียบตัวอักษร','Cheat sheet: Thai letters → our spelling')}</h2><p class="lead">${T('เปิดดูได้ตลอด ไม่ต้องท่อง','Open it any time. No need to memorise it.')}</p>
+  <h3>${T('พยัญชนะ','Consonants')}</h3><div class="scroll"><table class="cs"><thead><tr><th>${T('เสียง','Sound')}</th><th>${T('ต้นคำ','Start of word')}</th><th>${T('ตัวสะกด','End of word')}</th><th>${T('ตัวอย่าง','Example')}</th></tr></thead><tbody>${CONS.map(c=>`<tr><td class="ro"><b>${c[0]}</b></td><td class="th2">${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</tbody></table></div>
+  <h3 style="margin-top:18px">${T('สระ','Vowels')}</h3><div class="scroll"><table class="cs"><thead><tr><th>${T('สั้น','Short')}</th><th>${T('ยาว','Long')}</th><th>${T('เสียง','Sound')}</th><th>${T('ตัวอย่าง','Example')}</th></tr></thead><tbody>${VOW.map(v=>`<tr><td class="th2">${v[0]}</td><td class="th2">${v[1]}</td><td class="ro"><b>${v[2]}</b></td><td>${v[3]}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">${T('ห กับ อ ที่นำหน้าพยัญชนะอื่น (หมา, อยาก) ไม่ออกเสียง แค่เปลี่ยนวรรณยุกต์ บางคำเขียนสั้นแต่ออกเสียงยาว เช่น น้ำ náam','ห and อ in front of another consonant (หมา, อยาก) are silent; they only change the tone. Some words are written short but said long, e.g. น้ำ náam.')}</p>`];
+}
+
+window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
+window.TEWTHAI_LESSONS[0]={
+ t:['บท 0 เสียงและตัวสะกด','Lesson 0: Thai sounds & our spelling'],
+ s:['ก่อนเริ่ม · ประมาณ 10 นาที','Before you start · about 10 min'],
+ steps:STEPS, makeViews:views, Q0, CONS, VOW
+};
+})();

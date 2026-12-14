@@ -1,0 +1,88 @@
+// Lesson 8: ordering at a food stall (ร้านตามสั่ง)
+(function(){
+const PH=[
+ {th:'ขอดูเมนูหน่อย#',ro:'kɔ̌ɔ duu mee-nuu nɔ̀i #',en:'Could I see the menu, please?',thx:'ขอดูเมนูหน่อย',t:'pol'},
+ {th:'เอาผัดกะเพราหมูหนึ่งจาน#',ro:'ao pàt-gà-prao mǔu nʉ̀ng jaan #',en:'One plate of pork basil stir-fry.',thx:'สั่งอาหาร 1 จาน',t:'gen'},
+ {th:'ไก่',ro:'gài',en:'chicken',thx:'ไก่ (ไม่มีลมพ่น)',t:'gen'},
+ {th:'ไข่ดาว',ro:'kài-daao',en:'fried egg',thx:'ไข่ (มีลมพ่น)',t:'gen'},
+ {th:'ใส่ไข่ดาวด้วย#',ro:'sài kài-daao dûai #',en:'With a fried egg too.',thx:'ขอเพิ่มไข่ดาว',t:'gen'},
+ {th:'ไม่เผ็ด#',ro:'mâi pèt #',en:'Not spicy.',thx:'ไม่เอาเผ็ด',t:'gen'},
+ {th:'เผ็ดนิดหน่อย#',ro:'pèt nít-nɔ̀i #',en:'A little spicy.',thx:'เผ็ดนิดเดียว',t:'gen'},
+ {th:'กินที่นี่#',ro:'gin tîi-nîi #',en:'To eat here.',thx:'ทานที่ร้าน',t:'gen'},
+ {th:'ใส่กล่อง#',ro:'sài glɔ̀ng #',en:'To take away (in a box).',thx:'กลับบ้าน',t:'gen'},
+ {th:'น้ำเปล่าหนึ่งขวด#',ro:'náam-bplào nʉ̀ng kùat #',en:'One bottle of water.',thx:'น้ำเปล่า 1 ขวด',t:'gen'},
+ {th:'ทั้งหมดเท่าไหร่#',ro:'táng-mòt tâo-rài #',en:'How much altogether?',thx:'ถามราคารวม',t:'gen'},
+ {th:'ขอบคุณ#',ro:'kɔ̀ɔp-kun #',en:'Thank you.',thx:'ขอบคุณ',t:'pol'}];
+const MENU=[
+ ['ส้มตำ','sôm-dtam','papaya salad','จาน','jaan','plate'],
+ ['ต้มยำกุ้ง','dtôm-yam-gûng','spicy shrimp soup','ชาม','chaam','bowl'],
+ ['ข้าวไข่เจียว','kâao-kài-jiao','rice with Thai omelette','จาน','jaan','plate'],
+ ['ข้าวมันไก่','kâao-man-gài','chicken rice','จาน','jaan','plate'],
+ ['ก๋วยเตี๋ยว','gǔai-dtǐao','noodle soup','ชาม','chaam','bowl'],
+ ['ผัดไทย','pàt-tai','pad thai','จาน','jaan','plate'],
+ ['ข้าวผัด','kâao-pàt','fried rice','จาน','jaan','plate'],
+ ['แกงเขียวหวาน','gɛɛng-kǐao-wǎan','green curry','ถ้วย','tûai','small bowl'],
+ ['หมูปิ้ง','mǔu-bpîng','grilled pork skewer','ไม้','máai','stick'],
+ ['ข้าวเหนียวมะม่วง','kâao-nǐao-má-mûang','mango sticky rice','จาน','jaan','plate']];
+const RP=[
+ {v:'รับอะไรดีคะ',vr:'ráp a-rai dii ká',ve:'What would you like?',me:'One plate of pork basil stir-fry, please.',
+  o:[['เอาผัดกะเพราหมูหนึ่งจาน#','ao pàt-gà-prao mǔu nʉ̀ng jaan #',1,'ถูกต้อง สั่งชัดเจนและสุภาพ','Right: clear and polite.'],
+     ['ไม่เผ็ด#','mâi pèt #',0,'ยังไม่ได้บอกว่าจะกินอะไรเลย','You have not ordered a dish yet.']]},
+ {v:'ใส่ไข่ดาวไหมคะ',vr:'sài kài-daao mǎi ká',ve:'Do you want a fried egg on it?',me:'Yes, add it.',
+  o:[['ใส่#','sài #',1,'ใช่ ตอบด้วยคำกริยาซ้ำ แบบคนไทยตอบ','Yes: Thai answers by repeating the verb.'],
+     ['ใส่ไก่#','sài gài #',0,'ระวัง ไก่ gài = chicken ส่วนไข่ kài = egg','Careful: gài is chicken, kài is egg.']]},
+ {v:'เผ็ดไหมคะ',vr:'pèt mǎi ká',ve:'Spicy?',me:'A little spicy.',
+  o:[['เผ็ดนิดหน่อย#','pèt nít-nɔ̀i #',1,'ดี ร้านจะใส่พริกน้อยลง','Good: they will go easy on the chili.'],
+     ['เผ็ดไหม#','pèt mǎi #',0,'นี่คือคำถาม ไม่ใช่คำตอบ','That is the question, not an answer.']]},
+ {v:'กินที่นี่หรือใส่กล่องคะ',vr:'gin tîi-nîi rʉ̌ʉ sài glɔ̀ng ká',ve:'Eat here or take away?',me:'To eat here.',
+  o:[['กินที่นี่#','gin tîi-nîi #',1,'ถูกต้อง','Correct.'],['ใส่กล่อง#','sài glɔ̀ng #',1,'ถูกต้องเหมือนกัน ได้กลับบ้าน','Also fine: take-away.']]},
+ {v:'หกสิบบาทค่ะ',vr:'hòk-sìp bàat kâ',ve:'Sixty baht.',me:'Thank you.',
+  o:[['ขอบคุณ#','kɔ̀ɔp-kun #',1,'จบมื้อแบบสุภาพ ได้ XP เต็ม','Polite finish. Full XP.'],['เท่าไหร่#','tâo-rài #',0,'แม่ค้าเพิ่งบอกราคาไปแล้ว 60 บาท','She just told you: 60 baht.']]}];
+const STEPS=[['ฟังก่อน','Listen'],['วลีหลัก','Phrases'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['บทสนทนา','Role-play'],['พูดจริงๆ','Real talk'],['สรุป','Review']];
+
+function views(App){
+ const {T,P,PR,fill,fillr,tag,pb,w,S,$}=App;
+ return [
+ ()=>`<h2>${T('ฟังบทสนทนาทั้งหมดก่อน','Listen to the whole conversation first')}</h2>
+  <p class="lead">${T('ยังไม่ต้องเข้าใจทุกคำ ลองจับว่าลูกค้าสั่งอะไร','No need to catch every word. What did the customer order?')}</p>
+  <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
+  <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${T('แม่ค้า','Vendor')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
+ ()=>`<h2>${T('วลีหลัก 12 วลี','12 key phrases + bonus dishes')}</h2><p class="lead">${T('กดฟังทีละวลี ป้ายสีบอกว่าพูดกับใครได้','Tap to hear each one. The coloured tag says who you can say it to.')}</p>
+  ${PH.map(p=>`<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}${tag(p.t)}</div><div class="ro">${fillr(p.ro)}</div><div class="en">${S.en?p.en:p.thx+' · '+p.en}</div></div>`).join('')}
+  <h3 style="margin-top:22px">${T('โบนัส: เมนูยอดฮิต','Bonus: popular dishes')}</h3>
+  <p class="lead">${T('ใช้รูปเดียวกันสั่งได้ทุกเมนู: เอา + ชื่ออาหาร + หนึ่ง + ลักษณนาม กดเพื่อฟังทั้งประโยค','Same pattern for any dish: ao + dish + nʉ̀ng + counter word. Tap to hear the full order.')}</p>
+  <p class="lead sm">${T('สังเกตลักษณนาม: จาน = plate, ชาม = bowl, ไม้ = stick ส่วนนี้ไว้ฟังให้คุ้นหู ไม่บังคับเข้าคลังทบทวน','Note the counter word: jaan = plate, chaam = bowl, máai = stick. Listen-only: these do not go into your daily review.')}</p>
+  ${MENU.map(m=>{const o=`เอา${m[0]}หนึ่ง${m[3]}${P()}`;return `<div class="ph">${pb(o)}<div class="th">${m[0]} <span class="en">· ${m[2]}</span></div><div class="ro">${m[1]}</div><div class="en">${T('สั่ง','Order')}: ${o} · ao ${m[1]} nʉ̀ng ${m[4]} ${PR()} <span class="sm">(1 ${m[5]})</span></div></div>`}).join('')}
+  <p class="note">${T('ป้าย: สุภาพ = ใช้กับทุกคน · ทั่วไป = ใช้ได้ในร้านทั่วไป · กันเอง = เพื่อนหรือคนคุ้นเคย · ระวัง = อย่าใช้กับคนไม่สนิท','Tags: Polite = anyone · Everyday = fine in shops · Casual = friends · Careful = not with strangers')}</p>`,
+ ()=>{const p=S.pair;return `<h2>${T('ไก่ หรือ ไข่?','Chicken or egg?')}</h2>
+  <p class="lead">${T('สองคำนี้ต่างกันแค่ "ลมที่พ่นออกจากปาก" ตอนเริ่มพูด','The only difference is a puff of air at the start.')}</p>
+  <ul class="how"><li><b>ไข่ kài</b> ${T('มีลมพ่นออกมาชัดๆ เหมือน k ในคำว่า <i>key</i>','strong puff of air, like the k in <i>key</i>')}</li>
+  <li><b>ไก่ gài</b> ${T('ไม่มีลมพ่นออกมา เหมือน k ในคำว่า <i>sky</i> (แม้คาราโอเกะเขียน g แต่ไม่ใช่ g ในภาษาอังกฤษ)','no puff, like the k in <i>sky</i> (written g, but not an English g)')}</li></ul>
+  <p class="lead">${T('ลองเอามือไว้หน้าปาก พูด ไข่ แล้วจะรู้สึกลมโดนมือ พูด ไก่ แล้วแทบไม่รู้สึก จากนั้นกดฟังแล้วเลือกคำที่ได้ยิน','Hold your hand in front of your mouth: you feel air on kài, almost none on gài. Then listen and pick what you hear.')}</p>
+  <div class="big"><button class="opt" data-pair="ไก่"><div class="th">ไก่</div><div class="ro">gài</div><div class="en">chicken · no puff of air</div></button><button class="opt" data-pair="ไข่"><div class="th">ไข่</div><div class="ro">kài</div><div class="en">egg · puff of air</div></button></div>
+  <div class="row"><button class="btn" id="pairplay">${p.n?T('▶ ข้อถัดไป','▶ Next sound'):T('▶ เริ่มฟัง','▶ Start')}</button><span>${T('ถูก','Correct')} ${p.ok}/${p.n}</span></div>
+  <div class="fb" id="pairfb"></div>
+  `},
+ ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
+  ${[1,4,5].map(i=>{const p=PH[i];return `<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="row"><button class="btn mic" data-mic="${i}">${T('● พูด','● Speak')}</button><span class="heard" id="h${i}"></span></div></div>`}).join('')}
+  <p class="note">${T('ในแอปจริงจะอัดเสียงแล้วเปิดเทียบกับเสียงเจ้าของภาษา หน้านี้ใช้การแปลงเสียงเป็นข้อความ และใช้ได้เฉพาะบางเบราว์เซอร์','The real app records you and plays it beside a native speaker. This uses speech-to-text instead, which only works in some browsers.')}</p>`,
+ ()=>{const r=RP[Math.min(S.rp,RP.length-1)];if(S.rp>=RP.length)return `<h2>${T('สั่งสำเร็จ!','Order complete!')}</h2><p class="lead">${T('คุณสั่งกะเพราหมูไข่ดาว ได้อาหารแล้ว','You got your basil pork with a fried egg.')}</p><button class="btn sec" id="rpreset">${T('เล่นอีกครั้ง','Play again')}</button>`;
+  return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('คุณคือลูกค้า เลือกสิ่งที่จะพูด','You are the customer. Choose what to say.')}</p>
+  <div class="chat"><div class="msg"><div class="who">${T('แม่ค้า','Vendor')} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
+  <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
+ ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('ที่ร้านจริง แม่ค้ามักพูดเร็วและสั้นกว่าในตำรา','At a real stall, it is faster and shorter than the textbook.')}</p>
+  <div class="real"><div class="th">กะเพราหมูไข่ดาวจานนึง${P()}</div><div class="ro">gà-prao mǔu kài-daao jaan-nʉng ${PR()}</div><div class="en">${T('"จานนึง" คือ "หนึ่งจาน" แบบพูดเร็ว และตัดคำว่า "ผัด" กับ "เอา" ทิ้ง','"jaan-nʉng" is a fast "one plate"; "pàt" and "ao" get dropped.')}</div>${tag('gen')}</div>
+  <div class="real"><div class="th">ป้า เอากะเพราไก่ไม่เผ็ด</div><div class="ro">bpâa, ao gà-prao gài mâi pèt</div><div class="en">${T('เรียกแม่ค้าวัยแม่ว่า "ป้า" เรียกคนวัยใกล้กันว่า "พี่"','Call an older vendor "bpâa" (auntie); someone near your age "pîi".')}</div>${tag('cas')}</div>
+  <h3 style="margin-top:18px">${T('ทดสอบ: คนขายอายุราวแม่คุณ ควรเรียกว่าอะไร','Quick check: the vendor is your mum\'s age. What do you call her?')}</h3>
+  <div class="big"><button class="opt" data-pol="ok"><div class="th">ป้า</div><div class="ro">bpâa</div></button><button class="opt" data-pol="ok2"><div class="th">พี่</div><div class="ro">pîi</div></button><button class="opt" data-pol="no"><div class="th">แก</div><div class="ro">gɛɛ</div>${tag('warn')}</button></div><div class="fb" id="polfb"></div>`,
+ ()=>`<h2>${T('จบบท 8','Lesson 8 done')}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">12</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div><div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยก ไก่/ไข่','gài / kài')}</div></div></div>
+  <p class="lead">${T('พรุ่งนี้แอปจะเรียกวลีที่ยังไม่แม่นมาทบทวนก่อน แล้วไปต่อบท 9 "เผ็ดไหม แพ้อะไร"','Tomorrow, review comes first, then Lesson 9: "Spicy? Any allergies?"')}</p>`];
+}
+
+window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
+window.TEWTHAI_LESSONS[8]={
+ t:['บท 8 สั่งที่ร้านตามสั่ง','Lesson 8: Ordering at a food stall'],
+ s:['ยูนิต 3 อาหาร · ประมาณ 15 นาที · 12 วลี','Unit 3 Food · about 15 min · 12 phrases'],
+ steps:STEPS, makeViews:views, PH, RP, MENU
+};
+})();
