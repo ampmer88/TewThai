@@ -10,6 +10,15 @@ window.TEWTHAI_CASUAL_CHAT=function(App,casual,otherTh,otherEn){
   <div class="chat">${casual.map(c=>`<div class="msg"><div class="who">${T(otherTh,otherEn)}</div><div class="th">${c.v}</div><div class="ro">${c.vr}</div><div class="en sm">${c.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(c.m)}</div><div class="ro">${fillr(c.mr)}</div><div class="en sm">${c.me}</div></div>${c.n?`<div class="cnote">💬 ${T(c.n[0],c.n[1])}</div>`:''}`).join('')}</div>`;
 };
 
+window.TEWTHAI_PHRASE_CMP=function(App,p,sp){
+ const {T,fill,fillr,tag,pb,S}=App;
+ const ro=p.th.includes('#')&&!p.ro.includes('#')?p.ro+' #':p.ro;
+ return `<div class="cmp"><div class="cmp-en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div>
+  <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบสุภาพ','Polite')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tag(p.t)}</div></div></div>
+  <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(sp[0])}<div><div class="th">${sp[0]}</div><div class="ro">${sp[1]}</div></div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>`}</div></div></div>`;
+};
+window.TEWTHAI_PHRASE_LEAD=T=>T('ซ้าย: แบบสุภาพ ใช้ได้กับทุกคน · ขวา: ภาษาพูด ใช้กับเพื่อนหรือคนคุ้นเคย กดฟังได้ทั้งสองฝั่ง','Left: polite, safe with anyone. Right: how it is said casually with friends. Tap either side to hear it.');
+
 window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
  const {T,fill,fillr,tag,pb,S}=App;
  const PH=cfg.PH, RP=cfg.RP, SP=cfg.soundPair, REAL=cfg.real||[], RQ=cfg.realQuiz, SPEAK=cfg.speakIdx||[0,1,2];
@@ -19,8 +28,8 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
    <p class="lead">${T('บทสนทนาเดียวกัน แต่พูดเต็มประโยคแบบสุภาพ ใช้กับคนแปลกหน้า ผู้ใหญ่ หรือพนักงานร้าน ถ้าไม่แน่ใจว่าจะพูดแบบไหน ใช้แบบนี้ไว้ก่อน','The same conversation in full, polite sentences. Use this with strangers, older people and staff. When in doubt, use this one.')}</p>
    <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
    <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${other()}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
-  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases`)}</h2><p class="lead">${T('กดฟังทีละวลี ป้ายสีบอกว่าพูดกับใครได้','Tap to hear each one. The coloured tag says who you can say it to.')}</p>
-   ${PH.map(p=>`<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}${tag(p.t)}</div><div class="ro">${fillr(p.ro)}</div><div class="en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div></div>`).join('')}
+  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases`)}</h2><p class="lead">${window.TEWTHAI_PHRASE_LEAD(T)}</p>
+   ${PH.map((p,i)=>window.TEWTHAI_PHRASE_CMP(App,p,(cfg.spoken||[])[i])).join('')}
    <p class="note">${T('ป้าย: สุภาพ = ใช้กับทุกคน · ทั่วไป = ใช้ได้ทั่วไป · กันเอง = เพื่อนหรือคนคุ้นเคย · ระวัง = อย่าใช้กับคนไม่สนิท','Tags: Polite = anyone · Everyday = fine generally · Casual = friends · Careful = not with strangers')}</p>`,
   ()=>{if(!SP)return `<h2>${T('ทบทวนเสียง','Sound review')}</h2><p class="lead">${T('บทนี้ไม่มีคู่เสียงใหม่ ลองกลับไปฟังวลีหลักอีกรอบแทน','No new sound pair this lesson — go back and re-listen to the phrases instead.')}</p>`;
    const p=S.pair;return `<h2>${T(SP.titleTh||`${SP.a.th} หรือ ${SP.b.th}?`,SP.titleEn||`${SP.a.en} or ${SP.b.en}?`)}</h2>

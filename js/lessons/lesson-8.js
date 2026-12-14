@@ -47,6 +47,7 @@ const RP=[
   o:[['อร่อยมาก#','a-rɔ̀i mâak',1,'ถูกต้อง คำชมที่แม่ค้าชอบฟัง','Right — a compliment every vendor loves.'],['รอนานไหม#','rɔɔ naan mǎi #',0,'นี่เป็นคำถาม ไม่ใช่คำตอบ','That is a question, not an answer.']]},
  {v:'หกสิบบาทค่ะ',vr:'hòk-sìp bàat kâ',ve:'Sixty baht.',me:'Thank you.',
   o:[['ขอบคุณ#','kɔ̀ɔp-kun #',1,'จบมื้อแบบสุภาพ ได้ XP เต็ม','Polite finish. Full XP.'],['เท่าไหร่#','tâo-rài #',0,'แม่ค้าเพิ่งบอกราคาไปแล้ว 60 บาท','She just told you: 60 baht.']]}];
+const SPOKEN=[["มีเมนูมั้ย","mii mee-nuu mái"],["กะเพราหมูจานนึง","gà-prao mǔu jaan nʉng"],null,null,["ไข่ดาวด้วย","kài-daao dûai"],["ไม่เอาเผ็ด","mâi ao pèt"],["เผ็ดน้อย","pèt nɔ́ɔi"],["กินนี่","gin nîi"],["ใส่ถุง","sài tǔng"],["น้ำเปล่าขวดนึง","náam-bplào kùat nʉng"],["เท่าไหร่","tâo-rài"],null,["ไม่เอาผัก","mâi ao pàk"],["น้ำแข็งเพิ่ม","nám-kɛ̌ng pə̂əm"],["เดี๋ยวมาเอา","dǐao maa ao"],["นานมั้ย","naan mái"],["อร่อยอ่ะ","a-rɔ̀i à"]];
 const CASUAL=[{"v":"เอาไรคะ","vr":"ao rai ká","ve":"What'll it be?","m":"กะเพราหมูจานนึง#","mr":"gà-prao mǔu jaan nʉng #","me":"One pork basil.","n":["แม่ค้าพูด \"เอาไร\" แทน \"รับอะไรดี\" ส่วนลูกค้าตัด \"ผัด\" และ \"เอา\" ทิ้ง","Vendors say \"ao rai\" instead of \"ráp a-rai dii\"; customers drop \"pàt\" and \"ao\"."]},{"v":"ไข่ดาวมั้ย","vr":"kài-daao mái","ve":"Fried egg?","m":"ใส่#","mr":"sài #","me":"Yes."},{"v":"เผ็ดมั้ย","vr":"pèt mái","ve":"Spicy?","m":"เผ็ดน้อย#","mr":"pèt nɔ́ɔi #","me":"Mild.","n":["\"เผ็ดน้อย\" ใช้บ่อยกว่า \"เผ็ดนิดหน่อย\"","\"pèt nɔ́ɔi\" is used more than \"pèt nít-nɔ̀i\"."]},{"v":"กินนี่หรือใส่ถุง","vr":"gin nîi rʉ̌ʉ sài tǔng","ve":"Eat here or bag it?","m":"ใส่ถุง#","mr":"sài tǔng #","me":"To go.","n":["ร้านข้างทางพูด \"ใส่ถุง\" (ถุงพลาสติก) บ่อยกว่า \"ใส่กล่อง\"","Street stalls say \"sài tǔng\" (in a bag) more than \"sài glɔ̀ng\"."]},{"v":"รอแป๊บนะ","vr":"rɔɔ bpɛ́p ná","ve":"Wait a sec.","m":"ได้#","mr":"dâi #","me":"Sure."},{"v":"ได้แล้วจ้า","vr":"dâi lɛ́ɛo jâa","ve":"Here you go!","m":"ขอบคุณ#","mr":"kɔ̀ɔp-kun #","me":"Thanks.","n":["\"จ้า\" คือหางเสียงที่แม่ค้าใช้บ่อย ฟังเป็นกันเองและอบอุ่น","\"jâa\" is a warm, friendly particle vendors use a lot."]},{"v":"หกสิบจ้า","vr":"hòk-sìp jâa","ve":"Sixty.","m":"โอนได้มั้ย#","mr":"oon dâi mái #","me":"Can I transfer?","n":["ร้านข้างทางเกือบทุกร้านมี QR ให้สแกนโอน","Almost every street stall has a QR code for transfers."]}];
 const STEPS=window.TEWTHAI_STANDARD_STEPS;
 
@@ -57,8 +58,8 @@ function views(App){
   <p class="lead">${T('บทสนทนาเดียวกัน แต่พูดเต็มประโยคแบบสุภาพ ใช้ได้ทุกร้าน ทุกคน ถ้าไม่แน่ใจว่าจะพูดแบบไหน ใช้แบบนี้ไว้ก่อน','The same order in full, polite sentences. Works at any shop, with anyone. When in doubt, use this one.')}</p>
   <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
   <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${T('แม่ค้า','Vendor')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
- ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases + bonus dishes`)}</h2><p class="lead">${T('กดฟังทีละวลี ป้ายสีบอกว่าพูดกับใครได้','Tap to hear each one. The coloured tag says who you can say it to.')}</p>
-  ${PH.map(p=>`<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}${tag(p.t)}</div><div class="ro">${fillr(p.ro)}</div><div class="en">${S.en?p.en:p.thx+' · '+p.en}</div></div>`).join('')}
+ ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases + bonus dishes`)}</h2><p class="lead">${window.TEWTHAI_PHRASE_LEAD(T)}</p>
+  ${PH.map((p,i)=>window.TEWTHAI_PHRASE_CMP(App,p,SPOKEN[i])).join('')}
   <h3 style="margin-top:22px">${T('โบนัส: เมนูยอดฮิต','Bonus: popular dishes')}</h3>
   <p class="lead">${T('ใช้รูปเดียวกันสั่งได้ทุกเมนู: เอา + ชื่ออาหาร + หนึ่ง + ลักษณนาม กดเพื่อฟังทั้งประโยค','Same pattern for any dish: ao + dish + nʉ̀ng + counter word. Tap to hear the full order.')}</p>
   <p class="lead sm">${T('สังเกตลักษณนาม: จาน = plate, ชาม = bowl, ไม้ = stick ส่วนนี้ไว้ฟังให้คุ้นหู ไม่บังคับเข้าคลังทบทวน','Note the counter word: jaan = plate, chaam = bowl, máai = stick. Listen-only: these do not go into your daily review.')}</p>
@@ -97,7 +98,7 @@ window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
 window.TEWTHAI_LESSONS[8]={
  t:['บท 8 สั่งที่ร้านตามสั่ง','Lesson 8: Ordering at a food stall'],
  s:['ยูนิต 3 อาหาร · ประมาณ 20 นาที · 17 วลี','Unit 3 Food · about 20 min · 17 phrases'],
- steps:STEPS, makeViews:views, PH, RP, MENU, casual:CASUAL,
+ steps:STEPS, makeViews:views, PH, RP, MENU, casual:CASUAL, spoken:SPOKEN,
  soundPair:{a:{th:'ไก่',ro:'gài',en:'chicken'},b:{th:'ไข่',ro:'kài',en:'egg'}},
  realQuiz:{opts:[
   ['ป้า','bpâa',1,'ถูก "ป้า" เหมาะกับคนวัยแม่','Right: "bpâa" fits someone your mum\'s age'],
