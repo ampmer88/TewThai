@@ -11,10 +11,15 @@ const PH=[
  {th:'กินที่นี่หรือกลับบ้าน#',ro:'gin tîi-nîi rʉ̌ʉ glàp-bâan #',en:'For here or to go?',t:'gen'},
  {th:'กลับบ้าน#',ro:'glàp-bâan',en:'To go.',t:'gen'},
  {th:'มีไวไฟไหม#',ro:'mii wai-fai mǎi #',en:'Is there wifi?',t:'gen'},
- {th:'รหัสไวไฟอะไร#',ro:'rá-hàt wai-fai a-rai #',en:"What's the wifi password?",t:'gen'}];
+ {th:'รหัสไวไฟอะไร#',ro:'rá-hàt wai-fai a-rai #',en:"What's the wifi password?",t:'gen'},
+ {th:'ขอชาเย็นหนึ่งแก้ว#',ro:'kɔ̌ɔ chaa-yen nʉ̀ng gɛ̂ɛo #',en:'One Thai iced tea, please.',t:'pol'},
+ {th:'ใส่นมได้ไหม#',ro:'sài nom dâi-mǎi #',en:'Can you add milk?',t:'gen'},
+ {th:'ไม่ใส่ครีมเทียม#',ro:'mâi sài kriim-tiam',en:'No creamer.',t:'gen'},
+ {th:'มีปลั๊กไฟไหม#',ro:'mii bplák-fai mǎi #',en:'Is there a power outlet?',t:'gen'},
+ {th:'นั่งตรงนี้ได้ไหม#',ro:'nâng dtrong-níi dâi-mǎi #',en:'Can I sit here?',t:'pol'}];
 const cfg={
  t:['บท 10 เครื่องดื่มและคาเฟ่','Lesson 10: Drinks and cafés'],
- s:['ยูนิต 3 อาหาร · ประมาณ 15 นาที · 11 วลี','Unit 3 Food · about 15 min · 11 phrases'],
+ s:['ยูนิต 3 อาหาร · ประมาณ 20 นาที · 16 วลี','Unit 3 Food · about 20 min · 16 phrases'],
  PH,
  RP:[
   {v:'รับเครื่องดื่มอะไรดีคะ',vr:'ráp krʉ̂ang-dʉ̀ʉm a-rai dii ká',ve:'What would you like to drink?',me:'One iced coffee, please.',
@@ -31,7 +36,13 @@ const cfg={
       ['หวานปกติ#','wǎan bpòk-gà-dtì',0,'ตอบไปแล้วตอนสั่งเครื่องดื่ม','Already answered earlier in the order.']]},
   {v:'เชิญนั่งได้เลยค่ะ เดี๋ยวเสิร์ฟให้',vr:'chəən nâng dâi ləəi kâ, dǐao sə̀ət hâi',ve:'Please take a seat, I\'ll bring it over.',me:"Is there wifi? What's the password?",
    o:[['มีไวไฟไหม#','mii wai-fai mǎi #',1,'ถามได้เลยเมื่อจะนั่งทำงาน','A fine thing to ask once you are settling in.'],
-      ['ไม่ใส่น้ำตาล#','mâi sài nám-dtaan',0,'สั่งเครื่องดื่มจบไปแล้ว','The drink order is already finished.']]}],
+      ['ไม่ใส่น้ำตาล#','mâi sài nám-dtaan',0,'สั่งเครื่องดื่มจบไปแล้ว','The drink order is already finished.']]},
+  {v:'รหัสคือ cafe1234 ค่ะ มีปลั๊กไฟตรงมุมนั้นด้วยนะคะ',vr:'rá-hàt kʉʉ cafe1234 kâ, mii bplák-fai dtrong mum nán dûai ná ká',ve:'The password is cafe1234. There\'s also an outlet in that corner.',me:'Can I sit there then?',
+   o:[['นั่งตรงนี้ได้ไหม#','nâng dtrong-níi dâi-mǎi #',1,'ถูกต้อง ถามก่อนย้ายที่นั่ง','Right — ask before moving seats.'],
+      ['ใส่นมได้ไหม#','sài nom dâi-mǎi #',0,'ไม่เกี่ยวกับที่นั่ง','Unrelated to the seating question.']]},
+  {v:'สักครู่นะคะ เดี๋ยวแวะมาถามอีกรอบว่าอยากสั่งเพิ่มไหม',vr:'sàk-krúu ná ká, dǐao wɛ́ maa tǎam ìik rɔ̂p wâa yàak sàng pə̂əm-mǎi',ve:"I'll check back in a bit to see if you'd like to order more.",me:'One Thai iced tea, please — no creamer.',
+   o:[['ขอชาเย็นหนึ่งแก้ว ไม่ใส่ครีมเทียม#','kɔ̌ɔ chaa-yen nʉ̀ng gɛ̂ɛo, mâi sài kriim-tiam',1,'ถูกต้อง สั่งเพิ่มพร้อมระบุความต้องการ','Right — order more and specify your preference.'],
+      ['รหัสไวไฟอะไร#','rá-hàt wai-fai a-rai #',0,'ถามไปแล้วก่อนหน้านี้','You already asked this earlier.']]}],
  otherTh:'บาริสต้า', otherEn:'Barista',
  soundPair:{a:{th:'เย็น',ro:'yen',en:'cold / evening — mid tone'},b:{th:'เย็บ',ro:'yép',en:'to sew — high tone'},
   titleTh:'เย็น หรือ เย็บ?',titleEn:'yen or yép?',shortEn:'yen / yép',

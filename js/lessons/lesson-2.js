@@ -12,7 +12,14 @@ const PH=[
  {th:'คุณล่ะ#',ro:'kun lâ #',en:'And you? (asking back)',t:'gen'},
  {th:'เหมือนกัน#',ro:'mʉ̌an-gan #',en:'Same here. / Likewise.',t:'gen'},
  {th:'พูดไทยได้นิดหน่อย#',ro:'pûut tai dâi nít-nɔ̀i #',en:'I can speak a little Thai.',t:'gen'},
- {th:'กำลังเรียนภาษาไทย#',ro:'gam-lang rian paa-sǎa tai #',en:'I am learning Thai.',t:'gen'}];
+ {th:'กำลังเรียนภาษาไทย#',ro:'gam-lang rian paa-sǎa tai #',en:'I am learning Thai.',t:'gen'},
+ {th:'อายุเท่าไหร่#',ro:'aa-yú tâo-rài #',en:'How old are you?',t:'gen'},
+ {th:'อายุสามสิบปี#',ro:'aa-yú sǎam-sìp bpii',en:'I am thirty years old.',t:'gen'},
+ {th:'แต่งงานหรือยัง#',ro:'dtɛ̀ng-ngaan rʉ̌ʉ yang #',en:'Are you married?',t:'gen'},
+ {th:'ยังไม่แต่งงาน#',ro:'yang mâi dtɛ̀ng-ngaan',en:"Not married yet.",t:'gen'},
+ {th:'มาไทยทำไม#',ro:'maa tai tam-mai #',en:'Why did you come to Thailand?',t:'gen'},
+ {th:'มาเที่ยว#',ro:'maa tîao',en:"I'm here on holiday.",t:'gen'},
+ {th:'มาทำงาน#',ro:'maa tam-ngaan',en:"I'm here for work.",t:'gen'}];
 const RP=[
  {v:'สวัสดีครับ คุณชื่ออะไร',vr:'sà-wàt-dii kráp, kun chʉ̂ʉ a-rai',ve:"Hi, what's your name?",me:'My name is... .',
   o:[['ฉันชื่อ...#','chǎn chʉ̂ʉ ... #',1,'ถูกต้อง บอกชื่อตัวเอง','Right — give your name.'],
@@ -28,10 +35,19 @@ const RP=[
      ['คุณล่ะ#','kun lâ #',0,'นี่คือคำชม ไม่ใช่คำถามที่ต้องถามกลับ','This is a compliment, not a question to turn around.']]},
  {v:'ยินดีที่ได้รู้จักเช่นกันค่ะ',vr:'yin-dii tîi dâi rúu-jàk chên-gan kâ',ve:'Nice to meet you too.',me:'Likewise.',
   o:[['เหมือนกัน#','mʉ̌an-gan #',1,'จบบทสนทนาแบบเป็นมิตร','Friendly way to close the exchange.'],
-     ['ผมมาจากอเมริกา#','pǒm maa jàak a-mee-rí-gaa #',0,'พูดไปแล้วก่อนหน้านี้ ไม่ต้องซ้ำ','Already said earlier — no need to repeat.']]}];
+     ['ผมมาจากอเมริกา#','pǒm maa jàak a-mee-rí-gaa #',0,'พูดไปแล้วก่อนหน้านี้ ไม่ต้องซ้ำ','Already said earlier — no need to repeat.']]},
+ {v:'มาไทยทำไมคะ มาเที่ยวหรือมาทำงาน',vr:'maa tai tam-mai ká, maa tîao rʉ̌ʉ maa tam-ngaan',ve:'Why did you come to Thailand — holiday or work?',me:"I'm here for work.",
+  o:[['มาทำงาน#','maa tam-ngaan',1,'ถูกต้อง ตอบตรงคำถาม','Right — directly answers the question.'],
+     ['อายุสามสิบปี#','aa-yú sǎam-sìp bpii',0,'ไม่เกี่ยวกับคำถามเรื่องจุดประสงค์','Unrelated to the reason for coming.']]},
+ {v:'เข้าใจแล้วค่ะ แล้วแต่งงานหรือยังคะ',vr:'kâo-jai lɛ́ɛo kâ, lɛ́ɛo dtɛ̀ng-ngaan rʉ̌ʉ yang ká',ve:'I see. And are you married?',me:'Not married yet.',
+  o:[['ยังไม่แต่งงาน#','yang mâi dtɛ̀ng-ngaan',1,'ถูกต้อง','Correct.'],
+     ['มาเที่ยว#','maa tîao',0,'ตอบคำถามก่อนหน้าไปแล้ว','Already answered the previous question.']]},
+ {v:'ขอถามหน่อยได้ไหมคะ อายุเท่าไหร่',vr:'kɔ̌ɔ tǎam nɔ̀i dâi-mǎi ká, aa-yú tâo-rài',ve:'Can I ask — how old are you?',me:'Thirty years old.',
+  o:[['อายุสามสิบปี#','aa-yú sǎam-sìp bpii',1,'ถูกต้อง','Correct.'],
+     ['กำลังเรียนภาษาไทย#','gam-lang rian paa-sǎa tai #',0,'ไม่เกี่ยวกับคำถามเรื่องอายุ','Unrelated to the age question.']]}];
 const cfg={
  t:['บท 2 ฉันชื่อ... มาจาก...','Lesson 2: My name is... I am from...'],
- s:['ยูนิต 1 ทักทาย · ประมาณ 15 นาที · 12 วลี','Unit 1 Greetings · about 15 min · 12 phrases'],
+ s:['ยูนิต 1 ทักทาย · ประมาณ 20 นาที · 15 วลี','Unit 1 Greetings · about 20 min · 15 phrases'],
  PH, RP, otherTh:'คนขับแท็กซี่', otherEn:'Taxi driver',
  soundPair:{a:{th:'มา',ro:'maa',en:'to come — mid tone'},b:{th:'ม้า',ro:'máa',en:'horse — high tone'},
   titleTh:'มา หรือ ม้า?',titleEn:'maa or máa?',shortEn:'maa / máa',
