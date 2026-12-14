@@ -3,6 +3,13 @@
 (function(){
 window.TEWTHAI_STANDARD_STEPS=[['ฟังก่อน','Listen'],['วลีหลัก','Phrases'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['บทสนทนา','Role-play'],['พูดจริงๆ','Real talk'],['สรุป','Review']];
 
+window.TEWTHAI_CASUAL_CHAT=function(App,casual,otherTh,otherEn){
+ const {T,fill,fillr,pb}=App;
+ if(!casual||!casual.length)return '';
+ return `<div class="row"><button class="btn" id="playreal">${T('▶ เล่นบทสนทนาแบบพูดจริง','▶ Play the real-talk version')}</button></div>
+  <div class="chat">${casual.map(c=>`<div class="msg"><div class="who">${T(otherTh,otherEn)}</div><div class="th">${c.v}</div><div class="ro">${c.vr}</div><div class="en sm">${c.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(c.m)}</div><div class="ro">${fillr(c.mr)}</div><div class="en sm">${c.me}</div></div>${c.n?`<div class="cnote">💬 ${T(c.n[0],c.n[1])}</div>`:''}`).join('')}</div>`;
+};
+
 window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
  const {T,fill,fillr,tag,pb,S}=App;
  const PH=cfg.PH, RP=cfg.RP, SP=cfg.soundPair, REAL=cfg.real||[], RQ=cfg.realQuiz, SPEAK=cfg.speakIdx||[0,1,2];
@@ -27,9 +34,11 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
    return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('เลือกสิ่งที่จะพูด','Choose what to say.')}</p>
    <div class="chat"><div class="msg"><div class="who">${other()} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
    <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
-  ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('ภาษาพูดจริงสั้นและเร็วกว่าในตำรา','Real spoken Thai is shorter and faster than the textbook.')}</p>
+  ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('บทสนทนาเดิม แต่พูดแบบที่คนไทยพูดกันจริง สั้นกว่า เร็วกว่า ตัดคำได้เยอะ','The same conversation, the way Thais really say it: shorter, faster, lots of words dropped.')}</p>
+   ${window.TEWTHAI_CASUAL_CHAT(App,cfg.casual,cfg.otherTh||'คู่สนทนา',cfg.otherEn||'They')}
+   ${REAL.length?`<h3 style="margin-top:22px">${T('คำพูดจริงที่ควรรู้','Real-talk words to know')}</h3>`:''}
    ${REAL.map(r=>`<div class="real"><div class="th">${fill(r.th)}</div><div class="ro">${fillr(r.ro)}</div><div class="en">${T(r.noteTh||r.en||'',r.noteEn||r.en||'')}</div>${tag(r.t||'cas')}</div>`).join('')}
-   ${RQ?`<h3 style="margin-top:18px">${T(RQ.qTh,RQ.qEn)}</h3><div class="big">${RQ.opts.map((o,i)=>`<button class="opt" data-pol="${i}"><div class="th">${o[0]}</div><div class="ro">${o[1]}</div>${o[2]?'':tag('warn')}</button>`).join('')}</div><div class="fb" id="polfb"></div>`:''}`,
+   ${RQ?`<h3 style="margin-top:18px">${T(RQ.qTh,RQ.qEn)}</h3><div class="big">${RQ.opts.map((o,i)=>`<button class="opt" data-pol="${i}"><div class="th">${o[0]}</div><div class="ro">${fillr(o[1])}</div>${o[2]?'':tag('warn')}</button>`).join('')}</div><div class="fb" id="polfb"></div>`:''}`,
   ()=>`<h2>${T(`จบ${cfg.t?cfg.t[0].replace(/^บท ?\d+ ?/,''):'บทนี้'}`,`${cfg.t?cfg.t[1]:'Lesson'} done`)}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">${PH.length}</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div>${SP?`<div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยกเสียง',SP.shortEn||'sound pair')}</div></div>`:''}</div>
    <p class="lead">${T(cfg.nextTh||'ไปต่อบทถัดไปได้เลย',cfg.nextEn||'On to the next lesson.')}</p>`
  ];

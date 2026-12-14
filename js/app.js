@@ -159,6 +159,7 @@ document.addEventListener('click',e=>{
  if(b.id==='tg-m'){S.male=true;return render()} if(b.id==='tg-f'){S.male=false;return render()}
  if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-lang'){S.en=!S.en;return render()}
  if(b.dataset.say)return say(b.dataset.say,b);
+ if(b.id==='playreal'){const C=data().casual||[];(async()=>{for(const c of C){await say(c.v);await say(fill(c.m));}})();return}
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
  if(b.id==='pairplay'){const SP=data().soundPair;if(!SP)return;S.pair.cur=Math.random()<.5?SP.a.th:SP.b.th;$('pairfb').textContent='';document.querySelectorAll('[data-pair]').forEach(x=>x.className='opt');return say(S.pair.cur,b)}
  if(b.dataset.pair){const p=S.pair;if(!p.cur){$('pairfb').textContent=T('กด "เริ่มฟัง" ก่อน','Tap Start first');return}
