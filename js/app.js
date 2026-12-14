@@ -32,23 +32,53 @@ Object.keys(window.TEWTHAI_LESSONS||{}).forEach(key=>{
 const lessonKeys=Object.keys(LES).map(Number).sort((a,b)=>a-b);
 const L=()=>LES[S.les];
 
-const homeHTML=()=>`<section class="card home">
+const settingsHTML=()=>`<div class="bar settings-grp" role="group" aria-label="settings">
+ <button class="tog" id="tg-m" aria-pressed="${S.male}">ครับ · male</button>
+ <button class="tog" id="tg-f" aria-pressed="${!S.male}">ค่ะ · female</button>
+ <button class="tog" id="tg-ro" aria-pressed="${S.ro}">Karaoke</button>
+ <button class="tog" id="tg-lang" aria-pressed="${S.en}">${S.en?'Explain: English':'อธิบาย: ไทย'}</button>
+</div>`;
+
+const nextLessonKey=()=>lessonKeys.find(k=>!S.completedLessons.has(k));
+
+const homeTabHTML=()=>{const nk=nextLessonKey();
+ return `<section class="card home">
  <h2>${T('เรียนพูดไทย','Learn to speak Thai')}</h2>
- <p class="lead">${T('สำหรับนักท่องเที่ยวและคนต่างชาติที่อยู่ในไทย เลือกบทที่จะเรียนได้เลย','For tourists & expats living in Thailand. Pick a lesson to start.')}</p>
+ <p class="lead">${T('สำหรับนักท่องเที่ยวและคนต่างชาติที่อยู่ในไทย','For tourists & expats living in Thailand.')}</p>
  <div class="stats-row"><div class="stat"><div class="score">${S.xp}</div><div class="lbl">XP</div></div><div class="stat"><div class="score">${S.completedLessons.size}/${lessonKeys.length}</div><div class="lbl">${T('บทเรียนจบ','lessons done')}</div></div></div>
+ ${nk!==undefined?`<h3 style="margin-top:18px">${T('เรียนต่อ','Continue learning')}</h3>
+  <button class="continue-card" data-open-lesson="${nk}" style="display:block;width:100%;text-align:start">
+   <div class="lnum">${T('บท','Lesson')} ${nk}</div><div class="ltitle">${T(LES[nk].t[0],LES[nk].t[1])}</div><div class="lsub">${T(LES[nk].s[0],LES[nk].s[1])}</div>
+  </button>`:`<p class="lead">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`}
+ </section>`};
+
+const studyTabHTML=()=>`<section class="card home">
+ <h2>${T('บทเรียนทั้งหมด','All lessons')}</h2>
+ <p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ','Pick any lesson to start — no fixed order.')}</p>
  ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div><div class="lesson-grid">${u.keys.filter(k=>LES[k]).map(k=>{const l=LES[k],done=S.completedLessons.has(k);
    return `<button class="lesson-card ${done?'done':''}" data-open-lesson="${k}"><div class="lnum">${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${done?'<div class="check">✓</div>':''}</button>`}).join('')}</div>`).join('')}
 </section>`;
 
+const meTabHTML=()=>`<section class="card home">
+ <div class="profile-hd"><div class="avatar">${S.male?'🙂':'😊'}</div><div><h2 style="margin:0">${T('โปรไฟล์ของคุณ','Your profile')}</h2><p class="lead" style="margin:2px 0 0">${T('TewThai learner','TewThai learner')}</p></div></div>
+ <div class="stats-row"><div class="stat"><div class="score">${S.xp}</div><div class="lbl">XP</div></div><div class="stat"><div class="score">${S.completedLessons.size}/${lessonKeys.length}</div><div class="lbl">${T('บทเรียนจบ','lessons done')}</div></div></div>
+ <h3 style="margin-top:18px">${T('ตั้งค่า','Settings')}</h3>
+ ${settingsHTML()}
+</section>`;
+
 const render=()=>{
- document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='home'?' home-view':'');
- $('tg-m').setAttribute('aria-pressed',S.male);$('tg-f').setAttribute('aria-pressed',!S.male);
- $('tg-ro').setAttribute('aria-pressed',S.ro);$('tg-lang').setAttribute('aria-pressed',S.en);
- $('tg-lang').textContent=S.en?'Explain: English':'อธิบาย: ไทย';
- if(S.view==='home'){
-  $('ttl').textContent='TewThai';$('sub').textContent=T('เรียนพูดไทยสำหรับนักท่องเที่ยวและคนต่างชาติ','Learn Thai — for tourists & expats');
-  $('lesson-switch').innerHTML='';$('steps').innerHTML='';
-  $('main').innerHTML=homeHTML();
+ document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro');
+ const inLesson=S.view==='lesson';
+ $('tabbar').classList.toggle('hide',inLesson);
+ $('steps').classList.toggle('show',inLesson);
+ $('lessonnav').classList.toggle('show',inLesson);
+ document.querySelectorAll('#tabbar .tab').forEach(b=>b.setAttribute('aria-pressed',!inLesson&&b.dataset.tab===S.view));
+
+ if(!inLesson){
+  $('lesson-switch').innerHTML='';
+  if(S.view==='home'){$('ttl').textContent='TewThai';$('sub').textContent=T('เรียนพูดไทยสำหรับนักท่องเที่ยวและคนต่างชาติ','Learn Thai — for tourists & expats');$('main').innerHTML=homeTabHTML();}
+  else if(S.view==='study'){$('ttl').textContent='TewThai';$('sub').textContent=T('บทเรียนทั้งหมด','All lessons');$('main').innerHTML=studyTabHTML();}
+  else {$('ttl').textContent='TewThai';$('sub').textContent=T('โปรไฟล์และตั้งค่า','Profile & settings');$('main').innerHTML=meTabHTML();}
   return;
  }
  $('ttl').textContent=T(L().t[0],L().t[1]);$('sub').textContent=T(L().s[0],L().s[1]);
@@ -67,7 +97,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const data=()=>L().data;
 
- if(b.id==='go-home'){S.view='home';render();window.scrollTo({top:0});return}
+ if(b.id==='go-home'){S.view='study';render();window.scrollTo({top:0});return}
+ if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
@@ -79,7 +110,7 @@ document.addEventListener('click',e=>{
  if(b.id==='qreset'){S.q={i:0,ok:0,cur:null};return render()}
  if(b.dataset.mic0&&dict){const h=$('h0');let txt='';h.textContent=T('กำลังฟัง...','Listening...');dict.start().catch(()=>{h.textContent=T('เปิดไมค์ไม่ได้','Mic unavailable')});
   const off=dict.onFinal(({text})=>{txt+=text});const st=dict.onState(({state})=>{if(state==='idle'){const ok=norm(txt).includes('สวัสดี');h.textContent=(txt||'—')+(ok?' ✓':'');h.className='heard '+(ok?'good':'bad');if(ok)S.q.ok++;try{off&&off();st&&st()}catch(e){}setTimeout(()=>{S.q.i++;render()},1500)}});setTimeout(()=>{dict.stop().catch(()=>{})},4000);return}
- if(b.id==='next'){if(S.step===L().st.length-1){S.view='home';render();window.scrollTo({top:0});return}return go(S.step+1)}
+ if(b.id==='next'){if(S.step===L().st.length-1){S.view='study';render();window.scrollTo({top:0});return}return go(S.step+1)}
  if(b.id==='back')return go(S.step-1);
  if(b.dataset.step)return go(+b.dataset.step);
  if(b.id==='tg-m'){S.male=true;return render()} if(b.id==='tg-f'){S.male=false;return render()}

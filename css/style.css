@@ -66,7 +66,22 @@ main{max-width:880px;margin:0 auto;padding:16px 16px 120px}
 .heard{font-size:18px;margin-top:8px}
 .hide-ro .ro{display:none}
 .lang-th .en-only{display:none}.lang-en .th-only{display:none}
-.home-view .nav,.home-view .steps{display:none}
+.steps{display:none}
+.steps.show{display:flex}
+.nav{display:none}
+.nav.show{display:block}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px max(16px,5vw) calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabbar.hide{display:none}
+.tab{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;color:var(--mute);font-size:12px;border-radius:10px}
+.tab .ic{font-size:22px;line-height:1}
+.tab[aria-pressed=true]{color:var(--red);font-weight:600}
+main{padding-bottom:84px}
+.profile-hd{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;font-family:Mitr,sans-serif}
+.settings-grp{margin-top:18px}
+.settings-grp .bar{padding-bottom:0}
+.continue-card{border:2px solid var(--red);border-radius:14px;padding:16px;margin:14px 0;background:var(--tag4)}
+.continue-card .ltitle{font-size:18px;font-weight:600;margin:4px 0}
 .stats-row{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 20px;text-align:center;min-width:88px}
 .stat .score{font-size:30px;margin-bottom:2px}

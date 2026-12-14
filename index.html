@@ -16,12 +16,6 @@
    <h1 id="ttl">TewThai</h1>
    <p id="sub"></p>
    <div class="bar" role="group" aria-label="lesson" id="lesson-switch"></div>
-   <div class="bar" role="group" aria-label="settings">
-    <button class="tog" id="tg-m" aria-pressed="true">ครับ · male</button>
-    <button class="tog" id="tg-f" aria-pressed="false">ค่ะ · female</button>
-    <button class="tog" id="tg-ro" aria-pressed="true">Karaoke</button>
-    <button class="tog" id="tg-lang" aria-pressed="false">อธิบาย: ไทย</button>
-   </div>
   </div>
   <svg viewBox="0 0 220 170" aria-label="จานผัดกะเพราหมูไข่ดาว">
    <ellipse cx="112" cy="150" rx="96" ry="14" fill="#000" opacity=".18"/>
@@ -41,10 +35,15 @@
 </header>
 <nav class="steps" id="steps" aria-label="lesson steps"></nav>
 <main id="main"></main>
-<div class="nav"><div class="in">
+<div class="nav" id="lessonnav"><div class="in">
  <button class="btn sec" id="back">ย้อน</button>
  <button class="btn" id="next">ต่อไป</button>
 </div></div>
+<nav class="tabbar" id="tabbar" aria-label="main tabs">
+ <button class="tab" data-tab="home" aria-pressed="true"><span class="ic">⌂</span><span>Home</span></button>
+ <button class="tab" data-tab="study" aria-pressed="false"><span class="ic">▤</span><span>Study</span></button>
+ <button class="tab" data-tab="me" aria-pressed="false"><span class="ic">☺</span><span>Me</span></button>
+</nav>
 <script src="js/lessons/template.js"></script>
 <script src="js/lessons/lesson-0.js"></script>
 <script src="js/lessons/lesson-1.js"></script>
