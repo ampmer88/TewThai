@@ -170,3 +170,29 @@ main{padding-bottom:84px}
 .tile.ro-t{font-family:"Noto Sans",sans-serif;color:var(--redd)}
 .tile.ro-t.ghost{color:transparent}
 .bld-fb .ro{margin-top:4px}
+/* Home: block path (Mimo-style) */
+.mhome{padding:0}
+.mchips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mchip{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:20px}
+.mchip b{font-family:Mitr,sans-serif;font-weight:500}.mchip span{font-size:13px;color:var(--mute)}
+.mcourse{width:100%;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:54px;padding:0 16px;font:inherit;font-weight:600;color:var(--ink);text-align:start}
+.mc-i{font-size:22px;color:var(--mute)}
+.mfield{margin-top:14px;padding:18px 0 8px;border-radius:20px;background-color:light-dark(#f4f1ec,#1d1612);background-image:radial-gradient(circle,var(--line) 4px,transparent 4.5px);background-size:52px 52px;background-position:center 30px}
+.munit{margin-bottom:22px}
+.mbanner{margin:0 12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:3px solid color-mix(in srgb,var(--uc) 30%,var(--line));border-radius:999px;padding:12px 14px 12px 24px}
+.mb-n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--uc)}
+.mb-h{font-family:Mitr,sans-serif;font-size:21px;line-height:1.15}
+.mb-r{position:relative;width:64px;height:64px;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px}
+.mb-r .ring{position:absolute;inset:0}
+.mpath{position:relative;width:320px;margin:0 auto}
+.mlinks{position:absolute;inset:0;overflow:visible}
+.mtile{position:absolute;width:80px;height:80px;transform:translate(-50%,-50%);border-radius:24px;border:3px solid transparent;display:grid;place-items:center;font-size:32px;cursor:pointer;padding:0;transition:transform .1s}
+.mtile:active{transform:translate(-50%,calc(-50% + 4px))}
+.mtile.done{background:color-mix(in srgb,var(--uc) 45%,var(--card));border-color:var(--uc);box-shadow:0 7px 0 color-mix(in srgb,var(--uc) 85%,#000)}
+.mtile.done .tick{color:color-mix(in srgb,var(--uc) 80%,#000);font-size:38px;font-weight:800}
+.mtile.next{background:var(--card);border-color:var(--line);box-shadow:0 7px 0 var(--line),0 0 0 6px var(--bg),0 0 0 10px var(--uc)}
+.mtile.next .playi{color:var(--ink);font-size:34px;margin-left:5px}
+.mtile.todo{background:light-dark(#ebe6df,#2c231e);border-color:light-dark(#e0d9d0,#372c26);box-shadow:0 7px 0 light-dark(#d8d0c6,#3d312a)}
+.mtile.todo .emo{filter:grayscale(1);opacity:.55}
+.mlbl{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:120px;font-size:12px;line-height:1.25;color:var(--mute);text-align:center;font-weight:600}
+.mtile.next .mlbl{color:var(--ink)}

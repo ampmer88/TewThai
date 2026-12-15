@@ -46,42 +46,37 @@ const settingsHTML=()=>`<div class="bar settings-grp" role="group" aria-label="s
 
 const nextLessonKey=()=>lessonKeys.find(k=>!S.completedLessons.has(k));
 
-const pathHTML=()=>{const nk=nextLessonKey();
- const rowH=92,colL=22,colR=78;
- const seq=[];
- UNITS.forEach((u,ui)=>{
-  u.keys.filter(k=>LES[k]).forEach(k=>seq.push({type:'lesson',k,color:u.color}));
-  seq.push({type:'milestone',color:u.color,unitIdx:ui,keys:u.keys,labelTh:u.title[0].replace(/^ยูนิต \d+ /,'')+' สำเร็จ!',labelEn:'Unit '+(ui+1)+' complete!'});
- });
- const nodes=seq.map((n,i)=>({...n,x:i%2===0?colL:colR,y:i*rowH+rowH/2}));
- const totalH=nodes.length*rowH;
- const segs=nodes.slice(1).map((n,i)=>`<path d="M ${nodes[i].x} ${nodes[i].y} L ${n.x} ${n.y}" fill="none" stroke="${n.color}" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".55"/>`).join('');
- const dots=nodes.map(n=>{
-  if(n.type==='milestone'){
-   const achieved=n.keys.every(k=>!LES[k]||S.completedLessons.has(k));
-   return `<div class="path-milestone ${achieved?'achieved':''}" style="left:${n.x}%;top:${n.y}px;${achieved?`background:${n.color};border-color:${n.color}`:''}">🏆<span class="lbl">${T(n.labelTh,n.labelEn)}</span></div>`;
-  }
-  const done=S.completedLessons.has(n.k),isNext=n.k===nk;
-  const cls=done?'done':isNext?'next':'';
-  const borderStyle=!done&&!isNext?`border-color:${n.color}`:'';
-  return `<button class="path-node ${cls}" style="left:${n.x}%;top:${n.y}px;${borderStyle}" data-open-lesson="${n.k}">${done?'✓':LESSON_ICON[n.k]||n.k}<span class="lbl">${T(LES[n.k].t[0].replace(/^บท ?\d+ ?/,''),LES[n.k].t[1].replace(/^Lesson \d+:? ?/,''))}</span></button>`}).join('');
- return `<div class="path-wrap" style="height:${totalH}px">
-  <svg class="path-svg" viewBox="0 0 100 ${totalH}" preserveAspectRatio="none">${segs}</svg>
-  ${dots}
+// Home path: one block per unit, a banner with a % ring, then square tiles snaking
+// centre → right → centre → left, joined by rounded right-angle lines. Lessons stay open in any order.
+const PATH_W=320,TILE=80,ROW=150,COLS=[160,262,160,58];
+const ringSVG=(pct,color)=>{const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/>${pct?`<circle cx="32" cy="32" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 32 32)"/>`:""}</svg>`};
+const linkPath=(a,b)=>{const h=TILE/2,rr=18;
+ if(a.x===b.x)return `M ${a.x} ${a.y+h} V ${b.y-h}`;
+ const d=b.x>a.x?1:-1;
+ return `M ${a.x+d*h} ${a.y} H ${b.x-d*rr} Q ${b.x} ${a.y} ${b.x} ${a.y+rr} V ${b.y-h}`};
+const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
+ const dn=ks.filter(k=>S.completedLessons.has(k)).length,pct=ks.length?Math.round(dn/ks.length*100):0;
+ const pts=ks.map((k,i)=>({k,x:COLS[i%COLS.length],y:i*ROW+60}));
+ const H=pts.length?pts[pts.length-1].y+TILE/2+50:0;
+ const links=pts.slice(1).map((p,i)=>{const done=S.completedLessons.has(pts[i].k);return `<path d="${linkPath(pts[i],p)}" fill="none" stroke="${done?u.color:'var(--line)'}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" ${done?'opacity=".55"':''}/>`}).join('');
+ const tiles=pts.map(p=>{const done=S.completedLessons.has(p.k),isNext=p.k===nk,l=LES[p.k];
+  const cls=done?'done':isNext?'next':'todo';
+  const icon=done?'<span class="tick">✓</span>':isNext?'<span class="playi">▶</span>':`<span class="emo">${LESSON_ICON[p.k]||p.k}</span>`;
+  const name=T(l.t[0].replace(/^บท ?\d+ ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
+  return `<button class="mtile ${cls}" style="left:${p.x}px;top:${p.y}px" data-open-lesson="${p.k}" aria-label="${T('บท','Lesson')} ${p.k}: ${name}${done?' ✓':''}">${icon}<span class="mlbl">${p.k}. ${name}</span></button>`}).join('');
+ return `<div class="munit" style="--uc:${u.color}">
+  <div class="mbanner"><div class="mb-t"><div class="mb-n">${T('ยูนิต','Unit')} ${ui+1}</div><div class="mb-h">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</div></div>
+   <div class="mb-r">${ringSVG(pct,u.color)}<span>${pct===100?'🏆':pct+'%'}</span></div></div>
+  <div class="mpath" style="height:${H}px"><svg class="mlinks" width="${PATH_W}" height="${H}" viewBox="0 0 ${PATH_W} ${H}" aria-hidden="true">${links}</svg>${tiles}</div>
  </div>`};
+const pathHTML=()=>{const nk=nextLessonKey();return UNITS.map((u,ui)=>unitPathHTML(u,ui,nk)).join('')};
 
-const homeTabHTML=()=>{const nk=nextLessonKey();
- return `<section class="card home">
- <h2>${T('เรียนพูดไทย','Learn to speak Thai')}</h2>
- <p class="lead">${T('สำหรับนักท่องเที่ยวและคนต่างชาติที่อยู่ในไทย','For tourists & expats living in Thailand.')}</p>
- <div class="stats-row"><div class="stat"><div class="score">${S.xp}</div><div class="lbl">XP</div></div><div class="stat"><div class="score">${S.completedLessons.size}/${lessonKeys.length}</div><div class="lbl">${T('บทเรียนจบ','lessons done')}</div></div></div>
- ${nk!==undefined?`<h3 style="margin-top:18px">${T('เรียนต่อ','Continue learning')}</h3>
-  <button class="continue-card" data-open-lesson="${nk}" style="display:block;width:100%;text-align:start">
-   <div class="lnum">${T('บท','Lesson')} ${nk}</div><div class="ltitle">${T(LES[nk].t[0],LES[nk].t[1])}</div><div class="lsub">${T(LES[nk].s[0],LES[nk].s[1])}</div>
-  </button>`:`<p class="lead">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`}
- <h3 style="margin-top:28px">${T('เส้นทางการเรียน','Your path')}</h3>
- ${pathHTML()}
- </section>`};
+const homeTabHTML=()=>`<section class="home mhome">
+ <div class="mchips"><div class="mchip">⭐ <b>${S.xp}</b> <span>XP</span></div><div class="mchip">📘 <b>${S.completedLessons.size}/${lessonKeys.length}</b> <span>${T('บทเรียนจบ','lessons')}</span></div></div>
+ <button class="mcourse" data-tab="study"><span class="mc-i" aria-hidden="true">☰</span><span>${T('เรียนพูดไทย · นักท่องเที่ยวและคนต่างชาติ','Speaking Thai · tourists & expats')}</span></button>
+ <div class="mfield">${pathHTML()}</div>
+ ${nextLessonKey()===undefined?`<p class="lead" style="text-align:center">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`:''}
+</section>`;
 
 const convOpen=()=>{if(!S.cOpenU){const nk=nextLessonKey();const i=UNITS.findIndex(u=>u.keys.includes(nk));S.cOpenU=new Set([i<0?0:i])}return S.cOpenU};
 const conversationsHTML=()=>{const nk=nextLessonKey(),op=convOpen(),allOpen=UNITS.every((u,i)=>op.has(i));
