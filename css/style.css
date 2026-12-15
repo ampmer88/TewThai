@@ -279,3 +279,8 @@ body.inles .nav{border-top:2px solid var(--line)}
 .rt-opts{display:grid;gap:8px}
 .rt-o{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 14px;min-height:0;text-align:start}
 .rt-o .th{font-size:19px}
+/* Sounds drill: 5 question dots + result */
+.pdots{display:flex;gap:8px;justify-content:center;margin:14px 0 6px}
+.pd{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.pd.ok{background:var(--basil)}.pd.no{background:var(--redd)}.pd.cur{box-shadow:0 0 0 3px var(--yolk)}
+.pdone{text-align:center;display:grid;gap:8px;justify-items:center;margin-top:8px}

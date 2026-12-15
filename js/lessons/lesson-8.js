@@ -71,7 +71,7 @@ function views(App){
   <li><b>ไก่ gài</b> ${T('ไม่มีลมพ่นออกมา เหมือน k ในคำว่า <i>sky</i> (แม้คาราโอเกะเขียน g แต่ไม่ใช่ g ในภาษาอังกฤษ)','no puff, like the k in <i>sky</i> (written g, but not an English g)')}</li></ul>
   <p class="lead">${T('ลองเอามือไว้หน้าปาก พูด ไข่ แล้วจะรู้สึกลมโดนมือ พูด ไก่ แล้วแทบไม่รู้สึก จากนั้นกดฟังแล้วเลือกคำที่ได้ยิน','Hold your hand in front of your mouth: you feel air on kài, almost none on gài. Then listen and pick what you hear.')}</p>
   <div class="big"><button class="opt" data-pair="ไก่"><div class="th">ไก่</div><div class="ro">gài</div><div class="en">chicken · no puff of air</div></button><button class="opt" data-pair="ไข่"><div class="th">ไข่</div><div class="ro">kài</div><div class="en">egg · puff of air</div></button></div>
-  <div class="row"><button class="btn" id="pairplay">${p.n?T('▶ ข้อถัดไป','▶ Next sound'):T('▶ เริ่มฟัง','▶ Start')}</button><span>${T('ถูก','Correct')} ${p.ok}/${p.n}</span></div>
+  ${window.TEWTHAI_PAIR_STATUS(App)}
   <div class="fb" id="pairfb"></div>
   `},
  ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>

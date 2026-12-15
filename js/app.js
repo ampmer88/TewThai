@@ -223,9 +223,12 @@ document.addEventListener('click',e=>{
  if(b.dataset.say)return say(b.dataset.say,b);
  if(b.id==='playreal'){const C=data().casual||[];(async()=>{for(const c of C){await say(c.v);await say(fill(c.m));}})();return}
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
- if(b.id==='pairplay'){const SP=data().soundPair;if(!SP)return;S.pair.cur=Math.random()<.5?SP.a.th:SP.b.th;$('pairfb').textContent='';document.querySelectorAll('[data-pair]').forEach(x=>x.className='opt');return say(S.pair.cur,b)}
+ if(b.id==='pair-reset'){S.pair={n:0,ok:0,cur:null};return render()}
+ if(b.id==='pairplay'){const SP=data().soundPair;if(!SP)return;const p=S.pair;if(p.n>=window.TEWTHAI_PAIR_N)return;
+  if(!p.seq){const a=Math.random()<.5;p.seq=[SP.a.th,SP.a.th,SP.b.th,SP.b.th,a?SP.a.th:SP.b.th].sort(()=>Math.random()-.5)}
+  if(p.cur)return say(p.cur,b);p.cur=p.seq[p.n];render();$('pairfb').textContent='';return say(S.pair.cur,$('pairplay'))}
  if(b.dataset.pair){const p=S.pair;if(!p.cur){$('pairfb').textContent=T('กด "เริ่มฟัง" ก่อน','Tap Start first');return}
-  const ok=b.dataset.pair===p.cur;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;render();
+  const ok=b.dataset.pair===p.cur;p.res=p.res||[];p.res[p.n]=ok;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;render();
   const fb=$('pairfb');fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก! ','Right! ')+was:T('ยังไม่ใช่ เสียงนั้นคือ ','Not quite, it was ')+was;
   document.querySelector(`[data-pair="${was}"]`).classList.add(ok?'ok':'no');return}
  if(b.dataset.rp){const RP=data().RP;const r=RP[S.rp],o=r.o[+b.dataset.rp];const fb=$('rpfb');
