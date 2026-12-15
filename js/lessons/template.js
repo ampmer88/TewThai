@@ -92,25 +92,31 @@ window.TEWTHAI_BUILD_CHECK=function(S){const B=S.bld,it=B.items[B.i];
  B.res=B.pick.map(k=>it.bank[k]).join(' ')===it.ans.join(' ')?'ok':'no';if(B.res==='ok')B.ok++;return B.res};
 
 
-// Bargain mode (role-play in shopping lessons): seller's mood meter + live price tag.
-// RP entries carry .price; an option's 6th field is its mood change (default +5 right, -20 wrong).
+// Role-play mood meter (every lesson): the other person's mood goes up with good answers and down with
+// wrong or rude ones. Shopping lessons (cfg.bargain) also show a live price tag and a deal summary.
+// RP entries may carry .price; an option's 6th field is its mood change (default +5 right, -20 wrong).
 window.TEWTHAI_MOOD_START=70;
 const moodFace=m=>{const c=m>=60?'#2f9e44':m>=30?'#e8590c':'#c92a2a',mouth=m>=60?'M11 21 Q18 27 25 21':m>=30?'M11 23 L25 23':'M11 25 Q18 19 25 25';
  return `<svg viewBox="0 0 36 36" width="40" height="40" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="${c}"/><circle cx="12.5" cy="14" r="2.2" fill="#fff"/><circle cx="23.5" cy="14" r="2.2" fill="#fff"/><path d="${mouth}" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`};
 const baht=n=>'฿'+n.toLocaleString('en-US');
-window.TEWTHAI_BARGAIN_BAR=function(App,BG,r){const {T,S}=App;const m=Math.max(0,Math.min(100,S.mood==null?window.TEWTHAI_MOOD_START:S.mood));
- const col=m>=60?'#2f9e44':m>=30?'#e8590c':'#c92a2a',pr=r.price||BG.start;
- return `<div class="bgbar"><div class="bg-mood">${moodFace(m)}<div class="bg-m"><div class="bg-lbl">${T('อารมณ์แม่ค้า','Seller\'s mood')}</div><div class="bg-track"><div class="bg-fill" style="width:${m}%;background:${col}"></div></div></div></div>
-  <div class="bg-price"><div class="bg-lbl">${T('ราคาตอนนี้','Price now')}</div><div class="bg-now">${pr<BG.start?`<s>${baht(BG.start)}</s> `:''}${baht(pr)}</div></div></div>`};
-window.TEWTHAI_BARGAIN_END=function(App,BG,RP){const {T,S}=App;const per=RP[RP.length-1].price,tot=per*BG.qty,full=BG.start*BG.qty,save=Math.round((1-tot/full)*100),m=S.mood;
- const stars=m>=85?3:m>=60?2:1;
- return `<div class="bgend"><h2>${T('ต่อราคาสำเร็จ!','Deal done!')}</h2>
-  <div class="bg-stars">${[0,1,2].map(i=>`<span class="wstar ${i<stars?'on':''}">★</span>`).join('')}</div>
-  <div class="bg-sum"><div><div class="bg-lbl">${T('ราคาเต็ม','Full price')}</div><div><s>${baht(full)}</s></div></div><div><div class="bg-lbl">${T('คุณจ่าย','You paid')}</div><div class="bg-big">${baht(tot)}</div></div><div><div class="bg-lbl">${T('ประหยัด','Saved')}</div><div class="bg-big">${save}%</div></div></div>
-  <div class="bg-mood" style="justify-content:center">${moodFace(m)}<span>${m>=85?T('แม่ค้ายิ้มแก้มปริ แถมของให้ด้วย','The seller loved you — and threw in a gift.'):m>=60?T('แม่ค้าพอใจ ตกลงกันได้ดี','The seller is happy. A fair deal.'):T('ได้ของ แต่แม่ค้าไม่ค่อยปลื้ม ลองสุภาพขึ้นอีกนิด','You got it, but the seller wasn\'t thrilled. Try being a bit more polite.')}</span></div>
+const whoTh=c=>(c.otherTh||'คู่สนทนา').replace(/\s*\(.*?\)/g,''),whoEn=c=>(c.otherEn||'They').replace(/\s*\(.*?\)/g,'');
+window.TEWTHAI_MOOD_LEAD=(App,c)=>c.bargain?App.T('ต่อราคาให้ได้ถูกที่สุด แต่อย่าให้แม่ค้าโกรธ!','Get the best price — but keep the seller happy!'):App.T(`เลือกสิ่งที่จะพูด พูดดีแล้ว${whoTh(c)}จะอารมณ์ดี`,`Choose what to say. Say the right thing and keep the ${whoEn(c).toLowerCase()} happy.`);
+window.TEWTHAI_MOOD_BAR=function(App,c,r){const {T,S}=App;const m=Math.max(0,Math.min(100,S.mood==null?window.TEWTHAI_MOOD_START:S.mood));
+ const col=m>=60?'#2f9e44':m>=30?'#e8590c':'#c92a2a',BG=c.bargain,pr=r&&r.price;
+ return `<div class="bgbar"><div class="bg-mood">${moodFace(m)}<div class="bg-m"><div class="bg-lbl">${T('อารมณ์ของ'+whoTh(c),whoEn(c)+'\'s mood')}</div><div class="bg-track"><div class="bg-fill" style="width:${m}%;background:${col}"></div></div></div></div>
+  ${BG&&pr?`<div class="bg-price"><div class="bg-lbl">${T('ราคาตอนนี้','Price now')}</div><div class="bg-now">${pr<BG.start?`<s>${baht(BG.start)}</s> `:''}${baht(pr)}</div></div>`:''}</div>`};
+const starsHTML=n=>`<div class="bg-stars">${[0,1,2].map(i=>`<span class="wstar ${i<n?'on':''}">★</span>`).join('')}</div>`;
+window.TEWTHAI_MOOD_END=function(App,c,RP){const {T,S}=App;const m=S.mood==null?window.TEWTHAI_MOOD_START:S.mood,stars=m>=85?3:m>=60?2:1,BG=c.bargain;
+ const line=BG?(m>=85?T('คนขายยิ้มแก้มปริ ได้ราคาดีแบบไม่เสียน้ำใจ','The seller loved you — a great deal, no hard feelings.'):m>=60?T('คนขายพอใจ ตกลงกันได้ดี','The seller is happy. A fair deal.'):T('ได้ของ แต่คนขายไม่ค่อยปลื้ม ลองสุภาพขึ้นอีกนิด','You got it, but the seller wasn\'t thrilled. Try being a bit more polite.'))
+  :(m>=85?T(`${whoTh(c)}ประทับใจมาก คุยกันลื่นไหล`,`The ${whoEn(c).toLowerCase()} was impressed — smooth conversation!`):m>=60?T(`${whoTh(c)}เข้าใจคุณดี คุยกันรู้เรื่อง`,`The ${whoEn(c).toLowerCase()} understood you well.`):T(`คุยจบได้ แต่${whoTh(c)}งงๆ อยู่บ้าง ลองเล่นอีกรอบ`,`You got through it, but the ${whoEn(c).toLowerCase()} was a bit confused. Try again.`));
+ let sum='';if(BG){const per=RP[RP.length-1].price,tot=per*(BG.qty||1),full=BG.start*(BG.qty||1),save=Math.round((1-tot/full)*100);
+  sum=`<div class="bg-sum"><div><div class="bg-lbl">${T('ราคาเต็ม','Full price')}</div><div><s>${baht(full)}</s></div></div><div><div class="bg-lbl">${T('คุณจ่าย','You paid')}</div><div class="bg-big">${baht(tot)}</div></div><div><div class="bg-lbl">${T('ประหยัด','Saved')}</div><div class="bg-big">${save}%</div></div></div>`}
+ return `<div class="bgend"><h2>${BG?T('ต่อราคาสำเร็จ!','Deal done!'):T(c.doneTh||'สำเร็จ!',c.doneEn||'Done!')}</h2>${starsHTML(stars)}
+  ${BG?'':`<p class="lead">${T(c.doneSubTh||'จบบทสนทนาแล้ว',c.doneSubEn||'You made it through the conversation.')}</p>`}${sum}
+  <div class="bg-mood" style="justify-content:center">${moodFace(m)}<span>${line}</span></div>
   <button class="btn sec" id="rpreset">${T('เล่นอีกครั้ง','Play again')}</button></div>`};
-window.TEWTHAI_BARGAIN_FAIL=function(App,BG){const {T}=App;
- return `<div class="bgend"><h2>${T('แม่ค้าไม่ขายแล้ว!','The seller won\'t sell to you!')}</h2><div class="bg-mood" style="justify-content:center">${moodFace(0)}<span>${T('พูดห้วนหรือกดราคามากไป ต่อราคาแบบไทยต้องยิ้ม สุภาพ และใช้ "ได้ไหม"','Too blunt or too pushy. Thai bargaining means smiling, being polite and asking "dâi mǎi".')}</span></div>
+window.TEWTHAI_MOOD_FAIL=function(App,c){const {T}=App;const BG=c.bargain;
+ return `<div class="bgend"><h2>${BG?T('แม่ค้าไม่ขายแล้ว!','The seller won\'t sell to you!'):T(`${whoTh(c)}ไม่อยากคุยต่อแล้ว`,`The ${whoEn(c).toLowerCase()} has had enough!`)}</h2><div class="bg-mood" style="justify-content:center">${moodFace(0)}<span>${BG?T('พูดห้วนหรือกดราคามากไป ต่อราคาแบบไทยต้องยิ้ม สุภาพ และใช้ "ได้ไหม"','Too blunt or too pushy. Thai bargaining means smiling, being polite and asking "dâi mǎi".'):T('ตอบไม่ตรงคำถามหลายครั้งเกินไป ฟังคำถามให้ดีแล้วลองใหม่','Too many answers missed the point. Listen carefully and try again.')}</span></div>
   <button class="btn" id="rpreset">${T('ลองใหม่','Try again')}</button></div>`};
 window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
  const {T,fill,fillr,tag,pb,S}=App;
@@ -133,10 +139,10 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
   ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
    ${SPEAK.map(i=>{const p=PH[i];return `<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="row"><button class="btn mic" data-mic="${i}">${T('● พูด','● Speak')}</button><span class="heard" id="h${i}"></span></div></div>`}).join('')}`,
   ()=>{const r=RP[Math.min(S.rp,RP.length-1)],BG=cfg.bargain;
-   if(BG&&S.rpFail)return window.TEWTHAI_BARGAIN_FAIL(App,BG);
-   if(BG&&S.rp>=RP.length)return window.TEWTHAI_BARGAIN_END(App,BG,RP);
+   if(S.rpFail)return window.TEWTHAI_MOOD_FAIL(App,cfg);
+   if(S.rp>=RP.length)return window.TEWTHAI_MOOD_END(App,cfg,RP);
    if(S.rp>=RP.length)return `<h2>${T(cfg.doneTh||'สำเร็จ!',cfg.doneEn||'Done!')}</h2><p class="lead">${T(cfg.doneSubTh||'จบบทสนทนาแล้ว',cfg.doneSubEn||'You made it through the conversation.')}</p><button class="btn sec" id="rpreset">${T('เล่นอีกครั้ง','Play again')}</button>`;
-   return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${BG?T('ต่อราคาให้ได้ถูกที่สุด แต่อย่าให้แม่ค้าโกรธ!','Get the best price — but keep the seller happy!'):T('เลือกสิ่งที่จะพูด','Choose what to say.')}</p>${BG?window.TEWTHAI_BARGAIN_BAR(App,BG,r):''}
+   return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${window.TEWTHAI_MOOD_LEAD(App,cfg)}</p>${window.TEWTHAI_MOOD_BAR(App,cfg,r)}
    <div class="chat"><div class="msg"><div class="who">${other()} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
    <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
   ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('เริ่มจากแบบที่คนไทยพูดกันจริงในชีวิตประจำวัน สั้น เร็ว ตัดคำเยอะ ฟังให้คุ้นหูก่อน ยังไม่ต้องเข้าใจทุกคำ','Start with how Thais really talk day to day: short, fast, lots of words dropped. Just let your ear get used to it — no need to catch every word.')}</p>

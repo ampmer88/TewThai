@@ -185,7 +185,8 @@ const cfg={
      "ยังไม่ได้ลองเลย",
      "You haven't tried it yet."
     ]
-   ]
+   ],
+   "price": 400
   },
   {
    "v": "มีดำ ขาว แล้วก็น้ำเงินค่ะ",
@@ -207,7 +208,8 @@ const cfg={
      "ร้านไม่มีสีแดง",
      "They don't have red."
     ]
-   ]
+   ],
+   "price": 400
   },
   {
    "v": "ได้ค่ะ",
@@ -229,7 +231,8 @@ const cfg={
      "ยังไม่ได้ซื้อ",
      "You haven't bought it yet."
     ]
-   ]
+   ],
+   "price": 400
   },
   {
    "v": "ข้างหลังค่ะ ม่านสีเขียว",
@@ -251,7 +254,8 @@ const cfg={
      "ตรงข้ามกับที่ต้องการ",
      "That's the opposite."
     ]
-   ]
+   ],
+   "price": 400
   },
   {
    "v": "นี่ค่ะ ไซซ์แอล",
@@ -273,7 +277,8 @@ const cfg={
      "เลือกสีไปแล้ว",
      "You already chose a colour."
     ]
-   ]
+   ],
+   "price": 400
   },
   {
    "v": "สวยค่ะ เอาไหมคะ",
@@ -294,8 +299,17 @@ const cfg={
      0,
      "ชมได้ แต่ยังไม่ได้ตอบ",
      "Nice compliment, but not an answer."
+    ],
+    [
+     "สองร้อยได้ไหม#",
+     "sɔ̌ɔng-rɔ́ɔi dâi mǎi #",
+     0,
+     "ต่ำเกินไป ครึ่งราคาแบบนี้คนขายไม่พอใจ",
+     "Too low — half price will annoy the seller.",
+     -30
     ]
-   ]
+   ],
+   "price": 400
   },
   {
    "v": "สามร้อยแปดสิบละกันค่ะ ใส่ถุงไหมคะ",
@@ -317,7 +331,8 @@ const cfg={
      "ลองไปแล้ว",
      "You already tried it on."
     ]
-   ]
+   ],
+   "price": 380
   },
   {
    "v": "ได้ค่ะ สามร้อยแปดสิบค่ะ",
@@ -339,7 +354,8 @@ const cfg={
      "ตกลงราคาไปแล้ว",
      "The price is already agreed."
     ]
-   ]
+   ],
+   "price": 380
   },
   {
    "v": "เก็บใบเสร็จไว้นะคะ เปลี่ยนได้ในเจ็ดวัน",
@@ -361,7 +377,8 @@ const cfg={
      "มันพอดีแล้ว",
      "It already fits."
     ]
-   ]
+   ],
+   "price": 380
   }
  ],
  "casual": [
@@ -516,7 +533,15 @@ const cfg={
  "doneSubTh": "คุณถามราคา ต่อราคา เลือกไซซ์และสี ขอลอง และจ่ายเงินได้ครบแล้ว",
  "doneSubEn": "You can ask prices, bargain, choose sizes and colours, try things on and pay.",
  "nextTh": "ยูนิตหน้า: ธุระประจำวัน",
- "nextEn": "Next unit: everyday errands"
+ "nextEn": "Next unit: everyday errands",
+ "bargain": {
+  "start": 400,
+  "qty": 1,
+  "item": [
+   "เสื้อ",
+   "shirt"
+  ]
+ }
 };
 cfg.makeViews=App=>window.TEWTHAI_MAKE_STANDARD_LESSON(App,cfg);
 window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};

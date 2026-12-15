@@ -77,8 +77,8 @@ function views(App){
  ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
   ${[1,4,5].map(i=>{const p=PH[i];return `<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="row"><button class="btn mic" data-mic="${i}">${T('● พูด','● Speak')}</button><span class="heard" id="h${i}"></span></div></div>`}).join('')}
   <p class="note">${T('ในแอปจริงจะอัดเสียงแล้วเปิดเทียบกับเสียงเจ้าของภาษา หน้านี้ใช้การแปลงเสียงเป็นข้อความ และใช้ได้เฉพาะบางเบราว์เซอร์','The real app records you and plays it beside a native speaker. This uses speech-to-text instead, which only works in some browsers.')}</p>`,
- ()=>{const r=RP[Math.min(S.rp,RP.length-1)];if(S.rp>=RP.length)return `<h2>${T('สั่งสำเร็จ!','Order complete!')}</h2><p class="lead">${T('คุณสั่งกะเพราหมูไข่ดาว ได้อาหารแล้ว','You got your basil pork with a fried egg.')}</p><button class="btn sec" id="rpreset">${T('เล่นอีกครั้ง','Play again')}</button>`;
-  return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('คุณคือลูกค้า เลือกสิ่งที่จะพูด','You are the customer. Choose what to say.')}</p>
+ ()=>{const r=RP[Math.min(S.rp,RP.length-1)],MC=window.TEWTHAI_LESSONS[8];if(S.rpFail)return window.TEWTHAI_MOOD_FAIL(App,MC);if(S.rp>=RP.length)return window.TEWTHAI_MOOD_END(App,MC,RP);if(S.rp>=RP.length)return `<h2>${T('สั่งสำเร็จ!','Order complete!')}</h2><p class="lead">${T('คุณสั่งกะเพราหมูไข่ดาว ได้อาหารแล้ว','You got your basil pork with a fried egg.')}</p><button class="btn sec" id="rpreset">${T('เล่นอีกครั้ง','Play again')}</button>`;
+  return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('คุณคือลูกค้า เลือกสิ่งที่จะพูด','You are the customer. Choose what to say.')}</p>${window.TEWTHAI_MOOD_BAR(App,MC,r)}
   <div class="chat"><div class="msg"><div class="who">${T('แม่ค้า','Vendor')} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
   <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
  ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('เริ่มจากเสียงที่ได้ยินจริงที่ร้านตามสั่ง แม่ค้าพูดเร็วและสั้นกว่าในตำรามาก ฟังให้คุ้นหูก่อน ยังไม่ต้องเข้าใจทุกคำ ลองจับว่าลูกค้าสั่งอะไร','Start with what you actually hear at a food stall: much faster and shorter than the textbook. Just get used to it — what did the customer order?')}</p>
@@ -100,7 +100,7 @@ window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
 window.TEWTHAI_LESSONS[8]={
  t:['บท 8 สั่งที่ร้านตามสั่ง','Lesson 8: Ordering at a food stall'],
  s:['ยูนิต 3 อาหาร · ประมาณ 20 นาที · 17 วลี','Unit 3 Food · about 20 min · 17 phrases'],
- steps:STEPS, makeViews:views, PH, RP, MENU, casual:CASUAL, spoken:SPOKEN,
+ steps:STEPS, makeViews:views, PH, RP, otherTh:'แม่ค้า', otherEn:'Vendor', doneTh:'สั่งสำเร็จ!', doneEn:'Order complete!', doneSubTh:'คุณสั่งกะเพราหมูไข่ดาว ได้อาหารแล้ว', doneSubEn:'You got your basil pork with a fried egg.', MENU, casual:CASUAL, spoken:SPOKEN,
  soundPair:{a:{th:'ไก่',ro:'gài',en:'chicken'},b:{th:'ไข่',ro:'kài',en:'egg'}},
  realQuiz:{opts:[
   ['ป้า','bpâa',1,'ถูก "ป้า" เหมาะกับคนวัยแม่','Right: "bpâa" fits someone your mum\'s age'],
