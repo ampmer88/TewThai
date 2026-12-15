@@ -93,7 +93,7 @@ const aligned=strokes=>{const pts=strokes.flat();if(!pts.length)return strokes;
  return strokes.map(s=>s.map(p=>[cx+(p[0]-icx)*sx,cy+(p[1]-icy)*sy]))};
 const score=()=>{masks();const a=rawScore(W.strokes),b=rawScore(aligned(W.strokes));
  const f=o=>Math.min(o.cov,o.pre),best=f(b)>f(a)?b:a,sc=f(best);
- const pass=best.cov>=0.72&&best.pre>=0.8;const stars=!pass?0:sc>=0.92?3:sc>=0.84?2:1;
+ const pass=best.cov>=0.65&&best.pre>=0.65;const stars=!pass?0:sc>=0.9?3:sc>=0.78?2:1;
  return {cov:Math.round(best.cov*100),pre:Math.round(best.pre*100),pass,stars}};
 
 const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*SZ/r.width,(e.clientY-r.top)*SZ/r.height]};
