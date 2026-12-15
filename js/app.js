@@ -54,6 +54,7 @@ const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce
 const floatXP=n=>{const d=document.createElement('div');d.className='xpfloat';d.textContent=`+${n} XP`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)};
 const win=n=>{S.xp+=n;S.ans.ok++;S.ans.n++;sfx(true);floatXP(n);const x=document.querySelector('.lb-xp');if(x)x.textContent='⭐ '+S.xp};
 const miss=()=>{S.ans.n++;sfx(false)};
+App.win=win;App.miss=miss;App.say=(t,b)=>say(t,b);App.rerender=()=>render();
 const confetti=()=>{if(reduced())return;const box=document.createElement('div');box.className='confetti';const C=['#c8281f','#ffc531','#2f9e44','#3b7dd8','#7b4fc9','#e08610'];
  box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.2).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('');
  document.body.appendChild(box);setTimeout(()=>box.remove(),3400);if(S.sfx){sfx(true);setTimeout(()=>sfx(true),180)}};
@@ -148,10 +149,11 @@ const vocabHTML=()=>{const ui=vUnit();
 const studyTabHTML=()=>`<section class="card home">
  <h2>${T('บทเรียนทั้งหมด','All lessons')}</h2>
  <div class="subtabs" role="group" aria-label="study sections">
-  <button class="subtab" data-sub="conversations" aria-pressed="${S.studySub!=='vocabulary'}">${T('บทสนทนา','Conversations')}</button>
+  <button class="subtab" data-sub="conversations" aria-pressed="${S.studySub==='conversations'}">${T('บทสนทนา','Conversations')}</button>
   <button class="subtab" data-sub="vocabulary" aria-pressed="${S.studySub==='vocabulary'}">${T('คำศัพท์','Vocabulary')}</button>
+  <button class="subtab" data-sub="write" aria-pressed="${S.studySub==='write'}">${T('เขียน','Write')}</button>
  </div>
- ${S.studySub==='vocabulary'?vocabHTML():conversationsHTML()}
+ ${S.studySub==='vocabulary'?vocabHTML():S.studySub==='write'&&window.TEWTHAI_WRITE?window.TEWTHAI_WRITE.html(App):conversationsHTML()}
 </section>`;
 
 const meTabHTML=()=>`<section class="card home">
@@ -172,7 +174,7 @@ const render=()=>{
  if(!inLesson){
   $('lesson-switch').innerHTML='';
   if(S.view==='home'){$('ttl').textContent='TewThai';$('sub').textContent=T('เรียนพูดไทยสำหรับนักท่องเที่ยวและคนต่างชาติ','Learn Thai — for tourists & expats');$('main').innerHTML=homeTabHTML();}
-  else if(S.view==='study'){$('ttl').textContent='TewThai';$('sub').textContent=T('บทเรียนทั้งหมด','All lessons');$('main').innerHTML=studyTabHTML();}
+  else if(S.view==='study'){$('ttl').textContent='TewThai';$('sub').textContent=T('บทเรียนทั้งหมด','All lessons');$('main').innerHTML=studyTabHTML();if(S.studySub==='write'&&window.TEWTHAI_WRITE)window.TEWTHAI_WRITE.mount(App);}
   else {$('ttl').textContent='TewThai';$('sub').textContent=T('โปรไฟล์และตั้งค่า','Profile & settings');$('main').innerHTML=meTabHTML();}
   return;
  }
@@ -215,6 +217,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.call){const o=convOpen();if(b.dataset.call==='open')UNITS.forEach((u,i)=>o.add(i));else o.clear();return render()}
  if(b.dataset.vopen!==undefined){const k=+b.dataset.vopen;S.vOpen=S.vOpen===k?null:k;return render()}
  if(b.dataset.vu!==undefined){S.vU=b.dataset.vu==='all'?'all':+b.dataset.vu;return render()}
+ if(S.view==='study'&&S.studySub==='write'&&window.TEWTHAI_WRITE&&window.TEWTHAI_WRITE.click(b,App))return;
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}

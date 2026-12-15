@@ -317,3 +317,22 @@ body.inles .nav{border-top:2px solid var(--line)}
 .vr .th{font-size:17px}.vr .ro{font-size:13px}
 .vr-en{font-size:13px;color:var(--mute);line-height:1.35}
 .vr-sp{color:var(--tag3i)}
+/* Write tab: letter tracing */
+.wletters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.wl{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:500 22px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;cursor:pointer;position:relative}
+.wl.on{border-color:#1c7ed6;background:#e7f1fc}
+.wl.done::after{content:"✓";position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#2f9e44;color:#fff;font-size:11px;line-height:16px}
+.wcard{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.whd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wbig{font:500 34px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;vertical-align:middle}
+.wmean{color:#667;font-size:14px;margin-top:2px}
+.wmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.wmode{padding:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+.wmode[aria-pressed="true"]{border-color:#1c7ed6;background:#e7f1fc;color:#1864ab;font-weight:600}
+.wstage{display:flex;justify-content:center}
+#wcv{width:100%;max-width:340px;aspect-ratio:1;border:1.5px solid #74b0e8;border-radius:14px;touch-action:none;cursor:crosshair;background:#fff}
+#wfb{min-height:22px;margin-top:10px}
+.wstar{color:#ced4da;font-size:18px}.wstar.on{color:#f59f00}
+.wbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.wnote{font-size:13px;margin-top:10px}
+.subtabs .subtab{padding:8px 8px}
