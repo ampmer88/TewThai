@@ -38,13 +38,18 @@ async function loadKey() {
   throw new Error("No ELEVENLABS_API_KEY found. Put ELEVENLABS_API_KEY=... in a file named .env in the project folder.");
 }
 
+// A lone short word (e.g. "รถ", "ก้า") read at normal speed comes out clipped and hard to hear,
+// so single short words are read slower and steadier ("Take 1", picked by ear on 2026-12-15).
+export const isShortWord = (t) => !/\s/.test(t) && t.length <= 4;
+const SHORT_WORD = { voice_settings: { speed: 0.8, stability: 0.8 } };
+
 async function tts(key, voice, text) {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=${FORMAT}`;
   for (let attempt = 1; attempt <= 5; attempt++) {
     const res = await fetch(url, {
       method: "POST",
       headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "audio/mpeg" },
-      body: JSON.stringify({ text, model_id: MODEL_ID, language_code: "th" }),
+      body: JSON.stringify({ text, model_id: MODEL_ID, language_code: "th", ...(isShortWord(text) ? SHORT_WORD : {}) }),
     });
     if (res.ok) return Buffer.from(await res.arrayBuffer());
     const body = await res.text();
