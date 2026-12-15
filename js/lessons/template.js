@@ -1,7 +1,7 @@
 // Shared view-builder for "standard shape" lessons: Listen, Phrases, Sounds, Speak, Role-play, Real talk, Review.
 // A lesson module can use this instead of writing its own 7 view functions by hand.
 (function(){
-window.TEWTHAI_STANDARD_STEPS=[['พูดจริง','Real talk'],['แบบสุภาพ','Polite version'],['วลีหลัก','Phrases'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['เรียงประโยค','Build it'],['บทสนทนา','Role-play'],['สรุป','Review']];
+window.TEWTHAI_STANDARD_STEPS=[['วลีหลัก','Phrases'],['พูดจริง','Real talk'],['แบบสุภาพ','Polite version'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['เรียงประโยค','Build it'],['บทสนทนา','Role-play'],['สรุป','Review']];
 
 window.TEWTHAI_CASUAL_CHAT=function(App,casual,otherTh,otherEn){
  const {T,fill,fillr,pb}=App;
@@ -94,6 +94,6 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
 ,
   ()=>window.TEWTHAI_BUILD_VIEW(App,PH,S.les)
  ];
- return [V[5],V[0],V[1],V[2],V[3],V[7],V[4],V[6]];
+ return [V[1],V[5],V[0],V[2],V[3],V[7],V[4],V[6]];
 };
 })();
