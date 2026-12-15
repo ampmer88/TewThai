@@ -57,7 +57,7 @@ function views(App){
  ()=>`<h2>${T('แบบสุภาพ: ใช้ได้กับทุกคน','Polite version: safe with anyone')}</h2>
   <p class="lead">${T('บทสนทนาเดียวกัน แต่พูดเต็มประโยคแบบสุภาพ ใช้ได้ทุกร้าน ทุกคน ถ้าไม่แน่ใจว่าจะพูดแบบไหน ใช้แบบนี้ไว้ก่อน','The same order in full, polite sentences. Works at any shop, with anyone. When in doubt, use this one.')}</p>
   <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
-  <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${T('แม่ค้า','Vendor')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
+  ${window.TEWTHAI_CHAT_DECK(App,'pol',window.TEWTHAI_RP_EX(RP),'แม่ค้า','Vendor')}`,
  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases + bonus dishes`)}</h2><p class="lead">${window.TEWTHAI_PHRASE_LEAD(T)}</p>
   ${window.TEWTHAI_PHRASE_DECK(App,PH,SPOKEN)}
   <h3 style="margin-top:22px">${T('โบนัส: เมนูยอดฮิต','Bonus: popular dishes')}</h3>

@@ -3,11 +3,31 @@
 (function(){
 window.TEWTHAI_STANDARD_STEPS=[['วลีหลัก','Phrases'],['พูดจริง','Real talk'],['แบบสุภาพ','Polite version'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['เรียงประโยค','Build it'],['บทสนทนา','Role-play'],['สรุป','Review']];
 
+// Generic "one card at a time" deck. key = which deck (per step); state lives in S.dk[key] = {i, all}.
+window.TEWTHAI_DECK=function(App,key,items,o){
+ const {T,S}=App;o=o||{};S.dk=S.dk||{};const st=S.dk[key]=S.dk[key]||{i:0,all:false};const n=items.length;if(!n)return '';
+ const i=Math.min(st.i,n-1),unit=o.unit||[ 'การ์ด','card'];
+ if(st.all)return `<div class="deckwrap" data-dk="${key}"><div class="deck-tools"><span class="deck-n">${n} ${T(unit[0],unit[1]+'s')}</span><button class="vall" data-dkall>${T('ดูทีละอัน','One at a time')}</button></div>${items.join('')}</div>`;
+ return `<div class="deckwrap" data-dk="${key}"><div class="deck-tools"><span class="deck-n">${i+1} / ${n}</span><button class="vall" data-dkall>${T('ดูทั้งหมด','Show all')}</button></div>
+  <div class="deck-bar"><span style="width:${Math.round((i+1)/n*100)}%"></span></div>
+  <div class="deck" aria-live="polite">${items[i]}</div>
+  <div class="deck-nav"><button class="btn sec" data-dkdir="-1" ${i===0?'disabled':''} aria-label="${T('ก่อนหน้า','Previous')}">‹</button><span class="sm">${i===n-1?T('อันสุดท้ายแล้ว กด Continue ด้านล่างเพื่อไปต่อ','Last one: tap Continue below to move on'):T('ปัดหรือกดลูกศรเพื่อดูอันถัดไป','Swipe or tap the arrows')}</span><button class="btn sec" data-dkdir="1" ${i===n-1?'disabled':''} aria-label="${T('ถัดไป','Next')}">›</button></div></div>`;
+};
+// A conversation as a deck: one exchange (them + you, plus an optional note) per card.
+window.TEWTHAI_CHAT_DECK=function(App,key,ex,otherTh,otherEn){
+ const {T,fill,fillr,pb}=App;const mini=t=>pb(t).replace('class="play"','class="play mini"');
+ const items=ex.map((c,j)=>`<div class="xcard"><div class="x-n">${T('ช่วงที่','Exchange')} ${j+1}</div><div class="chat">
+  <div class="msg"><div class="who">${T(otherTh,otherEn)} ${mini(c.v)}</div><div class="th">${c.v}</div><div class="ro">${c.vr}</div><div class="en sm">${c.ve}</div></div>
+  <div class="msg me"><div class="who">${T('คุณ','You')} ${mini(fill(c.m))}</div><div class="th">${fill(c.m)}</div><div class="ro">${fillr(c.mr)}</div><div class="en sm">${c.me}</div></div></div>
+  ${c.n?`<div class="cnote">💬 ${T(c.n[0],c.n[1])}</div>`:''}</div>`);
+ return window.TEWTHAI_DECK(App,key,items,{unit:['ช่วง','exchange']});
+};
+window.TEWTHAI_RP_EX=(RP)=>RP.map(r=>({v:r.v,vr:r.vr,ve:r.ve,m:r.o[0][0],mr:r.o[0][1],me:r.me}));
 window.TEWTHAI_CASUAL_CHAT=function(App,casual,otherTh,otherEn){
- const {T,fill,fillr,pb}=App;
+ const {T}=App;
  if(!casual||!casual.length)return '';
- return `<div class="row"><button class="btn" id="playreal">${T('▶ เล่นบทสนทนาแบบพูดจริง','▶ Play the real-talk version')}</button></div>
-  <div class="chat">${casual.map(c=>`<div class="msg"><div class="who">${T(otherTh,otherEn)}</div><div class="th">${c.v}</div><div class="ro">${c.vr}</div><div class="en sm">${c.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(c.m)}</div><div class="ro">${fillr(c.mr)}</div><div class="en sm">${c.me}</div></div>${c.n?`<div class="cnote">💬 ${T(c.n[0],c.n[1])}</div>`:''}`).join('')}</div>`;
+ return `<div class="row"><button class="btn" id="playreal">${T('▶ เล่นทั้งบทสนทนา','▶ Play the whole conversation')}</button></div>
+  ${window.TEWTHAI_CHAT_DECK(App,'rt',casual,otherTh,otherEn)}`;
 };
 
 window.TEWTHAI_PHRASE_CMP=function(App,p,sp){
@@ -17,14 +37,7 @@ window.TEWTHAI_PHRASE_CMP=function(App,p,sp){
   <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบสุภาพ','Polite')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tag(p.t)}</div></div></div>
   <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(fill(sp[0]))}<div><div class="th">${fill(sp[0])}</div><div class="ro">${fillr(sp[1])}</div></div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>`}</div></div></div>`;
 };
-window.TEWTHAI_PHRASE_DECK=function(App,PH,spoken){
- const {T,S}=App;const n=PH.length,i=Math.min(S.phi||0,n-1);
- if(S.phAll)return `<div class="deck-tools"><button class="vall" id="ph-all">${T('ดูทีละการ์ด','One card at a time')}</button></div>${PH.map((p,j)=>window.TEWTHAI_PHRASE_CMP(App,p,(spoken||[])[j])).join('')}`;
- return `<div class="deck-tools"><span class="deck-n">${i+1} / ${n}</span><button class="vall" id="ph-all">${T('ดูทั้งหมด','Show all')}</button></div>
-  <div class="deck-bar"><span style="width:${Math.round((i+1)/n*100)}%"></span></div>
-  <div class="deck" aria-live="polite">${window.TEWTHAI_PHRASE_CMP(App,PH[i],(spoken||[])[i])}</div>
-  <div class="deck-nav"><button class="btn sec" id="ph-prev" ${i===0?'disabled':''} aria-label="${T('การ์ดก่อนหน้า','Previous card')}">‹</button><span class="sm">${T('ปัดหรือกดลูกศรเพื่อดูการ์ดถัดไป','Swipe or tap the arrows')}</span><button class="btn sec" id="ph-next" ${i===n-1?'disabled':''} aria-label="${T('การ์ดถัดไป','Next card')}">›</button></div>`;
-};
+window.TEWTHAI_PHRASE_DECK=function(App,PH,spoken){return window.TEWTHAI_DECK(App,'ph',PH.map((p,j)=>window.TEWTHAI_PHRASE_CMP(App,p,(spoken||[])[j])),{unit:['วลี','phrase']})};
 window.TEWTHAI_PHRASE_LEAD=T=>T('ซ้าย: แบบสุภาพ ใช้ได้กับทุกคน · ขวา: ภาษาพูด ใช้กับเพื่อนหรือคนคุ้นเคย กดฟังได้ทั้งสองฝั่ง','Left: polite, safe with anyone. Right: how it is said casually with friends. Tap either side to hear it.');
 
 // "Build it": see an English sentence, tap karaoke (romanized Thai) word tiles into the right order.
@@ -74,8 +87,8 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
  const V=[
   ()=>`<h2>${T('แบบสุภาพ: ใช้ได้กับทุกคน','Polite version: safe with anyone')}</h2>
    <p class="lead">${T('บทสนทนาเดียวกัน แต่พูดเต็มประโยคแบบสุภาพ ใช้กับคนแปลกหน้า ผู้ใหญ่ หรือพนักงานร้าน ถ้าไม่แน่ใจว่าจะพูดแบบไหน ใช้แบบนี้ไว้ก่อน','The same conversation in full, polite sentences. Use this with strangers, older people and staff. When in doubt, use this one.')}</p>
-   <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
-   <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${other()}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
+   <div class="row"><button class="btn" id="playall">${T('▶ เล่นทั้งบทสนทนา','▶ Play the whole conversation')}</button></div>
+   ${window.TEWTHAI_CHAT_DECK(App,'pol',window.TEWTHAI_RP_EX(RP),cfg.otherTh||'คู่สนทนา',cfg.otherEn||'They')}`,
   ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases`)}</h2><p class="lead">${window.TEWTHAI_PHRASE_LEAD(T)}</p>
    ${window.TEWTHAI_PHRASE_DECK(App,PH,cfg.spoken)}
    <p class="note">${T('ป้าย: สุภาพ = ใช้กับทุกคน · ทั่วไป = ใช้ได้ทั่วไป · กันเอง = เพื่อนหรือคนคุ้นเคย · ระวัง = อย่าใช้กับคนไม่สนิท','Tags: Polite = anyone · Everyday = fine generally · Casual = friends · Careful = not with strangers')}</p>`,

@@ -262,3 +262,10 @@ body.inles .nav{border-top:2px solid var(--line)}
 .pg{display:grid;gap:2px;justify-items:center;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);padding:10px 6px;font:inherit;color:var(--ink);cursor:pointer}
 .pg.air{border-color:color-mix(in srgb,var(--tag1i) 45%,var(--line))}
 .pg .th{font-size:24px}.pg:active{transform:translateY(2px)}
+.xcard{animation:deckin .22s ease-out}
+.x-n{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.xcard .chat{margin:0}
+.xcard .who{display:flex;align-items:center;gap:8px}
+.xcard .who .play.mini{width:32px;height:32px}
+.msg.me .who .play.mini{background:#fff;color:var(--red)}
+@media (prefers-reduced-motion:reduce){.xcard{animation:none}}

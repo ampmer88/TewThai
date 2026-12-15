@@ -1,6 +1,6 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
-const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,phi:0,phAll:false,ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
+const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,dk:{},ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
@@ -202,7 +202,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.vles!==undefined){const k=+b.dataset.vles;S.vOpenL.has(k)?S.vOpenL.delete(k):S.vOpenL.add(k);return render()}
  if(b.dataset.vall){if(b.dataset.vall==='open'){UNITS.forEach((u,i)=>S.vOpenU.add(i));lessonKeys.forEach(k=>S.vOpenL.add(k))}else{S.vOpenU.clear();S.vOpenL.clear()}return render()}
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
- if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;S.phi=0;S.phAll=false;S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
+ if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
   if(ans===null||ans===undefined){fb.className='fb bad';fb.textContent=T('กดฟังก่อน','Tap Play first');return}
@@ -218,8 +218,8 @@ document.addEventListener('click',e=>{
  if(b.dataset.step)return go(+b.dataset.step);
  if(b.id==='tg-m'){S.male=true;return render()} if(b.id==='tg-f'){S.male=false;return render()}
  if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-sfx'){S.sfx=!S.sfx;return render()}
- if(b.id==='ph-prev'||b.id==='ph-next'){const n=data().PH.length;S.phi=Math.max(0,Math.min(n-1,S.phi+(b.id==='ph-next'?1:-1)));return render()}
- if(b.id==='ph-all'){S.phAll=!S.phAll;return render()} if(b.id==='tg-lang'){S.en=!S.en;return render()}
+ if(b.dataset.dkdir||b.dataset.dkall!==undefined){const w=b.closest('.deckwrap');if(!w)return;const st=S.dk[w.dataset.dk];if(!st)return;
+  if(b.dataset.dkdir)st.i=Math.max(0,st.i+ +b.dataset.dkdir);else st.all=!st.all;render();return} if(b.id==='tg-lang'){S.en=!S.en;return render()}
  if(b.dataset.say)return say(b.dataset.say,b);
  if(b.id==='playreal'){const C=data().casual||[];(async()=>{for(const c of C){await say(c.v);await say(fill(c.m));}})();return}
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
@@ -251,6 +251,6 @@ render();
 })();
 
 // Swipe left/right on the phrase deck.
-let swX=null;
-document.addEventListener('touchstart',e=>{swX=e.target.closest('.deck')?e.touches[0].clientX:null},{passive:true});
-document.addEventListener('touchend',e=>{if(swX===null)return;const dx=e.changedTouches[0].clientX-swX;swX=null;if(Math.abs(dx)<50)return;const b=$(dx<0?'ph-next':'ph-prev');if(b&&!b.disabled)b.click()},{passive:true});
+let swX=null,swW=null;
+document.addEventListener('touchstart',e=>{swW=e.target.closest('.deckwrap');swX=e.target.closest('.deck')?e.touches[0].clientX:null},{passive:true});
+document.addEventListener('touchend',e=>{if(swX===null)return;const dx=e.changedTouches[0].clientX-swX;swX=null;if(Math.abs(dx)<50)return;const w=swW;const b=w&&w.querySelector(`[data-dkdir="${dx<0?1:-1}"]`);if(b&&!b.disabled)b.click()},{passive:true});
