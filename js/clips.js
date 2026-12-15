@@ -13,13 +13,25 @@ let cur=null,run=0;
 const playOne=src=>new Promise(r=>{const a=new Audio(src);cur=a;a.onended=a.onerror=()=>r();a.play().catch(()=>r())});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // play text with clips; resolves true if handled, false if TTS should be used
-// whole recorded lines (tools/make-audio.mjs): audio/lines/<m|f>/<id>.mp3, index in audio/lines/<m|f>.json
+// whole recorded lines (tools/make-audio.mjs + tools/build-sprite.py): one audio/lines/<m|f>.mp3
+// per voice holding every line back to back, with a timed index audio/lines/<m|f>.sprite.json
+// mapping Thai text -> [startSeconds, durationSeconds].
 const norm=t=>String(t||'').replace(/\s+/g,' ').trim();
-const LINES={m:{},f:{}};
-['m','f'].forEach(v=>fetch(`audio/lines/${v}.json`).then(r=>r.ok?r.json():{}).then(j=>{LINES[v]=j||{}}).catch(()=>{}));
-const lineUrl=(text,male)=>{const v=male?'m':'f',id=LINES[v][norm(text)];return id?`audio/lines/${v}/${id}.mp3`:null};
-const play=async(text,male)=>{const lu=lineUrl(text,male);if(lu){const id=++run;if(cur){try{cur.pause()}catch(e){}}await playOne(lu);return true}
+const SPRITE={m:{},f:{}};const SPRITE_EL={m:null,f:null};
+['m','f'].forEach(v=>fetch(`audio/lines/${v}.sprite.json`).then(r=>r.ok?r.json():{}).then(j=>{SPRITE[v]=j||{}}).catch(()=>{}));
+const SPRITE_LISTENER={m:null,f:null};
+const spriteEl=v=>SPRITE_EL[v]||(SPRITE_EL[v]=new Audio(`audio/lines/${v}.mp3`));
+const lineSpan=(text,male)=>{const v=male?'m':'f';return SPRITE[v][norm(text)]||null};
+const playSprite=(male,start,dur)=>new Promise(r=>{const v=male?'m':'f',a=spriteEl(v);
+ if(SPRITE_LISTENER[v])a.removeEventListener('timeupdate',SPRITE_LISTENER[v]);
+ let done=false;const stop=()=>{if(done)return;done=true;a.removeEventListener('timeupdate',onTime);clearTimeout(tmo);a.pause();r()};
+ const onTime=()=>{if(a.currentTime>=start+dur-0.02)stop()};
+ SPRITE_LISTENER[v]=onTime;a.addEventListener('timeupdate',onTime);
+ a.currentTime=start;a.play().catch(stop);
+ const tmo=setTimeout(stop,(dur+0.3)*1000);});
+const play=async(text,male)=>{const span=lineSpan(text,male);
+ if(span){const id=++run;if(cur){try{cur.pause()}catch(e){}}await playSprite(male,span[0],span[1]);return true}
  const p=plan(text);if(!p)return false;const id=++run;if(cur){try{cur.pause()}catch(e){}}
  for(let w=0;w<p.length;w++){for(const i of p[w]){if(id!==run)return true;await playOne(url(i,male))}if(w<p.length-1)await wait(180)}return true};
-window.TEWTHAI_CLIPS={KEYS,plan,url,play,lineUrl,LINES};
+window.TEWTHAI_CLIPS={KEYS,plan,url,play,lineSpan,SPRITE};
 })();
