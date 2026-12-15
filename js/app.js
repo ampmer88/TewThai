@@ -152,11 +152,12 @@ const vocabHTML=()=>{const ui=vUnit();
 const studyTabHTML=()=>`<section class="card home">
  <h2>${T('บทเรียนทั้งหมด','All lessons')}</h2>
  <div class="subtabs" role="group" aria-label="study sections">
-  <button class="subtab" data-sub="conversations" aria-pressed="${S.studySub==='conversations'}">${T('บทสนทนา','Conversations')}</button>
-  <button class="subtab" data-sub="vocabulary" aria-pressed="${S.studySub==='vocabulary'}">${T('คำศัพท์','Vocabulary')}</button>
+  <button class="subtab" data-sub="conversations" aria-pressed="${S.studySub==='conversations'}">${T('บทสนทนา','Talk')}</button>
+  <button class="subtab" data-sub="vocabulary" aria-pressed="${S.studySub==='vocabulary'}">${T('คำศัพท์','Words')}</button>
+  <button class="subtab" data-sub="read" aria-pressed="${S.studySub==='read'}">${T('อ่าน','Read')}</button>
   <button class="subtab" data-sub="write" aria-pressed="${S.studySub==='write'}">${T('เขียน','Write')}</button>
  </div>
- ${S.studySub==='vocabulary'?vocabHTML():S.studySub==='write'&&window.TEWTHAI_WRITE?window.TEWTHAI_WRITE.html(App):conversationsHTML()}
+ ${S.studySub==='vocabulary'?vocabHTML():S.studySub==='read'&&window.TEWTHAI_READ?window.TEWTHAI_READ.html(App):S.studySub==='write'&&window.TEWTHAI_WRITE?window.TEWTHAI_WRITE.html(App):conversationsHTML()}
 </section>`;
 
 const meTabHTML=()=>`<section class="card home">
@@ -221,6 +222,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.vopen!==undefined){const k=+b.dataset.vopen;S.vOpen=S.vOpen===k?null:k;return render()}
  if(b.dataset.vu!==undefined){S.vU=b.dataset.vu==='all'?'all':+b.dataset.vu;return render()}
  if(S.view==='study'&&S.studySub==='write'&&window.TEWTHAI_WRITE&&window.TEWTHAI_WRITE.click(b,App))return;
+ if(S.view==='study'&&S.studySub==='read'&&window.TEWTHAI_READ&&window.TEWTHAI_READ.click(b,App))return;
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}

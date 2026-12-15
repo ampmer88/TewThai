@@ -349,3 +349,22 @@ body.inles .nav{border-top:2px solid var(--line)}
 .bg-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;background:#f8f9fa;border-radius:14px;padding:12px}
 .bg-big{font:600 22px Mitr,sans-serif;color:#2f9e44}
 .bgend .bg-mood{margin:10px 0 14px;text-align:left}
+/* Read tab */
+.rd-vowels{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rd-v{min-width:46px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:500 22px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;cursor:pointer;padding:0 6px}
+.rd-v.on{border-color:#1c7ed6;background:#e7f1fc}
+.rd-blend{display:flex;align-items:stretch;justify-content:center;gap:6px;margin:6px 0 10px}
+.rd-part{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;background:#fff;min-width:0}
+.rd-res{border-color:#2f9e44;background:#ebfbee}
+.rd-big{font:500 34px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;line-height:1.3}
+.rd-sm{font-size:11px;color:#667;margin-top:2px}
+.rd-op{align-self:center;font:600 20px Mitr,sans-serif;color:#adb5bd}
+.rd-hint{font-size:14px;color:#495057;text-align:center;margin:8px 0}
+.rd-cons{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.rd-c{min-width:52px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:500 22px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;cursor:pointer}
+.rd-c.word{border-color:#40c057}.rd-c.on{background:#e7f1fc;border-color:#1c7ed6}
+.rd-note{font-size:13px;color:#667;margin-top:8px}
+.rd-quiz{text-align:center}.rd-lbl{font-size:13px;color:#667}
+.rd-q{font:500 64px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;margin:6px 0}
+.rd-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rd-o .ro{font-size:20px}
+.rd-score{font-size:13px;color:#667;margin:8px 0}
