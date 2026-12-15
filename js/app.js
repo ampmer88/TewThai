@@ -1,6 +1,6 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
-const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
+const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,phi:0,phAll:false,ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
@@ -26,7 +26,7 @@ const pb=(text)=>`<button class="play" data-say="${esc(text)}" aria-label="ฟ�
 const T=(th,en)=>S.en?en:th;
 const w=(th,ro,en)=>`<span class="wd"><button class="play mini" data-say="${esc(th)}" aria-label="${esc(th)}">${ICON}</button><span class="th">${th}</span> <span class="ro">${ro}</span> <span class="en">${en}</span></span>`;
 
-const App={T,P,PR,fill,fillr,tag,pb,w,S,$};
+const App={T,P,PR,fill,fillr,tag,pb,w,S,$,endHTML:o=>endHTML(o)};
 
 // Build each registered lesson's view functions once its data module has loaded.
 const LES={};
@@ -42,7 +42,34 @@ const settingsHTML=()=>`<div class="bar settings-grp" role="group" aria-label="s
  <button class="tog" id="tg-f" aria-pressed="${!S.male}">ค่ะ · female</button>
  <button class="tog" id="tg-ro" aria-pressed="${S.ro}">Karaoke</button>
  <button class="tog" id="tg-lang" aria-pressed="${S.en}">${S.en?'Explain: English':'อธิบาย: ไทย'}</button>
+ <button class="tog" id="tg-sfx" aria-pressed="${S.sfx}">${S.en?'Sound effects':'เสียงเอฟเฟกต์'}</button>
 </div>`;
+
+// Feedback: chime / soft buzz, floating +XP, confetti. Sounds are synthesised (no files), off via Me → Sound effects.
+let actx=null;
+const sfx=ok=>{if(!S.sfx)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;
+ (ok?[[660,0],[880,.09]]:[[220,0],[180,.1]]).forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'sine':'triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(ok?.18:.12,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.22);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}};
+const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const floatXP=n=>{const d=document.createElement('div');d.className='xpfloat';d.textContent=`+${n} XP`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)};
+const win=n=>{S.xp+=n;S.ans.ok++;S.ans.n++;sfx(true);floatXP(n);const x=document.querySelector('.lb-xp');if(x)x.textContent='⭐ '+S.xp};
+const miss=()=>{S.ans.n++;sfx(false)};
+const confetti=()=>{if(reduced())return;const box=document.createElement('div');box.className='confetti';const C=['#c8281f','#ffc531','#2f9e44','#3b7dd8','#7b4fc9','#e08610'];
+ box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.2).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('');
+ document.body.appendChild(box);setTimeout(()=>box.remove(),3400);if(S.sfx){sfx(true);setTimeout(()=>sfx(true),180)}};
+const fmtTime=ms=>{const s=Math.max(1,Math.round(ms/1000));return s<60?s+'s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+// Shared end-of-lesson screen (standard lessons + lesson 8).
+const endHTML=o=>{if(!S.tEnd)S.tEnd=Date.now();const xp=S.xp-S.xp0,acc=S.ans.n?Math.round(S.ans.ok/S.ans.n*100)+'%':'—';
+ const i=lessonKeys.indexOf(S.les),nx=lessonKeys[i+1];
+ return `<div class="endscr"><div class="end-badge" aria-hidden="true">🎉</div>
+  <h2>${T(o.titleTh,o.titleEn)}</h2>
+  <div class="end-stats"><div class="es es-xp"><div class="es-h">${T('XP ที่ได้','XP earned')}</div><div class="es-v">⭐ ${xp}</div></div>
+   <div class="es es-acc"><div class="es-h">${T('ความแม่นยำ','Accuracy')}</div><div class="es-v">🎯 ${acc}</div></div>
+   <div class="es es-time"><div class="es-h">${T('เวลา','Time')}</div><div class="es-v">⏱ ${fmtTime(S.tEnd-S.t0)}</div></div></div>
+  ${o.extra||''}
+  <p class="lead">${T(o.nextTh,o.nextEn)}</p>
+  <div class="end-acts">${nx!==undefined?`<button class="btn end-next" data-open-lesson="${nx}">${T('บทต่อไป','Next lesson')}: ${T(LES[nx].t[0].replace(/^บท ?\d+ ?/,''),LES[nx].t[1].replace(/^Lesson \d+:? ?/,''))} →</button>`:''}
+   <button class="btn sec" data-tab="home">${T('กลับหน้าแรก','Back to Home')}</button></div></div>`};
 
 const nextLessonKey=()=>lessonKeys.find(k=>!S.completedLessons.has(k));
 
@@ -143,7 +170,7 @@ const render=()=>{
   <div class="lb-step">${T("บท","Lesson")} ${S.les} · ${S.step+1}/${nSt} · ${T(L().st[S.step][0],L().st[S.step][1])}</div>`;
  $('steps').innerHTML=L().st.map((s,i)=>`<button data-step="${i}" class="${i===S.step?'on':S.done.has(i)?'done':''}">${i+1}. ${S.en?s[1]:s[0]}</button>`).join('');
  $('main').innerHTML=`<section class="card">${L().v[S.step]()}</section>`;
- if(S.step===L().st.length-1)S.completedLessons.add(S.les);
+ if(S.step===L().st.length-1){S.completedLessons.add(S.les);if(!S.confetti){S.confetti=true;setTimeout(confetti,150)}}
  $('back').disabled=S.step===0;$('back').setAttribute('aria-label',T('ย้อน','Back'));
  const last=S.step===L().st.length-1,bldOpen=L().st[S.step][1]==='Build it'&&S.bld&&S.bld.i<S.bld.items.length;
  $('next').textContent=last?T('เสร็จสิ้น','Finish'):bldOpen?T('ข้าม','Skip'):T('ต่อไป','Continue');
@@ -175,12 +202,12 @@ document.addEventListener('click',e=>{
  if(b.dataset.vles!==undefined){const k=+b.dataset.vles;S.vOpenL.has(k)?S.vOpenL.delete(k):S.vOpenL.add(k);return render()}
  if(b.dataset.vall){if(b.dataset.vall==='open'){UNITS.forEach((u,i)=>S.vOpenU.add(i));lessonKeys.forEach(k=>S.vOpenL.add(k))}else{S.vOpenU.clear();S.vOpenL.clear()}return render()}
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
- if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;render();window.scrollTo({top:0});return}
+ if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;S.phi=0;S.phAll=false;S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
   if(ans===null||ans===undefined){fb.className='fb bad';fb.textContent=T('กดฟังก่อน','Tap Play first');return}
   const ok=i===ans;b.classList.add(ok?'ok':'no');if(!ok)document.querySelector(`[data-q="${ans}"]`).classList.add('ok');
-  fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก!','Right!'):T('ยังไม่ใช่','Not quite');if(ok){S.q.ok++;S.xp+=2}
+  fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก!','Right!'):T('ยังไม่ใช่','Not quite');if(ok){S.q.ok++;win(2)}else miss()
   document.querySelectorAll('[data-q]').forEach(x=>x.disabled=true);setTimeout(()=>{S.q.i++;S.q.cur=null;render()},1100);return}
  if(b.id==='qnext'){S.q.i++;return render()}
  if(b.id==='qreset'){S.q={i:0,ok:0,cur:null};return render()}
@@ -190,26 +217,28 @@ document.addEventListener('click',e=>{
  if(b.id==='back')return go(S.step-1);
  if(b.dataset.step)return go(+b.dataset.step);
  if(b.id==='tg-m'){S.male=true;return render()} if(b.id==='tg-f'){S.male=false;return render()}
- if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-lang'){S.en=!S.en;return render()}
+ if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-sfx'){S.sfx=!S.sfx;return render()}
+ if(b.id==='ph-prev'||b.id==='ph-next'){const n=data().PH.length;S.phi=Math.max(0,Math.min(n-1,S.phi+(b.id==='ph-next'?1:-1)));return render()}
+ if(b.id==='ph-all'){S.phAll=!S.phAll;return render()} if(b.id==='tg-lang'){S.en=!S.en;return render()}
  if(b.dataset.say)return say(b.dataset.say,b);
  if(b.id==='playreal'){const C=data().casual||[];(async()=>{for(const c of C){await say(c.v);await say(fill(c.m));}})();return}
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
  if(b.id==='pairplay'){const SP=data().soundPair;if(!SP)return;S.pair.cur=Math.random()<.5?SP.a.th:SP.b.th;$('pairfb').textContent='';document.querySelectorAll('[data-pair]').forEach(x=>x.className='opt');return say(S.pair.cur,b)}
  if(b.dataset.pair){const p=S.pair;if(!p.cur){$('pairfb').textContent=T('กด "เริ่มฟัง" ก่อน','Tap Start first');return}
-  const ok=b.dataset.pair===p.cur;p.n++;if(ok){p.ok++;S.xp+=2}const was=p.cur;p.cur=null;render();
+  const ok=b.dataset.pair===p.cur;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;render();
   const fb=$('pairfb');fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก! ','Right! ')+was:T('ยังไม่ใช่ เสียงนั้นคือ ','Not quite, it was ')+was;
   document.querySelector(`[data-pair="${was}"]`).classList.add(ok?'ok':'no');return}
  if(b.dataset.rp){const RP=data().RP;const r=RP[S.rp],o=r.o[+b.dataset.rp];const fb=$('rpfb');
   document.querySelectorAll('[data-rp]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');
   fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];
-  if(o[2]){S.xp+=5;b.disabled=true;say(fill(o[0])).then(()=>{setTimeout(()=>{S.rp++;render()},500)})}return}
+  if(!o[2])miss();if(o[2]){win(5);b.disabled=true;say(fill(o[0])).then(()=>{setTimeout(()=>{S.rp++;render()},500)})}return}
  if(b.id==='rpreset'){S.rp=0;return render()}
  if(b.dataset.bw!==undefined){const B=S.bld;if(!B||B.res)return;B.pick.push(+b.dataset.bw);return render()}
  if(b.dataset.bun!==undefined){const B=S.bld;if(!B||B.res)return;B.pick.splice(+b.dataset.bun,1);return render()}
- if(b.id==='bld-check'){const r=window.TEWTHAI_BUILD_CHECK(S);render();const B=S.bld;say(fill(data().PH[B.items[B.i].i].th));return}
+ if(b.id==='bld-check'){const r=window.TEWTHAI_BUILD_CHECK(S);render();if(r==='ok')win(3);else miss();const B=S.bld;say(fill(data().PH[B.items[B.i].i].th));return}
  if(b.id==='bld-next'){const B=S.bld;B.i++;B.pick=[];B.res=null;render();window.scrollTo({top:0});return}
  if(b.id==='bld-reset'){S.bld=null;return render()}
- if(b.dataset.pol!==undefined){const RQ=data().realQuiz;if(!RQ)return;const o=RQ.opts[+b.dataset.pol];const fb=$('polfb');document.querySelectorAll('[data-pol]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];if(o[2])S.xp+=3;return}
+ if(b.dataset.pol!==undefined){const RQ=data().realQuiz;if(!RQ)return;const o=RQ.opts[+b.dataset.pol];const fb=$('polfb');document.querySelectorAll('[data-pol]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];if(o[2])win(3);else miss();return}
  if(b.dataset.mic&&dict){const PH=data().PH;const i=+b.dataset.mic,h=$('h'+i),target=fill(PH[i].th);let txt='';h.textContent=T('กำลังฟัง...','Listening...');
   dict.start().catch(()=>{h.textContent=T('เปิดไมค์ไม่ได้','Mic unavailable')});
   const off=dict.onFinal(({text})=>{txt+=text;});
@@ -220,3 +249,8 @@ document.addEventListener('click',e=>{
 render();
 (async()=>{try{const c=window.claude;if(c&&c.use){tts=await c.use('tts');dict=await c.use('dictation');render();}}catch(e){}})();
 })();
+
+// Swipe left/right on the phrase deck.
+let swX=null;
+document.addEventListener('touchstart',e=>{swX=e.target.closest('.deck')?e.touches[0].clientX:null},{passive:true});
+document.addEventListener('touchend',e=>{if(swX===null)return;const dx=e.changedTouches[0].clientX-swX;swX=null;if(Math.abs(dx)<50)return;const b=$(dx<0?'ph-next':'ph-prev');if(b&&!b.disabled)b.click()},{passive:true});

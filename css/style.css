@@ -215,3 +215,50 @@ body.inles .nav{border-top:2px solid var(--line)}
 .fb.good:not(:empty),.fb.bad:not(:empty){padding:12px 16px;border-radius:14px}
 .fb.good:not(:empty){background:var(--tag2)}.fb.bad:not(:empty){background:var(--tag4)}
 .fb.good:not(:empty)::before{content:"✓ "}.fb.bad:not(:empty)::before{content:"✕ "}
+/* Phrase deck (one card at a time) */
+.deck-tools{display:flex;align-items:center;justify-content:space-between;margin:6px 0 8px}
+.deck-n{font-weight:700;color:var(--mute)}
+.deck-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.deck-bar span{display:block;height:100%;background:var(--red);transition:width .25s}
+.deck{touch-action:pan-y;min-height:180px}
+.deck .cmp{animation:deckin .22s ease-out}
+@keyframes deckin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.deck-nav .btn{width:56px;min-height:52px;padding:0;font-size:28px;line-height:1}
+.deck-nav .btn:disabled{opacity:.35}
+.deck-nav .sm{color:var(--mute);text-align:center}
+/* +XP float, confetti */
+.xpfloat{position:fixed;top:56px;right:max(18px,5vw);z-index:50;font-weight:800;font-size:20px;color:var(--basil);pointer-events:none;animation:xpup 1.1s ease-out forwards}
+@keyframes xpup{0%{opacity:0;transform:translateY(10px) scale(.8)}20%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-34px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{top:105%;transform:translateX(40px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.xpfloat{animation:none;opacity:0}.deck .cmp{animation:none}}
+/* End-of-lesson screen */
+.endscr{text-align:center}
+.end-badge{font-size:64px;line-height:1;margin:6px 0 10px;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.end-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}
+.es{border-radius:14px;border:2px solid;overflow:hidden;background:var(--card)}
+.es-h{color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:5px 4px}
+.es-v{font-size:20px;font-weight:700;padding:12px 4px}
+.es-xp{border-color:#e0a800}.es-xp .es-h{background:#e0a800}
+.es-acc{border-color:var(--basil)}.es-acc .es-h{background:var(--basil)}
+.es-time{border-color:#3b7dd8}.es-time .es-h{background:#3b7dd8}
+.end-line{color:var(--mute);font-weight:600}
+.end-acts{display:grid;gap:10px;margin-top:16px}
+.end-next{background:var(--basil)}
+/* Lesson 0 puff-of-air pictures + pair grid */
+.puffs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.puff{margin:0;border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center;background:var(--card)}
+.puff.air{border-color:var(--tag1i)}
+.puff svg{width:100%;max-width:170px;height:auto}
+.puff figcaption{font-size:13px;font-weight:600;color:var(--mute)}
+.puff.air .gust{animation:gust 1.2s ease-in-out infinite}
+@keyframes gust{0%,100%{opacity:.25;transform:translateX(-4px)}50%{opacity:1;transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.puff.air .gust{animation:none}}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg-h{text-align:center;font-weight:700;font-size:13px;color:var(--mute)}
+.pg{display:grid;gap:2px;justify-items:center;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);padding:10px 6px;font:inherit;color:var(--ink);cursor:pointer}
+.pg.air{border-color:color-mix(in srgb,var(--tag1i) 45%,var(--line))}
+.pg .th{font-size:24px}.pg:active{transform:translateY(2px)}

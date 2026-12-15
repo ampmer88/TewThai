@@ -10,6 +10,22 @@ const Q0=[
  {q:['คำไหนมีลมพ่น','Which one has a puff of air?'],o:[['ตา','dtaa'],['ทา','taa']],a:1},
  {q:['มือ mʉʉ: ออกเสียง ʉ อย่างไร','มือ mʉʉ (hand): how do you make ʉ?'],o:[['','round your lips and say oo'],['','smile and say oo']],a:1},
  {q:['พูดตาม: สวัสดี','Say it: hello'],o:[['สวัสดี','sà-wàt-dii']],a:0,say:1}];
+// Lesson 0 visuals: a face with a paper strip in front of the mouth (still = no air, blown = puff of air),
+// and a tap-to-hear grid of the three puff-of-air pairs.
+const puffSVG=(air,T)=>`<figure class="puff ${air?'air':''}"><svg viewBox="0 0 160 120" role="img" aria-label="${air?T('มีลมพ่น กระดาษสะบัด','puff of air: the paper flutters'):T('ไม่มีลม กระดาษนิ่ง','no air: the paper stays still')}">
+ <path d="M18 112 C14 80 12 40 40 22 C62 8 92 14 96 40 L100 52 L108 58 L100 62 L102 70 C104 78 100 84 92 86 L90 112 Z" fill="var(--tag3)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+ <circle cx="80" cy="40" r="3.2" fill="var(--ink)"/>
+ <path d="M96 72 L104 72" stroke="var(--redd)" stroke-width="3.5" stroke-linecap="round"/>
+ <line x1="128" y1="30" x2="150" y2="30" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/>
+ ${air?`<path d="M139 30 C152 46 156 66 150 92" fill="none" stroke="var(--yolk)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M110 66 H124 M110 74 H130 M110 82 H122" stroke="var(--tag1i)" stroke-width="3" stroke-linecap="round" class="gust"/>`
+  :`<path d="M139 30 V94" stroke="var(--yolk)" stroke-width="9" stroke-linecap="round"/>`}
+</svg><figcaption>${air?T('k t p: กระดาษสะบัด','k t p: paper flutters'):T('g dt bp: กระดาษนิ่ง','g dt bp: paper stays still')}</figcaption></figure>`;
+const puffPics=T=>`<div class="puffs">${puffSVG(false,T)}${puffSVG(true,T)}</div>`;
+const PAIRS=[['ไก่','gài','chicken','ไข่','kài','egg'],['ตา','dtaa','eye','ทา','taa','apply'],['ป่า','bpàa','forest','ผ้า','pâa','cloth']];
+const pairGrid=T=>`<h3 style="margin-top:20px">${T('ทบทวน: แตะเพื่อฟังทั้ง 3 คู่','Recap: tap to hear all 3 pairs')}</h3>
+ <div class="pgrid"><div class="pg-h">${T('ไม่มีลม','No air')}</div><div class="pg-h">${T('มีลมพ่น','Puff of air')}</div>
+ ${PAIRS.map(p=>`<button class="pg" data-say="${p[0]}"><span class="th">${p[0]}</span><span class="ro">${p[1]}</span><span class="en sm">${p[2]}</span></button><button class="pg air" data-say="${p[3]}"><span class="th">${p[3]}</span><span class="ro">${p[4]}</span><span class="en sm">${p[5]}</span></button>`).join('')}</div>`;
 const CONS=[['g','ก','','ไก่ gài'],['k (puff)','ข ค ฆ','ก ข ค ฆ → k','ไข่ kài · ปาก bpàak'],['ng','ง','ง','งาน ngaan'],['j','จ','','จาน jaan'],['ch','ฉ ช ฌ','','ช้าง cháang'],['s','ซ ศ ษ ส','','ซื้อ sʉ́ʉ'],['d','ด ฎ','','ดี dii'],['dt','ต ฏ','','ตา dtaa'],['t (puff)','ถ ท ธ ฐ ฑ ฒ','ด ต ถ ท ธ จ ช ซ ศ ษ ส → t','ทา taa · รถ rót'],['n','น ณ','น ณ ญ ร ล ฬ → n','คน kon'],['b','บ','','บ้าน bâan'],['bp','ป','','ไป bpai'],['p (puff)','ผ พ ภ','บ ป พ ฟ ภ → p','พ่อ pɔ̂ɔ · สิบ sìp'],['f','ฝ ฟ','','ฟ้า fáa'],['m','ม','ม','มา maa'],['y','ย ญ','ย → i','ยา yaa · น้อย nɔ́ɔi'],['r','ร','','รถ rót'],['l','ล ฬ','','ลูก lûuk'],['w','ว','ว → o / u','วัน wan · ข้าว kâao'],['h','ห ฮ','','หิว hǐu'],['(silent)','อ','','อาหาร aa-hǎan']];
 const VOW=[['-ะ -ั','-า','a / aa','วัน wan · จาน jaan'],['-ิ','-ี','i / ii','กิน gin · ดี dii'],['-ึ','-ือ','ʉ / ʉʉ','ขึ้น kʉ̂n · มือ mʉʉ'],['-ุ','-ู','u / uu','ทุก túk · ดู duu'],['เ-ะ เ-็','เ-','e / ee','เล็ก lék · เลข lêek'],['แ-ะ','แ-','ɛ / ɛɛ','แกะ gɛ̀ · แม่ mɛ̂ɛ'],['โ-ะ','โ-','o / oo','คน kon · โทร too'],['เ-าะ','-อ','ɔ / ɔɔ','เกาะ gɔ̀ · พ่อ pɔ̂ɔ'],['เ-อะ','เ-อ เ-ิ','ə / əə','เยอะ yə́ · เดิน dəən'],['','เ-ีย','ia','เรียน rian'],['','เ-ือ','ʉa','เรือ rʉa'],['','-ัว','ua','ตัว dtua'],['ไ- ใ-','','ai','ไป bpai'],['เ-า','','ao','เขา kǎo'],['-ำ','','am','ดำ dam']];
 
@@ -31,14 +47,18 @@ function views(App){
 () =>`<h2>${T('ลมพ่น: g ↔ k','Puff of air: g ↔ k')}</h2><p class="lead">${T('ภาษาไทยมีพยัญชนะคู่ที่ออกเสียงคล้ายกันมาก ต่างกันแค่ "ลมที่พ่นออกจากปาก" ตอนเริ่มพูด ถ้าฟังไม่ออก ฟังดูเหมือนเดาสุ่มว่าใช้ตัวไหน แต่จริงๆ มีกฎชัดเจน','Thai has pairs of consonants that sound almost identical except for one thing: a small puff of air at the start. Miss it, and words can seem random — but the rule is simple once you feel it.')}</p>
   <p class="lead sm">${T('ลองวิธีนี้: เอากระดาษแผ่นบางๆ หรือมือ ไว้หน้าปากห่างสัก 5 ซม. แล้วพูดคำด้านล่าง','Try this: hold a thin piece of paper, or your hand, about 5cm from your mouth. Then say the words below.')}</p>
   <ul class="how"><li><b>k, t, p</b> ${T('= มีลมพ่นแรงออกมาชัดเจน กระดาษจะสะบัด เหมือน','= a strong puff of air — the paper should flutter. Like the')} <i>k, t, p</i> ${T('ในคำว่า','in')} <i>key, tea, pea</i></li><li><b>g, dt, bp</b> ${T('= แทบไม่มีลมออกมาเลย กระดาษแทบไม่ขยับ เหมือน','= almost no air — the paper barely moves. Like the')} <i>k, t, p</i> ${T('ในคำว่า','in')} <i>sky, stay, spy</i> (${T('ไม่ใช่ ก ด บ ของไทย ที่คนไทยได้ยินเป็นเสียง g, d, b ก็จริง แต่จุดสำคัญคือไม่มีลม ไม่ใช่ความ "นุ่ม" ของเสียง','not quite g, d, b — the key point is no air, not a "softer" sound')})</li></ul>
+  ${puffPics(T)}
   <div class="pairs">${w('ไก่','gài','chicken — no air')}${w('ไข่','kài','egg — puff of air')}</div>
   <p class="note">${T('g ในที่นี้ไม่ใช่ g ใน go ถ้าคุณพูดแล้วเผลอมีลมพ่นออกมาตอนพูด ไก่ คนไทยมักจะได้ยินเป็น ไข่ แทน','g here is not the English g in go. If you accidentally add a puff of air when saying gài (chicken), Thai listeners will often hear kài (egg) instead.')}</p>`,
  ()=>`<h2>${T('ลมพ่น: dt ↔ t','Puff of air: dt ↔ t')}</h2><p class="lead">${T('ใช้วิธีเดียวกัน: กระดาษหน้าปาก ลมพ่นแรง = t สะกดด้วย t, ไม่มีลม = dt','Same test: paper in front of your mouth. A strong puff = spelled t; no puff = spelled dt.')}</p>
+  ${puffPics(T)}
   <div class="pairs">${w('ตา','dtaa','eye — no air')}${w('ทา','taa','to apply — puff of air')}</div>
   <p class="note">${T('dt เป็นเสียงเดียว ไม่ใช่สองเสียงที่พูดต่อกัน','dt is one single sound, not two sounds said quickly together.')}</p>`,
  ()=>`<h2>${T('ลมพ่น: bp ↔ p','Puff of air: bp ↔ p')}</h2><p class="lead">${T('อีกคู่สุดท้าย: ลองกระดาษหน้าปากแบบเดิม','One last pair: try the same paper test.')}</p>
   <div class="pairs">${w('ป่า','bpàa','forest — no air')}${w('ผ้า','pâa','cloth — puff of air')}</div>
-  <p class="note">${T('การแยกคู่เสียงนี้สำคัญกว่าการออกเสียงให้ตรงเป๊ะ','Getting this distinction right matters more than a perfect accent.')}</p>`,
+  ${puffPics(T)}
+  <p class="note">${T('การแยกคู่เสียงนี้สำคัญกว่าการออกเสียงให้ตรงเป๊ะ','Getting this distinction right matters more than a perfect accent.')}</p>
+  ${pairGrid(T)}`,
  ()=>`<h2>${T('อักษรพิเศษ 4 ตัว','Four special letters')}</h2>
   <div class="spec">${[['ɛ','a in cat','แม่','mɛ̂ɛ','mother'],['ɔ','aw in law (British)','พ่อ','pɔ̂ɔ','father'],['ə','u in fur, without the r','เดิน','dəən','to walk'],['ʉ','say oo, but smile instead of rounding your lips','มือ','mʉʉ','hand']].map(x=>`<div class="sp"><div class="big1">${x[0]}</div><div><div class="en">${x[1]}</div>${w(x[2],x[3],x[4])}</div></div>`).join('')}</div>`,
  ()=>{const q=S.q;if(q.i>=Q0.length)return `<h2>${T('พร้อมแล้ว!','You\'re ready!')}</h2><div class="score">${q.ok}/${Q0.length}</div><p class="lead">${T('คำแรกของคุณ: ','Your first word: ')}</p>${w('สวัสดี','sà-wàt-dii','hello')}<p class="lead">${T('บทหน้า: ทักทายด้วย kráp หรือ kâ','Next lesson: say hello with kráp or kâ.')}</p><button class="btn sec" id="qreset">${T('ทำอีกครั้ง','Try again')}</button>`;

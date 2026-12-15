@@ -59,7 +59,7 @@ function views(App){
   <div class="row"><button class="btn" id="playall">${T('▶ เล่นบทสนทนา','▶ Play conversation')}</button></div>
   <div class="chat">${RP.map(r=>`<div class="msg"><div class="who">${T('แม่ค้า','Vendor')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div><div class="msg me"><div class="who">${T('คุณ','You')}</div><div class="th">${fill(r.o[0][0])}</div><div class="ro">${fillr(r.o[0][1])}</div><div class="en sm">${r.me}</div></div>`).join('')}</div>`,
  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases + bonus dishes`)}</h2><p class="lead">${window.TEWTHAI_PHRASE_LEAD(T)}</p>
-  ${PH.map((p,i)=>window.TEWTHAI_PHRASE_CMP(App,p,SPOKEN[i])).join('')}
+  ${window.TEWTHAI_PHRASE_DECK(App,PH,SPOKEN)}
   <h3 style="margin-top:22px">${T('โบนัส: เมนูยอดฮิต','Bonus: popular dishes')}</h3>
   <p class="lead">${T('ใช้รูปเดียวกันสั่งได้ทุกเมนู: เอา + ชื่ออาหาร + หนึ่ง + ลักษณนาม กดเพื่อฟังทั้งประโยค','Same pattern for any dish: ao + dish + nʉ̀ng + counter word. Tap to hear the full order.')}</p>
   <p class="lead sm">${T('สังเกตลักษณนาม: จาน = plate, ชาม = bowl, ไม้ = stick ส่วนนี้ไว้ฟังให้คุ้นหู ไม่บังคับเข้าคลังทบทวน','Note the counter word: jaan = plate, chaam = bowl, máai = stick. Listen-only: these do not go into your daily review.')}</p>
@@ -89,8 +89,9 @@ function views(App){
   <div class="real"><div class="th">ป้า เอากะเพราไก่ไม่เผ็ด</div><div class="ro">bpâa, ao gà-prao gài mâi pèt</div><div class="en">${T('เรียกแม่ค้าวัยแม่ว่า "ป้า" เรียกคนวัยใกล้กันว่า "พี่"','Call an older vendor "bpâa" (auntie); someone near your age "pîi".')}</div>${tag('cas')}</div>
   <h3 style="margin-top:18px">${T('ทดสอบ: คนขายอายุราวแม่คุณ ควรเรียกว่าอะไร','Quick check: the vendor is your mum\'s age. What do you call her?')}</h3>
   <div class="big"><button class="opt" data-pol="0"><div class="th">ป้า</div><div class="ro">bpâa</div></button><button class="opt" data-pol="1"><div class="th">พี่</div><div class="ro">pîi</div></button><button class="opt" data-pol="2"><div class="th">แก</div><div class="ro">gɛɛ</div>${tag('warn')}</button></div><div class="fb" id="polfb"></div>`,
- ()=>`<h2>${T('จบบท 8','Lesson 8 done')}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">${PH.length}</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div><div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยก ไก่/ไข่','gài / kài')}</div></div></div>
-  <p class="lead">${T('พรุ่งนี้แอปจะเรียกวลีที่ยังไม่แม่นมาทบทวนก่อน แล้วไปต่อบท 9 "เผ็ดไหม แพ้อะไร"','Tomorrow, review comes first, then Lesson 9: "Spicy? Any allergies?"')}</p>`,
+ ()=>App.endHTML({titleTh:'จบบท 8!',titleEn:'Ordering at a food stall — done!',
+  extra:`<p class="end-line">📚 ${T(`${PH.length} วลีเข้าคลังทบทวนแล้ว`,`${PH.length} phrases added to your review`)}${S.pair.n?` · 👂 ${T('แยก ไก่/ไข่','gài / kài')} ${Math.round(S.pair.ok/S.pair.n*100)}%`:''}</p>`,
+  nextTh:'พรุ่งนี้แอปจะเรียกวลีที่ยังไม่แม่นมาทบทวนก่อน แล้วไปต่อบท 9 "เผ็ดไหม แพ้อะไร"',nextEn:'Tomorrow, review comes first, then Lesson 9: "Spicy? Any allergies?"'}),
  ()=>window.TEWTHAI_BUILD_VIEW(App,PH,8)];
  return [V[1],V[5],V[0],V[2],V[3],V[7],V[4],V[6]];
 }
