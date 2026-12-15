@@ -1,37 +1,53 @@
-import json, subprocess, sys, os
+# Combine every recorded line into one MP3 "sprite" per voice: audio/lines/<m|f>.mp3
+# plus an index audio/lines/<m|f>.sprite.json mapping Thai text -> [startSeconds, durationSeconds].
+#
+# The clips from ElevenLabs are all 64 kbps / 44.1 kHz / mono CBR, so we join their MP3 frames
+# directly (no re-encode). Each frame is exactly 1152 samples, so every offset is exact.
+# (The old version summed ffprobe durations but re-encoded with ffmpeg, which trims each clip's
+# encoder padding: the index drifted ~90 s by the end and lines played the wrong audio.)
+#
+# usage: python3 tools/build-sprite.py <clips dir with m.json, f.json, m/, f/>
+import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-def dur(path):
-    out = subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path],
-                          capture_output=True, text=True).stdout.strip()
-    return float(out)
-
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'audio/lines')
+DST = os.path.join(ROOT, 'audio/lines')
 SIL = os.path.join(ROOT, 'audio/lines/sil.mp3')
-SIL_DUR = dur(SIL)
+FRAME = 1152 / 44100
+BITRATES = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]
+RATES = {0: 44100, 1: 48000, 2: 32000}
 
-def build(voice):
-    mf = json.load(open(os.path.join(ROOT, f'audio/lines/{voice}.json')))
-    # stable order: by id
-    items = sorted(mf.items(), key=lambda kv: kv[1])
-    listpath = os.path.join(ROOT, f'audio/lines/{voice}.concat.txt')
-    sprite = {}
-    t = 0.0
-    with open(listpath, 'w') as f:
-        for i, (text, cid) in enumerate(items):
-            clip = os.path.join(ROOT, f'audio/lines/{voice}/{cid}.mp3')
-            d = dur(clip)
-            f.write(f"file '{clip}'\n")
-            sprite[text] = [round(t, 3), round(d, 3)]
-            t += d
-            if i != len(items) - 1:
-                f.write(f"file '{SIL}'\n")
-                t += SIL_DUR
-    out = os.path.join(ROOT, f'audio/lines/{voice}.mp3')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0',
-                     '-i', listpath, '-c:a', 'libmp3lame', '-b:a', '64k', '-ac', '1', out], check=True)
-    json.dump(sprite, open(os.path.join(ROOT, f'audio/lines/{voice}.sprite.json'), 'w'), ensure_ascii=False)
-    print(voice, 'items', len(items), 'total', round(t, 1), 's', 'outsize', os.path.getsize(out))
+def audio_frames(path):
+    """MPEG-1 Layer III frames of a file, without the ID3 tag or the Xing/Info header frame."""
+    b = open(path, 'rb').read()
+    i = 0
+    if b[:3] == b'ID3':
+        i = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9])
+    out = []
+    while i + 4 <= len(b):
+        h = b[i:i + 4]
+        if h[0] != 0xFF or (h[1] & 0xE0) != 0xE0 or ((h[1] >> 3) & 3) != 3 or ((h[1] >> 1) & 3) != 1:
+            i += 1; continue
+        bri, sri, pad = (h[2] >> 4) & 15, (h[2] >> 2) & 3, (h[2] >> 1) & 1
+        if bri in (0, 15) or sri == 3:
+            i += 1; continue
+        if (BITRATES[bri], RATES[sri], (h[3] >> 6) & 3) != (64, 44100, 3):
+            sys.exit(f'{path}: not 64k/44.1kHz/mono, cannot join frames')
+        n = 144000 * BITRATES[bri] // RATES[sri] + pad
+        out.append(b[i:i + n]); i += n
+    if out and (b'Xing' in out[0] or b'Info' in out[0]):
+        out = out[1:]
+    return out
 
-if __name__ == '__main__':
-    for v in (sys.argv[1:] or ['m', 'f']):
-        build(v)
+gap = audio_frames(SIL) * 3   # ~0.47 s of silence between lines
+for v in (sys.argv[2:] or ['m', 'f']):
+    idx = json.load(open(os.path.join(SRC, f'{v}.json')))
+    out, sprite, n = [], {}, 0
+    for text, cid in sorted(idx.items(), key=lambda kv: kv[1]):
+        fr = audio_frames(os.path.join(SRC, v, f'{cid}.mp3'))
+        sprite[text] = [round(n * FRAME, 3), round(len(fr) * FRAME, 3)]
+        out += fr + gap
+        n += len(fr) + len(gap)
+    open(os.path.join(DST, f'{v}.mp3'), 'wb').write(b''.join(out))
+    json.dump(sprite, open(os.path.join(DST, f'{v}.sprite.json'), 'w'), ensure_ascii=False)
+    print(v, len(sprite), 'lines', round(n * FRAME, 1), 's')
