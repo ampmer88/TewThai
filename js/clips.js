@@ -30,9 +30,16 @@ const playSprite=(male,start,dur)=>new Promise(r=>{const v=male?'m':'f',a=sprite
  a.currentTime=start;
  // timeupdate fires only ~4x a second, so also stop on a timer started once playback really begins
  a.play().then(()=>{if(!done)tmo=setTimeout(stop,dur*1000+80)}).catch(stop);});
-const play=async(text,male)=>{const span=lineSpan(text,male);
+// a short piece made only of trained syllables (e.g. a single vocab word like "ดุ" or "มา") plays
+// from the per-syllable Read-tab clips, not the whole-app recording: those syllables were each
+// recorded and checked on their own, while the whole-app recording spoke many such short words out
+// of any sentence context and some came out wrong or hard to hear. Full sentences (no complete
+// syllable plan) still use the whole-app recording.
+const play=async(text,male)=>{const p=plan(text);
+ if(p){const id=++run;if(cur){try{cur.pause()}catch(e){}}
+  for(let w=0;w<p.length;w++){for(const i of p[w]){if(id!==run)return true;await playOne(url(i,male))}if(w<p.length-1)await wait(180)}return true}
+ const span=lineSpan(text,male);
  if(span){const id=++run;if(cur){try{cur.pause()}catch(e){}}await playSprite(male,span[0],span[1]);return true}
- const p=plan(text);if(!p)return false;const id=++run;if(cur){try{cur.pause()}catch(e){}}
- for(let w=0;w<p.length;w++){for(const i of p[w]){if(id!==run)return true;await playOne(url(i,male))}if(w<p.length-1)await wait(180)}return true};
+ return false};
 window.TEWTHAI_CLIPS={KEYS,plan,url,play,lineSpan,SPRITE};
 })();
