@@ -28,7 +28,7 @@ const say=async(text,btn)=>{btn&&btn.classList.add('on');
  }catch(e){} btn&&btn.classList.remove('on');};
 const pb=(text)=>`<button class="play" data-say="${esc(text)}" aria-label="ฟัง ${esc(text)}">${ICON}</button>`;
 const T=(th,en)=>S.en?en:th;
-const w=(th,ro,en)=>`<span class="wd"><button class="play mini" data-say="${esc(th)}" aria-label="${esc(th)}">${ICON}</button><span class="th">${th}</span> <span class="ro">${ro}</span> <span class="en">${en}</span></span>`;
+const w=(th,ro,en)=>{const say=th.replace(/-+$/,'');return `<span class="wd"><button class="play mini" data-say="${esc(say)}" aria-label="${esc(say)}">${ICON}</button><span class="th">${th}</span> <span class="ro">${ro}</span> <span class="en">${en}</span></span>`};
 
 const App={T,P,PR,fill,fillr,tag,pb,w,S,$,endHTML:o=>endHTML(o)};
 
