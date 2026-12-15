@@ -120,7 +120,7 @@ const meTabHTML=()=>`<section class="card home">
 </section>`;
 
 const render=()=>{
- document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro');
+ document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'');
  const inLesson=S.view==='lesson';
  $('tabbar').classList.toggle('hide',inLesson);
  $('steps').classList.toggle('show',inLesson);
@@ -135,12 +135,19 @@ const render=()=>{
   return;
  }
  $('ttl').textContent=T(L().t[0],L().t[1]);$('sub').textContent=T(L().s[0],L().s[1]);
- $('lesson-switch').innerHTML=`<button class="tog gohome" id="go-home">← ${T('บทเรียนทั้งหมด','All lessons')}</button>`;
+ $('lesson-switch').innerHTML='';
+ const nSt=L().st.length,pct=Math.round(S.step/(nSt-1)*100);
+ $('lbar').innerHTML=`<div class="in"><button class="lb-x" id="go-home" aria-label="${T('ออกจากบทเรียน','Leave lesson')}">✕</button>
+  <div class="lb-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${nSt}" aria-valuenow="${S.step+1}"><span style="width:${Math.max(pct,4)}%"></span></div>
+  <div class="lb-xp">⭐ ${S.xp}</div></div>
+  <div class="lb-step">${T("บท","Lesson")} ${S.les} · ${S.step+1}/${nSt} · ${T(L().st[S.step][0],L().st[S.step][1])}</div>`;
  $('steps').innerHTML=L().st.map((s,i)=>`<button data-step="${i}" class="${i===S.step?'on':S.done.has(i)?'done':''}">${i+1}. ${S.en?s[1]:s[0]}</button>`).join('');
  $('main').innerHTML=`<section class="card">${L().v[S.step]()}</section>`;
  if(S.step===L().st.length-1)S.completedLessons.add(S.les);
- $('back').disabled=S.step===0;$('back').textContent=T('ย้อน','Back');
- $('next').textContent=S.step===L().st.length-1?T('← บทเรียนทั้งหมด','← All lessons'):T('ต่อไป','Next');
+ $('back').disabled=S.step===0;$('back').setAttribute('aria-label',T('ย้อน','Back'));
+ const last=S.step===L().st.length-1,bldOpen=L().st[S.step][1]==='Build it'&&S.bld&&S.bld.i<S.bld.items.length;
+ $('next').textContent=last?T('เสร็จสิ้น','Finish'):bldOpen?T('ข้าม','Skip'):T('ต่อไป','Continue');
+ $('next').classList.toggle('skip',!!bldOpen);
  if(!dict)document.querySelectorAll('[data-mic],[data-mic0]').forEach(b=>{b.disabled=true;b.title='ไมค์ใช้ไม่ได้ในหน้านี้';b.style.opacity=.5});
 };
 const go=i=>{S.done.add(S.step);S.step=(i+L().st.length)%L().st.length;render();window.scrollTo({top:0})};
