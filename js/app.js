@@ -5,8 +5,11 @@ const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
  {title:['ยูนิต 3 อาหารและการสั่ง','Unit 3 Food & ordering'],keys:[8,9,10,11],color:'#e08610'},
- {title:['ยูนิต 4 การเดินทาง','Unit 4 Getting around'],keys:[12,13,14],color:'#7b4fc9'}];
-const LESSON_ICON={0:'🔊',1:'👋',2:'🙋',3:'💼',4:'❓',5:'🔢',6:'📅',7:'😊',8:'🍜',9:'🌶️',10:'☕',11:'🧾',12:'🚕',13:'🧭',14:'🚝'};
+ {title:['ยูนิต 4 การเดินทาง','Unit 4 Getting around'],keys:[12,13,14],color:'#7b4fc9'},
+ {title:['ยูนิต 5 ซื้อของและต่อราคา','Unit 5 Shopping & bargaining'],keys:[15,16,17],color:'#d6336c'},
+ {title:['ยูนิต 6 ธุระประจำวัน','Unit 6 Everyday errands'],keys:[18,19,20],color:'#0c8599'},
+ {title:['ยูนิต 7 ภาษาพูดจริงและสแลง','Unit 7 Real spoken Thai & slang'],keys:[21,22],color:'#5f3dc4'}];
+const LESSON_ICON={0:'🔊',1:'👋',2:'🙋',3:'💼',4:'❓',5:'🔢',6:'📅',7:'😊',8:'🍜',9:'🌶️',10:'☕',11:'🧾',12:'🚕',13:'🧭',14:'🚝',15:'🏷️',16:'🤝',17:'👕',18:'🔧',19:'💊',20:'🏪',21:'💬',22:'🎉'};
 const P=()=>S.male?'ครับ':'ค่ะ', PR=()=>S.male?'kráp':'kâ';
 const TAGS={pol:['t1','สุภาพ','Polite'],gen:['t2','ทั่วไป','Everyday'],cas:['t3','กันเอง','Casual'],warn:['t4','ระวัง','Careful']};
 const tag=k=>`<span class="tag ${TAGS[k][0]}">${S.en?TAGS[k][2]:TAGS[k][1]}</span>`;

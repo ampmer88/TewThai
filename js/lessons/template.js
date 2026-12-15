@@ -53,9 +53,9 @@ const bSeed=n=>()=>{n=(n*9301+49297)%233280;return n/233280};
 const bShuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 window.TEWTHAI_BUILD_ITEMS=function(PH,les){
  const r=bSeed(les*7919+13);
- const ok=PH.map((p,i)=>({p,i,w:bTok(p.ro,p.th)})).filter(x=>!/\.\.\./.test(x.p.ro+x.p.th)&&x.w.length>=2&&x.w.length<=8);
+ const ok=PH.map((p,i)=>({p,i,w:bTok(p.ro,p.th)})).filter(x=>x.p.t!=='warn'&&!/\.\.\./.test(x.p.ro+x.p.th)&&x.w.length>=2&&x.w.length<=8);
  const pick=bShuf(ok,r).slice(0,5);
- const pool=[...new Set(PH.flatMap(p=>/\.\.\./.test(p.ro)?[]:bTok(p.ro,p.th)))].filter(w=>w!=='#');
+ const pool=[...new Set(PH.flatMap(p=>p.t==='warn'||/\.\.\./.test(p.ro)?[]:bTok(p.ro,p.th)))].filter(w=>w!=='#');
  return pick.map(x=>{const have=new Set(x.w);
   const dis=bShuf(pool.filter(w=>!have.has(w)),r).slice(0,x.w.length<=3?3:4);
   return {i:x.i,ans:x.w,bank:bShuf([...x.w,...dis],r)}});

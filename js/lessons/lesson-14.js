@@ -529,8 +529,8 @@ const cfg={
  "doneEn": "Unit 4 complete!",
  "doneSubTh": "คุณเรียกรถ ถามทาง ขึ้นรถไฟฟ้า ต่อวิน และจ่ายค่ารถได้ครบแล้ว",
  "doneSubEn": "You can take taxis, ask the way, ride the sky train, bargain a bike taxi and pay your fares.",
- "nextTh": "ยูนิตหน้า: ซื้อของและต่อราคา (กำลังตามมา)",
- "nextEn": "Next unit: shopping and bargaining (coming soon)."
+ "nextTh": "ยูนิตหน้า: ซื้อของและต่อราคา",
+ "nextEn": "Next unit: shopping and bargaining."
 };
 cfg.makeViews=App=>window.TEWTHAI_MAKE_STANDARD_LESSON(App,cfg);
 window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
