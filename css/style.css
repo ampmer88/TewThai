@@ -339,3 +339,13 @@ body.inles .nav{border-top:2px solid var(--line)}
 .cmp-row.one{grid-template-columns:1fr}
 .cmp-tr{color:#495057;font-size:14px;line-height:1.35;margin-top:4px}
 .same+.cmp-tr{margin-top:6px}
+/* Bargain mode */
+.bgbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff8e6;border:1.5px solid #f6d58a;border-radius:14px;padding:10px 12px;margin:8px 0 12px}
+.bg-mood{display:flex;align-items:center;gap:8px;flex:1}.bg-m{flex:1}
+.bg-lbl{font-size:12px;color:#667;text-transform:uppercase;letter-spacing:.04em}
+.bg-track{height:10px;border-radius:6px;background:#eee;overflow:hidden;margin-top:4px}.bg-fill{height:100%;transition:width .4s,background .4s}
+.bg-price{text-align:right}.bg-now{font:600 20px Mitr,sans-serif;color:var(--red)}.bg-now s,.bg-sum s{color:#999;font-size:14px}
+.bgend{text-align:center}.bg-stars{font-size:28px;margin:6px 0}.bg-stars .wstar{font-size:30px}
+.bg-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;background:#f8f9fa;border-radius:14px;padding:12px}
+.bg-big{font:600 22px Mitr,sans-serif;color:#2f9e44}
+.bgend .bg-mood{margin:10px 0 14px;text-align:left}

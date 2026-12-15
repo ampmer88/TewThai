@@ -222,7 +222,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.vu!==undefined){S.vU=b.dataset.vu==='all'?'all':+b.dataset.vu;return render()}
  if(S.view==='study'&&S.studySub==='write'&&window.TEWTHAI_WRITE&&window.TEWTHAI_WRITE.click(b,App))return;
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
- if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
+ if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
   if(ans===null||ans===undefined){fb.className='fb bad';fb.textContent=T('กดฟังก่อน','Tap Play first');return}
@@ -254,8 +254,11 @@ document.addEventListener('click',e=>{
  if(b.dataset.rp){const RP=data().RP;const r=RP[S.rp],o=r.o[+b.dataset.rp];const fb=$('rpfb');
   document.querySelectorAll('[data-rp]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');
   fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];
+  if(data().bargain){const d=o[5]!=null?o[5]:(o[2]?5:-20);S.mood=Math.max(0,Math.min(100,(S.mood==null?window.TEWTHAI_MOOD_START:S.mood)+d));
+   if(S.mood<=0){miss();S.rpFail=true;setTimeout(render,900);return}
+   const bar=document.querySelector('.bgbar');if(bar)bar.outerHTML=window.TEWTHAI_BARGAIN_BAR(App,data().bargain,r)}
   if(!o[2])miss();if(o[2]){win(5);b.disabled=true;say(fill(o[0])).then(()=>{setTimeout(()=>{S.rp++;render()},500)})}return}
- if(b.id==='rpreset'){S.rp=0;return render()}
+ if(b.id==='rpreset'){S.rp=0;S.mood=null;S.rpFail=false;return render()}
  if(b.dataset.bw!==undefined){const B=S.bld;if(!B||B.res)return;B.pick.push(+b.dataset.bw);return render()}
  if(b.dataset.bun!==undefined){const B=S.bld;if(!B||B.res)return;B.pick.splice(+b.dataset.bun,1);return render()}
  if(b.id==='bld-check'){const r=window.TEWTHAI_BUILD_CHECK(S);render();if(r==='ok')win(3);else miss();const B=S.bld;say(fill(data().PH[B.items[B.i].i].th));return}

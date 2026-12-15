@@ -171,8 +171,17 @@ const cfg={
      0,
      "ยังไม่ได้ลองต่อเลย",
      "You haven't even tried to bargain."
+    ],
+    [
+     "แพงไป ลดเลย",
+     "pɛɛng bpai, lót ləəi",
+     0,
+     "ฟังเหมือนสั่ง แม่ค้าไม่พอใจ ต่อราคาต้องยิ้มและใช้ \"ได้ไหม\"",
+     "Sounds like an order — she's annoyed. Bargain with a smile and \"dâi mǎi\".",
+     -30
     ]
-   ]
+   ],
+   "price": 800
   },
   {
    "v": "ลดให้เหลือเจ็ดร้อยห้าสิบค่ะ",
@@ -193,8 +202,17 @@ const cfg={
      0,
      "เร็วไป ลองต่ออีกนิด",
      "Too soon — try a bit more."
+    ],
+    [
+     "ไม่ซื้อแล้ว",
+     "mâi sʉ́ʉ lɛ́ɛo",
+     0,
+     "ห้วนไป และยังต่อราคาได้อีก",
+     "Too abrupt — and there's still room to bargain.",
+     -25
     ]
-   ]
+   ],
+   "price": 750
   },
   {
    "v": "แล้วจะเอาเท่าไหร่คะ",
@@ -214,9 +232,11 @@ const cfg={
      "sǎam-rɔ́ɔi dâi mǎi #",
      0,
      "ต่ำเกินไป แม่ค้าอาจไม่พอใจ",
-     "Too low — it may offend the seller."
+     "Too low — it may offend the seller.",
+     -30
     ]
-   ]
+   ],
+   "price": 750
   },
   {
    "v": "หกร้อยไม่ได้ค่ะ ทุนไม่ถึง",
@@ -236,9 +256,11 @@ const cfg={
      "ráan kâang-kâang tùuk gwàa #",
      0,
      "พูดได้ แต่ฟังดูกดดัน อาจทำให้บรรยากาศเสีย",
-     "You can, but it sounds pushy and can sour the mood."
+     "You can, but it sounds pushy and can sour the mood.",
+     -20
     ]
-   ]
+   ],
+   "price": 750
   },
   {
    "v": "เจ็ดร้อยค่ะ ราคานี้สุดแล้ว",
@@ -260,7 +282,8 @@ const cfg={
      "ยังมีทางต่อได้อีก",
      "There's still room to bargain."
     ]
-   ]
+   ],
+   "price": 700
   },
   {
    "v": "สองใบพันสามค่ะ",
@@ -282,7 +305,8 @@ const cfg={
      "พูดได้ แต่ราคานี้ดีแล้ว",
      "Possible, but that's a good price."
     ]
-   ]
+   ],
+   "price": 650
   },
   {
    "v": "ขอบคุณค่ะ จะเอาถุงไหมคะ",
@@ -304,7 +328,8 @@ const cfg={
      "ตกลงราคาไปแล้ว ไม่ควรต่อซ้ำ",
      "You already agreed — don't bargain again."
     ]
-   ]
+   ],
+   "price": 650
   },
   {
    "v": "แถมพวงกุญแจให้ค่ะ",
@@ -326,7 +351,8 @@ const cfg={
      "จบการต่อแล้ว",
      "The bargaining is over."
     ]
-   ]
+   ],
+   "price": 650
   }
  ],
  "casual": [
@@ -481,7 +507,15 @@ const cfg={
  "doneSubTh": "คุณขอลด เสนอราคา ซื้อหลายชิ้นให้ถูกลง และปฏิเสธอย่างสุภาพได้",
  "doneSubEn": "You can ask for a discount, make an offer, buy in bulk for a better price and say no politely.",
  "nextTh": "บทหน้า: ไซซ์ สี และขอลอง",
- "nextEn": "Next: sizes, colours and trying on"
+ "nextEn": "Next: sizes, colours and trying on",
+ "bargain": {
+  "start": 800,
+  "qty": 2,
+  "item": [
+   "กระเป๋า",
+   "bag"
+  ]
+ }
 };
 cfg.makeViews=App=>window.TEWTHAI_MAKE_STANDARD_LESSON(App,cfg);
 window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
