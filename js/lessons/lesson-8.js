@@ -90,8 +90,9 @@ function views(App){
   <h3 style="margin-top:18px">${T('ทดสอบ: คนขายอายุราวแม่คุณ ควรเรียกว่าอะไร','Quick check: the vendor is your mum\'s age. What do you call her?')}</h3>
   <div class="big"><button class="opt" data-pol="0"><div class="th">ป้า</div><div class="ro">bpâa</div></button><button class="opt" data-pol="1"><div class="th">พี่</div><div class="ro">pîi</div></button><button class="opt" data-pol="2"><div class="th">แก</div><div class="ro">gɛɛ</div>${tag('warn')}</button></div><div class="fb" id="polfb"></div>`,
  ()=>`<h2>${T('จบบท 8','Lesson 8 done')}</h2><div class="row" style="gap:24px;margin:12px 0"><div><div class="score">+${S.xp}</div><div>XP</div></div><div><div class="score">${PH.length}</div><div>${T('วลีเข้าคลังทบทวน','phrases added to review')}</div></div><div><div class="score">${S.pair.n?Math.round(S.pair.ok/S.pair.n*100):0}%</div><div>${T('แยก ไก่/ไข่','gài / kài')}</div></div></div>
-  <p class="lead">${T('พรุ่งนี้แอปจะเรียกวลีที่ยังไม่แม่นมาทบทวนก่อน แล้วไปต่อบท 9 "เผ็ดไหม แพ้อะไร"','Tomorrow, review comes first, then Lesson 9: "Spicy? Any allergies?"')}</p>`];
- return [V[5],V[0],V[1],V[2],V[3],V[4],V[6]];
+  <p class="lead">${T('พรุ่งนี้แอปจะเรียกวลีที่ยังไม่แม่นมาทบทวนก่อน แล้วไปต่อบท 9 "เผ็ดไหม แพ้อะไร"','Tomorrow, review comes first, then Lesson 9: "Spicy? Any allergies?"')}</p>`,
+ ()=>window.TEWTHAI_BUILD_VIEW(App,PH,8)];
+ return [V[5],V[0],V[1],V[2],V[3],V[7],V[4],V[6]];
 }
 
 window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};

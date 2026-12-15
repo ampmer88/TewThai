@@ -150,3 +150,19 @@ main{padding-bottom:84px}
 .vrow .play.mini{grid-row:span 2}
 .vall{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink);min-height:36px}
 .cgrid{padding:0 12px 12px;margin:0}
+/* Build-it (tap word tiles) */
+.bld-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bld-bar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bld-bar span{display:block;height:100%;background:var(--basil);border-radius:99px;transition:width .3s}
+.bld-q{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}
+.bld-q .play{grid-row:auto}
+.bld-ans{min-height:64px;border-bottom:2px solid var(--line);border-top:2px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 18px}
+.bld-ph{color:var(--mute);font-size:14px}
+.bld-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.tile{font:inherit;font-size:17px;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.tile:active{transform:translateY(2px)}
+.tile.ghost{background:var(--line);color:transparent;border-color:transparent;cursor:default}
+.bld-go{width:100%;background:var(--basil);font-size:17px;letter-spacing:.03em}
+.bld-go:disabled{opacity:.45}
+.bld-fb{padding:12px 14px;border-radius:12px;margin-bottom:10px;background:var(--tag2)}
+.bld-fb.bad{background:var(--tag4)}

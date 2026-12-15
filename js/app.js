@@ -170,7 +170,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.vles!==undefined){const k=+b.dataset.vles;S.vOpenL.has(k)?S.vOpenL.delete(k):S.vOpenL.add(k);return render()}
  if(b.dataset.vall){if(b.dataset.vall==='open'){UNITS.forEach((u,i)=>S.vOpenU.add(i));lessonKeys.forEach(k=>S.vOpenL.add(k))}else{S.vOpenU.clear();S.vOpenL.clear()}return render()}
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
- if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;render();window.scrollTo({top:0});return}
+ if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
   if(ans===null||ans===undefined){fb.className='fb bad';fb.textContent=T('กดฟังก่อน','Tap Play first');return}
@@ -199,6 +199,11 @@ document.addEventListener('click',e=>{
   fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];
   if(o[2]){S.xp+=5;b.disabled=true;say(fill(o[0])).then(()=>{setTimeout(()=>{S.rp++;render()},500)})}return}
  if(b.id==='rpreset'){S.rp=0;return render()}
+ if(b.dataset.bw!==undefined){const B=S.bld;if(!B||B.res)return;B.pick.push(+b.dataset.bw);return render()}
+ if(b.dataset.bun!==undefined){const B=S.bld;if(!B||B.res)return;B.pick.splice(+b.dataset.bun,1);return render()}
+ if(b.id==='bld-check'){const r=window.TEWTHAI_BUILD_CHECK(S);render();const B=S.bld;say(fill(data().PH[B.items[B.i].i].th));return}
+ if(b.id==='bld-next'){const B=S.bld;B.i++;B.pick=[];B.res=null;render();window.scrollTo({top:0});return}
+ if(b.id==='bld-reset'){S.bld=null;return render()}
  if(b.dataset.pol!==undefined){const RQ=data().realQuiz;if(!RQ)return;const o=RQ.opts[+b.dataset.pol];const fb=$('polfb');document.querySelectorAll('[data-pol]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];if(o[2])S.xp+=3;return}
  if(b.dataset.mic&&dict){const PH=data().PH;const i=+b.dataset.mic,h=$('h'+i),target=fill(PH[i].th);let txt='';h.textContent=T('กำลังฟัง...','Listening...');
   dict.start().catch(()=>{h.textContent=T('เปิดไมค์ไม่ได้','Mic unavailable')});
