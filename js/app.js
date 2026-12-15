@@ -1,6 +1,6 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
-const S={view:'home',studySub:'conversations',vOpenU:new Set(),vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
+const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
@@ -79,11 +79,17 @@ const homeTabHTML=()=>{const nk=nextLessonKey();
  ${pathHTML()}
  </section>`};
 
-const conversationsHTML=()=>{const nk=nextLessonKey();
- return `<p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ','Pick any lesson to start — no fixed order.')}</p>
- ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div><div class="lesson-grid">${u.keys.filter(k=>LES[k]).map(k=>{const l=LES[k],done=S.completedLessons.has(k),isNext=k===nk;
+const convOpen=()=>{if(!S.cOpenU){const nk=nextLessonKey();const i=UNITS.findIndex(u=>u.keys.includes(nk));S.cOpenU=new Set([i<0?0:i])}return S.cOpenU};
+const conversationsHTML=()=>{const nk=nextLessonKey(),op=convOpen(),allOpen=UNITS.every((u,i)=>op.has(i));
+ return `<p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ แตะชื่อยูนิตเพื่อเปิด/ปิด','Pick any lesson — no fixed order. Tap a unit to open or close it.')}</p>
+ <div class="vtools"><button class="vall" data-call="${allOpen?'close':'open'}">${allOpen?T('ปิดทั้งหมด','Collapse all'):T('เปิดทั้งหมด','Expand all')}</button></div>
+ ${UNITS.map((u,ui)=>{const ks=u.keys.filter(k=>LES[k]),dn=ks.filter(k=>S.completedLessons.has(k)).length,open=op.has(ui),hasNext=ks.includes(nk);
+  return `<div class="vunit" style="--uc:${u.color}">
+   <button class="vu-h" data-cunit="${ui}" aria-expanded="${open}"><span class="vu-t">${T(u.title[0],u.title[1])}</span><span class="vu-n">${hasNext&&!open?'<span class="badge badge-next" style="position:static;margin-right:6px">'+T('ต่อไป','Next')+'</span>':''}${dn}/${ks.length} ${T('เรียนจบ','done')}</span><span class="chev">${open?'▾':'▸'}</span></button>
+   ${open?`<div class="lesson-grid cgrid">${ks.map(k=>{const l=LES[k],done=S.completedLessons.has(k),isNext=k===nk;
    const badge=done?`<div class="badge badge-done">✓ ${T('เรียนจบ','Done')}</div>`:isNext?`<div class="badge badge-next">${T('ต่อไป','Next')}</div>`:'';
-   return `<button class="lesson-card ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><div class="lnum">${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${badge}</button>`}).join('')}</div>`).join('')}`};
+   return `<button class="lesson-card ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><div class="lnum">${LESSON_ICON[k]||''} ${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${badge}</button>`}).join('')}</div>`:''}
+  </div>`}).join('')}`};
 
 const vocabHTML=()=>{
  const ul=u=>u.keys.filter(k=>LES[k]&&LES[k].data.PH);
@@ -157,6 +163,8 @@ document.addEventListener('click',e=>{
  if(b.id==='leave-stay')return closeLeave();
  if(b.id==='leave-go'){closeLeave();S.view='study';render();window.scrollTo({top:0});return}
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
+ if(b.dataset.cunit!==undefined){const o=convOpen(),i=+b.dataset.cunit;o.has(i)?o.delete(i):o.add(i);return render()}
+ if(b.dataset.call){const o=convOpen();if(b.dataset.call==='open')UNITS.forEach((u,i)=>o.add(i));else o.clear();return render()}
  if(b.dataset.vunit!==undefined){const i=+b.dataset.vunit;S.vOpenU.has(i)?S.vOpenU.delete(i):S.vOpenU.add(i);return render()}
  if(b.dataset.vles!==undefined){const k=+b.dataset.vles;S.vOpenL.has(k)?S.vOpenL.delete(k):S.vOpenL.add(k);return render()}
  if(b.dataset.vall){if(b.dataset.vall==='open'){UNITS.forEach((u,i)=>S.vOpenU.add(i));lessonKeys.forEach(k=>S.vOpenL.add(k))}else{S.vOpenU.clear();S.vOpenL.clear()}return render()}

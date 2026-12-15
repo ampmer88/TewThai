@@ -149,3 +149,4 @@ main{padding-bottom:84px}
 .vrow .en{grid-column:2;font-size:13px;color:var(--mute)}
 .vrow .play.mini{grid-row:span 2}
 .vall{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink);min-height:36px}
+.cgrid{padding:0 12px 12px;margin:0}
