@@ -166,3 +166,7 @@ main{padding-bottom:84px}
 .bld-go:disabled{opacity:.45}
 .bld-fb{padding:12px 14px;border-radius:12px;margin-bottom:10px;background:var(--tag2)}
 .bld-fb.bad{background:var(--tag4)}
+.bld-en{font-size:19px;font-weight:600}
+.tile.ro-t{font-family:"Noto Sans",sans-serif;color:var(--redd)}
+.tile.ro-t.ghost{color:transparent}
+.bld-fb .ro{margin-top:4px}
