@@ -15,7 +15,7 @@ window.TEWTHAI_PHRASE_CMP=function(App,p,sp){
  const ro=p.th.includes('#')&&!p.ro.includes('#')?p.ro+' #':p.ro;
  return `<div class="cmp"><div class="cmp-en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div>
   <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบสุภาพ','Polite')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tag(p.t)}</div></div></div>
-  <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(sp[0])}<div><div class="th">${sp[0]}</div><div class="ro">${sp[1]}</div></div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>`}</div></div></div>`;
+  <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(fill(sp[0]))}<div><div class="th">${fill(sp[0])}</div><div class="ro">${fillr(sp[1])}</div></div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>`}</div></div></div>`;
 };
 window.TEWTHAI_PHRASE_LEAD=T=>T('ซ้าย: แบบสุภาพ ใช้ได้กับทุกคน · ขวา: ภาษาพูด ใช้กับเพื่อนหรือคนคุ้นเคย กดฟังได้ทั้งสองฝั่ง','Left: polite, safe with anyone. Right: how it is said casually with friends. Tap either side to hear it.');
 
@@ -35,7 +35,7 @@ window.TEWTHAI_BUILD_ITEMS=function(PH,les){
 };
 window.TEWTHAI_BUILD_VIEW=function(App,PH,les){
  const {T,fill,fillr,pb,S}=App;
- const tw=w=>w==='#'?fillr('#'):w;
+ let tw=w=>w;
  if(!S.bld||S.bld.les!==les)S.bld={les,items:window.TEWTHAI_BUILD_ITEMS(PH,les),i:0,pick:[],ok:0,res:null};
  const B=S.bld,N=B.items.length;
  if(!N)return `<h2>${T('เรียงประโยค','Build it')}</h2><p class="lead">${T('บทนี้ยังไม่มีแบบฝึก','No exercises in this lesson yet.')}</p>`;
@@ -43,6 +43,8 @@ window.TEWTHAI_BUILD_VIEW=function(App,PH,les){
   <div class="row" style="gap:24px;margin:12px 0"><div><div class="score">${B.ok}/${N}</div><div>${T('ถูกตั้งแต่ครั้งแรก','right first time')}</div></div></div>
   <button class="btn sec" id="bld-reset">${T('ทำอีกครั้ง','Try again')}</button>`;
  const it=B.items[B.i],p=PH[it.i],th=fill(p.th);
+ const hi=it.ans.indexOf('#'),part=hi<0?'':fillr(it.ans.slice(0,hi).join(' ')+' #').split(' ').pop();
+ tw=w=>w==='#'?part:w;
  const used=new Set(B.pick);
  return `<div class="bld-top"><div class="bld-bar"><span style="width:${Math.round(B.i/N*100)}%"></span></div><span class="sm">${B.i+1}/${N}</span></div>
   <h2>${T('พูดเป็นภาษาไทย','Say it in Thai')}</h2>

@@ -10,7 +10,10 @@ const LESSON_ICON={0:'🔊',1:'👋',2:'🙋',3:'💼',4:'❓',5:'🔢',6:'📅'
 const P=()=>S.male?'ครับ':'ค่ะ', PR=()=>S.male?'kráp':'kâ';
 const TAGS={pol:['t1','สุภาพ','Polite'],gen:['t2','ทั่วไป','Everyday'],cas:['t3','กันเอง','Casual'],warn:['t4','ระวัง','Careful']};
 const tag=k=>`<span class="tag ${TAGS[k][0]}">${S.en?TAGS[k][2]:TAGS[k][1]}</span>`;
-const fill=s=>s.replace('#',P()), fillr=s=>s.replace('#',PR()).trim();
+// Women say ค่ะ (kâ) after statements but คะ (ká) after questions and นะ.
+const Q_TH=/(ไหม|มั้ย|ป่ะ|ป่าว|มะ|ไร|ไหน|ไง|เท่าไหร่|ยัง|ล่ะ|หรือ|ทำไม|นะ|เหรอ|\?)\s*$/, Q_RO=/(mǎi|mái|bpà|bpàao|má|rai|nǎi|ngai|tâo-rài|yang|lâ|rʉ̌ʉ|tham-mai|ná|rə̌ə|\?)\s*$/;
+const fill=s=>s.replace('#',(m,i)=>S.male?'ครับ':Q_TH.test(s.slice(0,i))?'คะ':'ค่ะ'),
+ fillr=s=>s.replace('#',(m,i)=>S.male?'kráp':Q_RO.test(s.slice(0,i))?'ká':'kâ').trim();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
