@@ -33,7 +33,7 @@ function views(App){
  const {T,w,S,$}=App;
  return [
  ()=>`<h2>${T('วรรณยุกต์ 5 เสียง','Tones: the 5 marks')}</h2><p class="lead">${T('ในภาษาไทย เสียงเดียวกันแปลต่างกันได้ ขึ้นกับวรรณยุกต์ (ระดับเสียง) ฟังดู:','In Thai, the same sound can mean different things, depending on the tone (the pitch of your voice). Listen:')}</p>
-  <div class="words">${w('ข้าว','kâao','rice')}${w('ขาว','kǎao','white')}</div>
+  <div class="words">${w('เก้า','gâo','nine')}${w('เก่า','gào','old')}</div>
   <p class="lead">${T('เครื่องหมายบนสระบอกวรรณยุกต์ หน้าตาคล้ายทิศทางของเสียง ตัวอย่างใช้ ก ตัวเดียวกันทั้งชุด จะได้ฟังแค่เสียงที่เปลี่ยน','The little mark above the vowel shows the tone. It looks like the shape of your voice. All five use the same letter ก (g), so only the tone changes.')}</p>
   <div class="tones">${[['','mid','flat, normal','กา','gaa','crow','M2 20 L46 20'],['à','low','flat, lower','ก่า','gàa','(practice sound)','M2 18 L46 30'],['â','falling','up, then down','ก้า','gâa','(practice sound)','M2 22 Q16 4 46 32'],['á','high','high, rising a little','ก๊า','gáa','(practice sound)','M2 16 Q30 14 46 4'],['ǎ','rising','dips, then up','ก๋า','gǎa','(practice sound)','M2 22 Q20 34 46 6']].map(t=>`<div class="tone"><svg viewBox="0 0 48 36"><path d="${t[6]}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><div><b>${t[0]||'—'}</b> ${t[1]}<div class="en">${t[2]}</div></div>${w(t[3],t[4],t[5])}</div>`).join('')}</div>
   <p class="note">${T('เคล็ดลับ: พูด "Huh?" แบบถาม จะใกล้เคียงเสียงจัตวา','Tip: say "Huh?" as a question. That is close to the rising tone.')}</p>`,
