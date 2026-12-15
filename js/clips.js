@@ -16,31 +16,24 @@ const setRate=a=>{a.preservesPitch=a.mozPreservesPitch=a.webkitPreservesPitch=tr
 const playOne=src=>new Promise(r=>{const a=new Audio(src);setRate(a);cur=a;a.onended=a.onerror=()=>r();a.play().catch(()=>r())});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // play text with clips; resolves true if handled, false if TTS should be used
-// whole recorded lines (tools/make-audio.mjs + tools/build-sprite.py, which joins the clips' MP3 frames so offsets are exact): one audio/lines/<m|f>.mp3
-// per voice holding every line back to back, with a timed index audio/lines/<m|f>.sprite.json
-// mapping Thai text -> [startSeconds, durationSeconds].
+// whole recorded lines (tools/make-audio.mjs + tools/build-sprite.py): one audio/lines/<m|f>.mp3 per
+// voice holding every line back to back, and an index audio/lines/<m|f>.sprite.json mapping
+// Thai text -> [startSeconds, durationSeconds, byteStart, byteEnd] ("__v" = hash of the mp3).
+// To play a line the app cuts its bytes out of the downloaded mp3 and plays them as a small file of
+// their own. No seeking: Safari/iOS seek imprecisely in a long mp3 and cut off the start of lines.
 const norm=t=>String(t||'').replace(/\s+/g,' ').trim();
-const SPRITE={m:{},f:{}};const SPRITE_EL={m:null,f:null};
+const SPRITE={m:{},f:{}};
 ['m','f'].forEach(v=>fetch(`audio/lines/${v}.sprite.json`,{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{SPRITE[v]=j||{}}).catch(()=>{}));
-const SPRITE_LISTENER={m:null,f:null};
-// The whole mp3 is downloaded into memory first (blob URL): a streamed file can only be sought within
-// what has arrived, or not at all where the server ignores range requests, and then every line would
-// play from the start of the file. ?v= is the audio's hash from the index, so a cached old mp3 is
-// never played against a new index.
+// ?v= is the mp3's hash from the index, so a cached old mp3 is never cut with a new index
 const SPRITE_LOAD={m:null,f:null};
-const spriteEl=v=>SPRITE_LOAD[v]||(SPRITE_LOAD[v]=(async()=>{
+const spriteBlob=v=>SPRITE_LOAD[v]||(SPRITE_LOAD[v]=(async()=>{
  for(let i=0;i<50&&!SPRITE[v].__v;i++)await wait(100);
  const r=await fetch(`audio/lines/${v}.mp3?v=${SPRITE[v].__v||''}`);if(!r.ok)throw new Error('sprite '+r.status);
- const a=new Audio(URL.createObjectURL(await r.blob()));a.preload='auto';SPRITE_EL[v]=a;return a})().catch(e=>{SPRITE_LOAD[v]=null;throw e}));
+ return await r.blob()})().catch(e=>{SPRITE_LOAD[v]=null;throw e}));
 const lineSpan=(text,male)=>{const v=male?'m':'f',k=norm(text);return k!=='__v'&&SPRITE[v][k]||null};
-const playSprite=(male,start,dur)=>spriteEl(male?'m':'f').then(a=>new Promise(r=>{const v=male?'m':'f';
- if(SPRITE_LISTENER[v])a.removeEventListener('timeupdate',SPRITE_LISTENER[v]);
- let done=false,tmo=null;const stop=()=>{if(done)return;done=true;a.removeEventListener('timeupdate',onTime);clearTimeout(tmo);a.pause();r()};
- const onTime=()=>{if(a.currentTime>=start+dur-0.02)stop()};
- SPRITE_LISTENER[v]=onTime;a.addEventListener('timeupdate',onTime);
- a.currentTime=start;setRate(a);
- // timeupdate fires only ~4x a second, so also stop on a timer started once playback really begins
- a.play().then(()=>{if(!done)tmo=setTimeout(stop,dur*1000/rate()+80)}).catch(stop);}));
+const playSprite=async(male,span)=>{const b=await spriteBlob(male?'m':'f');
+ const u=URL.createObjectURL(b.slice(span[2],span[3],'audio/mpeg'));
+ try{await playOne(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}};
 // a short piece made only of trained syllables (e.g. a single vocab word like "ดุ" or "มา") plays
 // from the per-syllable Read-tab clips, not the whole-app recording: those syllables were each
 // recorded and checked on their own, while the whole-app recording spoke many such short words out
@@ -50,9 +43,9 @@ const play=async(text,male)=>{const p=plan(text);
  if(p){const id=++run;if(cur){try{cur.pause()}catch(e){}}
   for(let w=0;w<p.length;w++){for(const i of p[w]){if(id!==run)return true;await playOne(url(i,male))}if(w<p.length-1)await wait(180)}return true}
  const span=lineSpan(text,male);
- if(span){const id=++run;if(cur){try{cur.pause()}catch(e){}}try{await playSprite(male,span[0],span[1]);return true}catch(e){return false}}
+ if(span){const id=++run;if(cur){try{cur.pause()}catch(e){}}try{await playSprite(male,span);return true}catch(e){return false}}
  return false};
 // start downloading a voice's audio ahead of the first tap (the app calls this for the chosen voice)
-const preload=male=>{spriteEl(male?'m':'f').catch(()=>{})};
+const preload=male=>{spriteBlob(male?'m':'f').catch(()=>{})};
 window.TEWTHAI_CLIPS={KEYS,plan,url,play,lineSpan,SPRITE,rate:1,preload};
 })();

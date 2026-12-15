@@ -42,12 +42,20 @@ def audio_frames(path):
 gap = audio_frames(SIL) * 3   # ~0.47 s of silence between lines
 for v in (sys.argv[2:] or ['m', 'f']):
     idx = json.load(open(os.path.join(SRC, f'{v}.json')))
-    out, sprite, n = [], {}, 0
+    # Each entry: [startSeconds, durationSeconds, byteStart, byteEnd]. The app cuts bytes
+    # byteStart..byteEnd out of the mp3 and plays that as its own small file, so it never has to seek
+    # (Safari/iOS seek imprecisely in a long mp3 and cut off the start of lines). byteStart begins one
+    # short silence (~0.16 s) before the line, at a frame that decodes on its own.
+    out, sprite, n, nbytes = [], {}, 0, 0
+    lead = audio_frames(SIL)                      # one silence block, ~0.16 s
     for text, cid in sorted(idx.items(), key=lambda kv: kv[1]):
         fr = audio_frames(os.path.join(SRC, v, f'{cid}.mp3'))
-        sprite[text] = [round(n * FRAME, 3), round(len(fr) * FRAME, 3)]
+        b0 = nbytes - sum(map(len, lead)) if n else 0
+        size = sum(map(len, fr))
+        sprite[text] = [round(n * FRAME, 3), round(len(fr) * FRAME, 3), b0, nbytes + size]
         out += fr + gap
         n += len(fr) + len(gap)
+        nbytes += size + sum(map(len, gap))
     data = b''.join(out)
     open(os.path.join(DST, f'{v}.mp3'), 'wb').write(data)
     # "__v" changes whenever the audio does; the app adds it to the mp3 URL so a browser never
