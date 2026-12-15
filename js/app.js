@@ -1,6 +1,6 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
-const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,dk:{},ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
+const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,slow:(()=>{try{return localStorage.getItem('tewthai-slow')!=='0'}catch(e){return true}})(),ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,dk:{},ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
@@ -21,10 +21,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 let tts=null, dict=null;
-const say=async(text,btn)=>{btn&&btn.classList.add('on');
+// "Slow voice": every recording plays at 80% speed (pitch unchanged); on by default
+const VOICE_RATE=()=>S.slow?0.8:1;
+const say=async(text,btn)=>{btn&&btn.classList.add('on');if(window.TEWTHAI_CLIPS)window.TEWTHAI_CLIPS.rate=VOICE_RATE();
  try{ if(window.TEWTHAI_CLIPS&&await window.TEWTHAI_CLIPS.play(text,S.male)){}
   else if(tts){await tts.speak(text,{language:'th'});}
-  else if('speechSynthesis' in window){await new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('th'));if(v)u.voice=v;u.onend=u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);});}
+  else if('speechSynthesis' in window){await new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';u.rate=VOICE_RATE();const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('th'));if(v)u.voice=v;u.onend=u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);});}
  }catch(e){} btn&&btn.classList.remove('on');};
 const pb=(text)=>`<button class="play" data-say="${esc(text)}" aria-label="ฟัง ${esc(text)}">${ICON}</button>`;
 const T=(th,en)=>S.en?en:th;
@@ -44,6 +46,7 @@ const L=()=>LES[S.les];
 const settingsHTML=()=>`<div class="bar settings-grp" role="group" aria-label="settings">
  <button class="tog" id="tg-m" aria-pressed="${S.male}">ครับ · male</button>
  <button class="tog" id="tg-f" aria-pressed="${!S.male}">ค่ะ · female</button>
+ <button class="tog" id="tg-slow" aria-pressed="${S.slow}">${S.en?'Slow voice':'เสียงพูดช้า'}</button>
  <button class="tog" id="tg-ro" aria-pressed="${S.ro}">Karaoke</button>
  <button class="tog" id="tg-lang" aria-pressed="${S.en}">${S.en?'Explain: English':'อธิบาย: ไทย'}</button>
  <button class="tog" id="tg-sfx" aria-pressed="${S.sfx}">${S.en?'Sound effects':'เสียงเอฟเฟกต์'}</button>
@@ -239,8 +242,8 @@ document.addEventListener('click',e=>{
  if(b.id==='next'){if(S.step===L().st.length-1){S.view='study';render();window.scrollTo({top:0});return}return go(S.step+1)}
  if(b.id==='back')return go(S.step-1);
  if(b.dataset.step)return go(+b.dataset.step);
- if(b.id==='tg-m'){S.male=true;return render()} if(b.id==='tg-f'){S.male=false;return render()}
- if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-sfx'){S.sfx=!S.sfx;return render()}
+ if(b.id==='tg-m'){S.male=true;window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(true);return render()} if(b.id==='tg-f'){S.male=false;window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(false);return render()}
+ if(b.id==='tg-slow'){S.slow=!S.slow;try{localStorage.setItem('tewthai-slow',S.slow?'1':'0')}catch(e){}if(window.TEWTHAI_CLIPS)window.TEWTHAI_CLIPS.rate=VOICE_RATE();return render()} if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-sfx'){S.sfx=!S.sfx;return render()}
  if(b.dataset.dkdir||b.dataset.dkall!==undefined){const w=b.closest('.deckwrap');if(!w)return;const st=S.dk[w.dataset.dk];if(!st)return;
   if(b.dataset.dkdir)st.i=Math.max(0,st.i+ +b.dataset.dkdir);else st.all=!st.all;render();return} if(b.id==='tg-lang'){S.en=!S.en;return render()}
  if(b.dataset.say)return say(b.dataset.say,b);
@@ -285,3 +288,4 @@ render();
 let swX=null,swW=null;
 document.addEventListener('touchstart',e=>{swW=e.target.closest('.deckwrap');swX=e.target.closest('.deck')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(swX===null)return;const dx=e.changedTouches[0].clientX-swX;swX=null;if(Math.abs(dx)<50)return;const w=swW;const b=w&&w.querySelector(`[data-dkdir="${dx<0?1:-1}"]`);if(b&&!b.disabled)b.click()},{passive:true});
+setTimeout(()=>{window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(S.male)},1500);
