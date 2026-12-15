@@ -1,6 +1,6 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
-const S={view:'home',studySub:'conversations',les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
+const S={view:'home',studySub:'conversations',vOpenU:new Set(),vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set()};
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
@@ -85,12 +85,18 @@ const conversationsHTML=()=>{const nk=nextLessonKey();
    const badge=done?`<div class="badge badge-done">✓ ${T('เรียนจบ','Done')}</div>`:isNext?`<div class="badge badge-next">${T('ต่อไป','Next')}</div>`:'';
    return `<button class="lesson-card ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><div class="lnum">${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${badge}</button>`}).join('')}</div>`).join('')}`};
 
-const vocabHTML=()=>`<p class="lead">${T('รวมคำศัพท์และวลีจากทุกบทที่มี กดเพื่อฟังเสียง','All words & phrases from every lesson so far. Tap to hear them.')}</p>
- ${UNITS.map(u=>`<div class="unit-h"><h3>${T(u.title[0],u.title[1])}</h3></div>
-  ${u.keys.filter(k=>LES[k]&&LES[k].data.PH).map(k=>{const l=LES[k],ph=l.data.PH;
-    return `<h4 class="vocab-lh">${T('บท','Lesson')} ${k} · ${T(l.t[0],l.t[1])}</h4>
-     ${ph.map(p=>`<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}${tag(p.t)}</div><div class="ro">${fillr(p.ro)}</div><div class="en">${p.en}</div></div>`).join('')}`;
-  }).join('')}`).join('')}`;
+const vocabHTML=()=>{
+ const ul=u=>u.keys.filter(k=>LES[k]&&LES[k].data.PH);
+ const allOpen=UNITS.every((u,ui)=>S.vOpenU.has(ui));
+ return `<p class="lead">${T('รวมวลีจากทุกบท แตะชื่อยูนิตหรือบทเพื่อเปิด/ปิด กดปุ่มเพื่อฟังเสียง','Every phrase from every lesson. Tap a unit or lesson to open or close it, and tap play to hear it.')}</p>
+ <div class="vtools"><button class="vall" data-vall="${allOpen?'close':'open'}">${allOpen?T('ปิดทั้งหมด','Collapse all'):T('เปิดทั้งหมด','Expand all')}</button></div>
+ ${UNITS.map((u,ui)=>{const ks=ul(u),n=ks.reduce((a,k)=>a+LES[k].data.PH.length,0),open=S.vOpenU.has(ui);
+  return `<div class="vunit" style="--uc:${u.color}">
+   <button class="vu-h" data-vunit="${ui}" aria-expanded="${open}"><span class="vu-t">${T(u.title[0],u.title[1])}</span><span class="vu-n">${ks.length} ${T('บท','lessons')} · ${n} ${T('วลี','phrases')}</span><span class="chev">${open?'▾':'▸'}</span></button>
+   ${open?ks.map(k=>{const l=LES[k],ph=l.data.PH,lo=S.vOpenL.has(k);
+    return `<div class="vles"><button class="vl-h" data-vles="${k}" aria-expanded="${lo}"><span class="vl-i">${LESSON_ICON[k]||''}</span><span class="vl-t">${T(l.t[0],l.t[1])}</span><span class="vu-n">${ph.length}</span><span class="chev">${lo?'▾':'▸'}</span></button>
+     ${lo?`<div class="vlist">${ph.map(p=>`<div class="vrow">${pb(fill(p.th)).replace('class="play"','class="play mini"')}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro.includes('#')||!p.th.includes('#')?p.ro:p.ro+' #')}</div></div><div class="en">${p.en}</div></div>`).join('')}</div>`:''}</div>`}).join(''):''}
+  </div>`}).join('')}`};
 
 const studyTabHTML=()=>`<section class="card home">
  <h2>${T('บทเรียนทั้งหมด','All lessons')}</h2>
@@ -151,6 +157,9 @@ document.addEventListener('click',e=>{
  if(b.id==='leave-stay')return closeLeave();
  if(b.id==='leave-go'){closeLeave();S.view='study';render();window.scrollTo({top:0});return}
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
+ if(b.dataset.vunit!==undefined){const i=+b.dataset.vunit;S.vOpenU.has(i)?S.vOpenU.delete(i):S.vOpenU.add(i);return render()}
+ if(b.dataset.vles!==undefined){const k=+b.dataset.vles;S.vOpenL.has(k)?S.vOpenL.delete(k):S.vOpenL.add(k);return render()}
+ if(b.dataset.vall){if(b.dataset.vall==='open'){UNITS.forEach((u,i)=>S.vOpenU.add(i));lessonKeys.forEach(k=>S.vOpenL.add(k))}else{S.vOpenU.clear();S.vOpenL.clear()}return render()}
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
