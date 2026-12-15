@@ -269,3 +269,13 @@ body.inles .nav{border-top:2px solid var(--line)}
 .xcard .who .play.mini{width:32px;height:32px}
 .msg.me .who .play.mini{background:#fff;color:var(--red)}
 @media (prefers-reduced-motion:reduce){.xcard{animation:none}}
+/* Real talk: words + quick check boxes */
+.rt-box{margin-top:20px;border:2px solid var(--line);border-radius:16px;padding:14px}
+.rt-box h3{margin-bottom:10px}
+.rt-words{display:grid;gap:10px}
+.rt-w{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.rt-quiz{background:color-mix(in srgb,var(--tag1) 55%,var(--card));border-color:color-mix(in srgb,var(--tag1i) 25%,var(--line))}
+.rt-q{font-weight:600;margin:0 0 10px}
+.rt-opts{display:grid;gap:8px}
+.rt-o{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 14px;min-height:0;text-align:start}
+.rt-o .th{font-size:19px}
