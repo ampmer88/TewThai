@@ -6,61 +6,61 @@ const cfg={
   "Lesson 22: Friends' slang and words to watch"
  ],
  "s": [
-  "ยูนิต 7 ภาษาพูดจริงและสแลง · บทปิดคอร์ส · ประมาณ 20 นาที · 16 วลี",
+  "ยูนิต 7 ภาษาพูดจริงและสแลง · บทปิดคอร์ส · ประมาณ 20 นาที · 16 คำ",
   "Unit 7 Real spoken Thai & slang · course closer · about 20 min · 16 phrases"
  ],
  "PH": [
   {
-   "th": "ชิลๆ#",
-   "ro": "chin chin #",
+   "th": "ชิลๆ",
+   "ro": "chin chin",
    "en": "Chill, relaxed.",
    "t": "cas"
   },
   {
-   "th": "ปังมาก#",
-   "ro": "bpang mâak #",
+   "th": "ปังมาก",
+   "ro": "bpang mâak",
    "en": "Amazing! (looks/is great)",
    "t": "cas"
   },
   {
-   "th": "ฟินมาก#",
-   "ro": "fin mâak #",
+   "th": "ฟินมาก",
+   "ro": "fin mâak",
    "en": "So satisfying!",
    "t": "cas"
   },
   {
-   "th": "จัดไป#",
-   "ro": "jàt bpai #",
+   "th": "จัดไป",
+   "ro": "jàt bpai",
    "en": "Let's do it! / Go for it!",
    "t": "cas"
   },
   {
-   "th": "เว่อร์ไป#",
-   "ro": "wə̂ə bpai #",
+   "th": "เว่อร์ไป",
+   "ro": "wə̂ə bpai",
    "en": "That's over the top.",
    "t": "cas"
   },
   {
-   "th": "อินมาก#",
-   "ro": "in mâak #",
+   "th": "อินมาก",
+   "ro": "in mâak",
    "en": "I'm really into it.",
    "t": "cas"
   },
   {
-   "th": "เท#",
-   "ro": "tee #",
+   "th": "เท",
+   "ro": "tee",
    "en": "to bail / stand someone up",
    "t": "cas"
   },
   {
-   "th": "อย่าเทนะ#",
-   "ro": "yàa tee ná #",
+   "th": "อย่าเทนะ",
+   "ro": "yàa tee ná",
    "en": "Don't bail on me!",
    "t": "cas"
   },
   {
-   "th": "มันส์มาก#",
-   "ro": "man mâak #",
+   "th": "มันส์มาก",
+   "ro": "man mâak",
    "en": "So much fun!",
    "t": "cas"
   },
@@ -89,74 +89,41 @@ const cfg={
    "t": "cas"
   },
   {
-   "th": "ขำ#",
-   "ro": "kǎm #",
+   "th": "ขำ",
+   "ro": "kǎm",
    "en": "That's funny.",
    "t": "cas"
   },
   {
-   "th": "เมาแล้ว#",
-   "ro": "mao lɛ́ɛo #",
+   "th": "เมาแล้ว",
+   "ro": "mao lɛ́ɛo",
    "en": "I'm drunk already.",
    "t": "cas"
   },
   {
-   "th": "กลับก่อนนะ#",
-   "ro": "glàp gɔ̀ɔn ná #",
+   "th": "กลับก่อนนะ",
+   "ro": "glàp gɔ̀ɔn ná",
    "en": "I'm heading home first.",
    "t": "gen"
   }
  ],
  "spoken": [
-  [
-   "ชิลล์#",
-   "chin #"
-  ],
-  [
-   "ปังปุริเย่#",
-   "bpang bpù-rí-yêe #"
-  ],
-  [
-   "ฟินนน#",
-   "fin #"
-  ],
-  [
-   "จัดดด#",
-   "jàt #"
-  ],
-  [
-   "เว่อร์#",
-   "wə̂ə #"
-  ],
-  null,
-  null,
-  [
-   "ห้ามเทนะ#",
-   "hâam tee ná #"
-  ],
-  [
-   "มันส์ๆ#",
-   "man man #"
-  ],
   null,
   null,
   null,
-  [
-   "ตายแล้ว",
-   "dtaai lɛ́ɛo"
-  ],
-  [
-   "ขำอ่ะ#",
-   "kǎm à #"
-  ],
-  [
-   "เริ่มเมาละ#",
-   "rə̂əm mao lá #"
-  ],
-  [
-   "กลับละนะ#",
-   "glàp lá ná #"
-  ]
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
  ],
  "RP": [
   {
@@ -166,15 +133,15 @@ const cfg={
    "me": "Let's do it!",
    "o": [
     [
-     "จัดไป#",
-     "jàt bpai #",
+     "จัดไป",
+     "jàt bpai",
      1,
      "ถูกต้อง ตอบรับแบบกระตือรือร้น",
      "Right — an eager yes."
     ],
     [
-     "เท#",
-     "tee #",
+     "เท",
+     "tee",
      0,
      "\"เท\" คือเบี้ยว ตรงข้ามกับที่ควรตอบ",
      "\"tee\" means bailing — the opposite."
@@ -188,15 +155,15 @@ const cfg={
    "me": "I won't bail!",
    "o": [
     [
-     "ไม่เทแน่นอน#",
-     "mâi tee nɛ̂ɛ-nɔɔn #",
+     "ไม่เทแน่นอน",
+     "mâi tee nɛ̂ɛ-nɔɔn",
      1,
      "ถูกต้อง",
      "Correct."
     ],
     [
-     "กลับก่อนนะ#",
-     "glàp gɔ̀ɔn ná #",
+     "กลับก่อนนะ",
+     "glàp gɔ̀ɔn ná",
      0,
      "ยังไม่ได้ไปเลย",
      "You haven't even arrived."
@@ -210,15 +177,15 @@ const cfg={
    "me": "Thanks! You look great too.",
    "o": [
     [
-     "ขอบคุณ# ปังเหมือนกัน",
-     "kɔ̀ɔp-kun #, bpang mʉ̌an gan",
+     "ขอบคุณ ปังเหมือนกัน",
+     "kɔ̀ɔp-kun, bpang mʉ̌an gan",
      1,
      "ถูกต้อง รับคำชมแล้วชมกลับ",
      "Right — take the compliment and return it."
     ],
     [
-     "เว่อร์ไป#",
-     "wə̂ə bpai #",
+     "เว่อร์ไป",
+     "wə̂ə bpai",
      0,
      "อาจฟังเหมือนไม่ชอบคำชม",
      "Might sound like you're brushing it off."
@@ -232,15 +199,15 @@ const cfg={
    "me": "Yeah! I'm really into this song.",
    "o": [
     [
-     "ได้ดิ# อินมาก",
-     "dâi dì #, in mâak",
+     "ได้ดิ อินมาก",
+     "dâi dì, in mâak",
      1,
      "ถูกต้อง",
      "Correct."
     ],
     [
-     "ขำ#",
-     "kǎm #",
+     "ขำ",
+     "kǎm",
      0,
      "ไม่ได้ตอบชวนเต้น",
      "Doesn't answer the invite."
@@ -254,8 +221,8 @@ const cfg={
    "me": "(to your Thai friend) Can I say \"mʉng\" too?",
    "o": [
     [
-     "พูด \"มึง\" ได้ไหม#",
-     "pûut \"mʉng\" dâi mǎi #",
+     "พูด \"มึง\" ได้ไหม",
+     "pûut \"mʉng\" dâi mǎi",
      1,
      "ถามก่อนดีมาก คำนี้เพื่อนสนิทใช้กันเอง กับคนอื่นหยาบมาก",
      "Good to ask — close friends use it with each other; with anyone else it's very rude."
@@ -276,8 +243,8 @@ const cfg={
    "me": "Okay, I get it.",
    "o": [
     [
-     "โอเค เข้าใจแล้ว#",
-     "oo-kee, kâo-jai lɛ́ɛo #",
+     "โอเค เข้าใจแล้ว",
+     "oo-kee, kâo-jai lɛ́ɛo",
      1,
      "ถูกต้อง ฟังออกแต่ไม่ต้องพูด",
      "Right — understand it, don't use it."
@@ -298,15 +265,15 @@ const cfg={
    "me": "I'm drunk already — chill.",
    "o": [
     [
-     "เมาแล้ว# ชิลๆ",
-     "mao lɛ́ɛo #, chin chin",
+     "เมาแล้ว ชิลๆ",
+     "mao lɛ́ɛo, chin chin",
      1,
      "ถูกต้อง ปฏิเสธแบบสบายๆ",
      "Right — a relaxed no."
     ],
     [
-     "จัดไป#",
-     "jàt bpai #",
+     "จัดไป",
+     "jàt bpai",
      0,
      "ได้ แต่ระวังเมาเกิน",
      "Possible — but careful!"
@@ -320,15 +287,15 @@ const cfg={
    "me": "I'm heading home. So much fun!",
    "o": [
     [
-     "กลับก่อนนะ# มันส์มาก",
-     "glàp gɔ̀ɔn ná #, man mâak",
+     "กลับก่อนนะ มันส์มาก",
+     "glàp gɔ̀ɔn ná, man mâak",
      1,
      "ปิดคอร์สแบบคนไทยแท้ ยินดีด้วย!",
      "A truly Thai goodbye — course complete!"
     ],
     [
-     "อย่าเทนะ#",
-     "yàa tee ná #",
+     "อย่าเทนะ",
+     "yàa tee ná",
      0,
      "ไม่เข้ากับตอนจะกลับ",
      "Doesn't fit leaving."
@@ -341,8 +308,8 @@ const cfg={
    "v": "ปาร์ตี้บ้านเรา มามะ",
    "vr": "bpaa-dtîi bâan rao, maa má",
    "ve": "Party at ours, come!",
-   "m": "จัดดด#",
-   "mr": "jàt #",
+   "m": "จัดดด",
+   "mr": "jàt",
    "me": "Yesss.",
    "n": [
     "ลากเสียง \"จัดดด\" = ตื่นเต้นมาก",
@@ -353,16 +320,16 @@ const cfg={
    "v": "ห้ามเทนะ",
    "vr": "hâam tee ná",
    "ve": "No bailing!",
-   "m": "ไม่เทๆ#",
-   "mr": "mâi tee mâi tee #",
+   "m": "ไม่เทๆ",
+   "mr": "mâi tee mâi tee",
    "me": "I won't."
   },
   {
    "v": "แก ชุดปังปุริเย่",
    "vr": "gɛɛ, chút bpang bpù-rí-yêe",
    "ve": "Your outfit's fire!",
-   "m": "ขอบคุณ แกก็ปัง#",
-   "mr": "kɔ̀ɔp-kun, gɛɛ gɔ̂ɔ bpang #",
+   "m": "ขอบคุณ แกก็ปัง",
+   "mr": "kɔ̀ɔp-kun, gɛɛ gɔ̂ɔ bpang",
    "me": "Thanks, you too!",
    "n": [
     "\"ปังปุริเย่\" เป็นการเล่นคำของ \"ปัง\" ยิ่งเน้นว่าดีมาก",
@@ -373,16 +340,16 @@ const cfg={
    "v": "เพลงนี้มันส์ๆ",
    "vr": "pleeng níi man man",
    "ve": "This song slaps.",
-   "m": "อินอ่ะ#",
-   "mr": "in à #",
+   "m": "อินอ่ะ",
+   "mr": "in à",
    "me": "I'm so into it."
   },
   {
    "v": "มึงมาแล้วเหรอ",
    "vr": "mʉng maa lɛ́ɛo rə̌ə",
    "ve": "(friend to friend) Oh, you're here.",
-   "m": "(แค่ฟังออก) สวัสดี#",
-   "mr": "(just recognise it) sà-wàt-dii #",
+   "m": "(แค่ฟังออก) สวัสดี",
+   "mr": "(just recognise it) sà-wàt-dii",
    "me": "(Just recognise it.) Hi!",
    "n": [
     "\"มึง/กู\" เพื่อนสนิทใช้กัน คนต่างชาติฟังให้ออกก็พอ อย่าพูดเอง",
@@ -393,16 +360,16 @@ const cfg={
    "v": "ดื่มอีกป่ะ",
    "vr": "dʉ̀ʉm ìik bpà",
    "ve": "Another?",
-   "m": "เริ่มเมาละ#",
-   "mr": "rə̂əm mao lá #",
+   "m": "เริ่มเมาละ",
+   "mr": "rə̂əm mao lá",
    "me": "Getting tipsy."
   },
   {
    "v": "ตายแล้ว ตีหนึ่ง",
    "vr": "dtaai lɛ́ɛo, dtii nʉ̀ng",
    "ve": "OMG, 1 a.m.",
-   "m": "กลับละนะ#",
-   "mr": "glàp lá ná #",
+   "m": "กลับละนะ",
+   "mr": "glàp lá ná",
    "me": "I'm off.",
    "n": [
     "\"ตายแล้ว\" = ตกใจ ไม่ได้แปลว่าตายจริง",
@@ -413,8 +380,8 @@ const cfg={
    "v": "ถึงบ้านทักมานะ",
    "vr": "tʉ̌ng bâan ták maa ná",
    "ve": "Text when you're home.",
-   "m": "โอเค เจอกัน#",
-   "mr": "oo-kee, jəə gan #",
+   "m": "โอเค เจอกัน",
+   "mr": "oo-kee, jəə gan",
    "me": "OK, see ya.",
    "n": [
     "\"ทัก\" = ส่งข้อความหา (ทางไลน์)",
@@ -492,9 +459,10 @@ const cfg={
  "doneSubTh": "คุณเรียนครบ 7 ยูนิต ตั้งแต่ทักทาย สั่งอาหาร เดินทาง ซื้อของ ทำธุระ จนถึงคุยแบบคนไทยแท้",
  "doneSubEn": "You've finished all 7 units — from greetings and food to getting around, shopping, errands and real Thai chat.",
  "nextTh": "ทบทวนบทที่ชอบได้ทุกเมื่อ",
- "nextEn": "Review any lesson you like, any time."
+ "nextEn": "Review any lesson you like, any time.",
+ "slang": true
 };
 cfg.makeViews=App=>window.TEWTHAI_MAKE_STANDARD_LESSON(App,cfg);
 window.TEWTHAI_LESSONS=window.TEWTHAI_LESSONS||{};
-window.TEWTHAI_LESSONS[22]=Object.assign({steps:window.TEWTHAI_STANDARD_STEPS},cfg);
+window.TEWTHAI_LESSONS[22]=Object.assign({steps:window.TEWTHAI_SLANG_STEPS},cfg);
 })();

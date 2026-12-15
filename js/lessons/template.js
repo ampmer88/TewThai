@@ -2,6 +2,8 @@
 // A lesson module can use this instead of writing its own 7 view functions by hand.
 (function(){
 window.TEWTHAI_STANDARD_STEPS=[['วลีหลัก','Phrases'],['พูดจริง','Real talk'],['แบบสุภาพ','Polite version'],['เสียงประจำบท','Sounds'],['พูดตาม','Speak'],['เรียงประโยค','Build it'],['บทสนทนา','Role-play'],['สรุป','Review']];
+// Slang lessons: no Polite version step (slang is already spoken language).
+window.TEWTHAI_SLANG_STEPS=window.TEWTHAI_STANDARD_STEPS.filter(s=>s[1]!=='Polite version');
 
 // Generic "one card at a time" deck. key = which deck (per step); state lives in S.dk[key] = {i, all}.
 window.TEWTHAI_DECK=function(App,key,items,o){
@@ -30,14 +32,16 @@ window.TEWTHAI_CASUAL_CHAT=function(App,casual,otherTh,otherEn){
   ${window.TEWTHAI_CHAT_DECK(App,'rt',casual,otherTh,otherEn)}`;
 };
 
-window.TEWTHAI_PHRASE_CMP=function(App,p,sp){
+window.TEWTHAI_PHRASE_CMP=function(App,p,sp,slang){
  const {T,fill,fillr,tag,pb,S}=App;
  const ro=p.th.includes('#')&&!p.ro.includes('#')?p.ro+' #':p.ro;
+ if(slang)return `<div class="cmp"><div class="cmp-en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div>
+  <div class="cmp-row one"><div class="side spk"><div class="lbl">${p.t==='warn'?T('ฟังให้ออก ไม่ต้องพูด','Recognise only'):T('สแลง','Slang')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tag(p.t)}</div></div></div></div></div>`;
  return `<div class="cmp"><div class="cmp-en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div>
   <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบสุภาพ','Polite')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tag(p.t)}</div></div></div>
   <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(fill(sp[0]))}<div><div class="th">${fill(sp[0])}</div><div class="ro">${fillr(sp[1])}</div></div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>`}</div></div></div>`;
 };
-window.TEWTHAI_PHRASE_DECK=function(App,PH,spoken){return window.TEWTHAI_DECK(App,'ph',PH.map((p,j)=>window.TEWTHAI_PHRASE_CMP(App,p,(spoken||[])[j])),{unit:['วลี','phrase']})};
+window.TEWTHAI_PHRASE_DECK=function(App,PH,spoken,slang){return window.TEWTHAI_DECK(App,'ph',PH.map((p,j)=>window.TEWTHAI_PHRASE_CMP(App,p,(spoken||[])[j],slang)),{unit:['วลี','phrase']})};
 // Sounds drill: a fixed set of 5 listen-and-pick questions.
 window.TEWTHAI_PAIR_N=5;
 window.TEWTHAI_PAIR_STATUS=function(App){const {T,S}=App;const p=S.pair,N=window.TEWTHAI_PAIR_N;
@@ -95,8 +99,8 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
    <p class="lead">${T('บทสนทนาเดียวกัน แต่พูดเต็มประโยคแบบสุภาพ ใช้กับคนแปลกหน้า ผู้ใหญ่ หรือพนักงานร้าน ถ้าไม่แน่ใจว่าจะพูดแบบไหน ใช้แบบนี้ไว้ก่อน','The same conversation in full, polite sentences. Use this with strangers, older people and staff. When in doubt, use this one.')}</p>
    <div class="row"><button class="btn" id="playall">${T('▶ เล่นทั้งบทสนทนา','▶ Play the whole conversation')}</button></div>
    ${window.TEWTHAI_CHAT_DECK(App,'pol',window.TEWTHAI_RP_EX(RP),cfg.otherTh||'คู่สนทนา',cfg.otherEn||'They')}`,
-  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases`)}</h2><p class="lead">${window.TEWTHAI_PHRASE_LEAD(T)}</p>
-   ${window.TEWTHAI_PHRASE_DECK(App,PH,cfg.spoken)}
+  ()=>`<h2>${T(`วลีหลัก ${PH.length} วลี`,`${PH.length} key phrases`)}</h2><p class="lead">${cfg.slang?T('สแลงเป็นภาษาพูดอยู่แล้ว ไม่มีแบบสุภาพ ใช้กับเพื่อนสนิทเท่านั้น คำที่ติดป้าย "ระวัง" ให้ฟังออกอย่างเดียว ไม่ต้องพูดเอง','Slang is already spoken Thai, so there is no polite form. Use it with close friends only. Words tagged "Careful" are for recognising, not saying.'):window.TEWTHAI_PHRASE_LEAD(T)}</p>
+   ${window.TEWTHAI_PHRASE_DECK(App,PH,cfg.spoken,cfg.slang)}
    <p class="note">${T('ป้าย: สุภาพ = ใช้กับทุกคน · ทั่วไป = ใช้ได้ทั่วไป · กันเอง = เพื่อนหรือคนคุ้นเคย · ระวัง = อย่าใช้กับคนไม่สนิท','Tags: Polite = anyone · Everyday = fine generally · Casual = friends · Careful = not with strangers')}</p>`,
   ()=>{if(!SP)return `<h2>${T('ทบทวนเสียง','Sound review')}</h2><p class="lead">${T('บทนี้ไม่มีคู่เสียงใหม่ ลองกลับไปฟังวลีหลักอีกรอบแทน','No new sound pair this lesson — go back and re-listen to the phrases instead.')}</p>`;
    const p=S.pair;return `<h2>${T(SP.titleTh||`${SP.a.th} หรือ ${SP.b.th}?`,SP.titleEn||`${SP.a.en} or ${SP.b.en}?`)}</h2>
@@ -111,7 +115,7 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
    <div class="chat"><div class="msg"><div class="who">${other()} ${pb(r.v).replace('class="play"','class="play" style="width:36px;height:36px;display:inline-grid;vertical-align:middle"')}</div><div class="th">${r.v}</div><div class="ro">${r.vr}</div><div class="en sm">${r.ve}</div></div></div>
    <div class="big">${r.o.map((o,i)=>`<button class="opt" data-rp="${i}"><div class="th">${fill(o[0])}</div><div class="ro">${fillr(o[1])}</div></button>`).join('')}</div><div class="fb" id="rpfb"></div>`},
   ()=>`<h2>${T('คนไทยพูดจริงๆ ว่า','What Thais actually say')}</h2><p class="lead">${T('เริ่มจากแบบที่คนไทยพูดกันจริงในชีวิตประจำวัน สั้น เร็ว ตัดคำเยอะ ฟังให้คุ้นหูก่อน ยังไม่ต้องเข้าใจทุกคำ','Start with how Thais really talk day to day: short, fast, lots of words dropped. Just let your ear get used to it — no need to catch every word.')}</p>
-   <p class="note">${T('ใช้กับเพื่อน คนคุ้นเคย หรือคนวัยใกล้กัน ขั้นถัดไปจะเป็นแบบสุภาพที่ใช้ได้กับทุกคน','Use this with friends, people you know, or people around your age. Next step: the polite version that works with anyone.')}</p>
+   <p class="note">${cfg.slang?T('ใช้กับเพื่อนสนิทเท่านั้น','Use this with close friends only.'):T('ใช้กับเพื่อน คนคุ้นเคย หรือคนวัยใกล้กัน ขั้นถัดไปจะเป็นแบบสุภาพที่ใช้ได้กับทุกคน','Use this with friends, people you know, or people around your age. Next step: the polite version that works with anyone.')}</p>
    ${window.TEWTHAI_CASUAL_CHAT(App,cfg.casual,cfg.otherTh||'คู่สนทนา',cfg.otherEn||'They')}
    ${REAL.length?`<div class="rt-box"><h3>💬 ${T('คำที่จะได้ยินบ่อย','Words you will hear')}</h3><div class="rt-words">${REAL.map(r=>`<div class="rt-w">${pb(fill(r.th)).replace('class="play"','class="play mini"')}<div><div class="th">${fill(r.th)}</div><div class="ro">${fillr(r.ro)}</div><div class="en sm">${T(r.noteTh||r.en||'',r.noteEn||r.en||'')}</div></div></div>`).join('')}</div></div>`:''}
    ${RQ?`<div class="rt-box rt-quiz"><h3>✅ ${T('เช็คความเข้าใจ','Quick check')}</h3><p class="rt-q">${T(RQ.qTh,RQ.qEn)}</p><div class="rt-opts">${RQ.opts.map((o,i)=>{const th=fill(o[0].replace('ครับ/ค่ะ','#'));return `<button class="opt rt-o" data-pol="${i}"><span class="th">${th}</span><span class="ro">${fillr(o[1])}</span></button>`}).join('')}</div><div class="fb" id="polfb"></div></div>`:''}`,
@@ -121,6 +125,6 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
 ,
   ()=>window.TEWTHAI_BUILD_VIEW(App,PH,S.les)
  ];
- return [V[1],V[5],V[0],V[2],V[3],V[7],V[4],V[6]];
+ return cfg.slang?[V[1],V[5],V[2],V[3],V[7],V[4],V[6]]:[V[1],V[5],V[0],V[2],V[3],V[7],V[4],V[6]];
 };
 })();
