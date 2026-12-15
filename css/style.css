@@ -284,3 +284,10 @@ body.inles .nav{border-top:2px solid var(--line)}
 .pd{width:14px;height:14px;border-radius:50%;background:var(--line)}
 .pd.ok{background:var(--basil)}.pd.no{background:var(--redd)}.pd.cur{box-shadow:0 0 0 3px var(--yolk)}
 .pdone{text-align:center;display:grid;gap:8px;justify-items:center;margin-top:8px}
+/* Path tile glyphs (replace emoji) */
+.mtile .gl{width:40px;height:40px}
+.mtile.done{color:color-mix(in srgb,var(--uc) 80%,#000)}
+.mtile.next{color:var(--ink)}
+.mtile.next .gl{margin-left:4px}
+.mtile.todo{color:light-dark(#fff,#4a3c34)}
+.mtile.todo .gl{filter:drop-shadow(0 1px 0 light-dark(#d8d0c6,#2c231e))}

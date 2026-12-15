@@ -75,6 +75,14 @@ const nextLessonKey=()=>lessonKeys.find(k=>!S.completedLessons.has(k));
 
 // Home path: one block per unit, a banner with a % ring, then square tiles snaking
 // centre → right → centre → left, joined by rounded right-angle lines. Lessons stay open in any order.
+// Simple flat glyphs for path tiles (no emoji): check = done, play = next, chat/bolt/sound = not yet done.
+const GLYPH={
+ check:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ checkSm:'<svg viewBox="0 0 24 24" width="26" height="26" aria-label="done"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="var(--uc)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ play:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>',
+ chat:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.4A.5.5 0 0 1 6 19v-3h.5A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>',
+ bolt:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.2a.6.6 0 0 0 .47.98H11l-1.5 7.3a.3.3 0 0 0 .54.24L18.6 11a.6.6 0 0 0-.47-.98H12.6l1.42-7.2a.3.3 0 0 0-.53-.32z" fill="currentColor"/></svg>',
+ sound:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
 const PATH_W=320,TILE=80,ROW=150,COLS=[160,262,160,58];
 const ringSVG=(pct,color)=>{const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/>${pct?`<circle cx="32" cy="32" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 32 32)"/>`:""}</svg>`};
 const linkPath=(a,b)=>{const h=TILE/2,rr=18;
@@ -88,12 +96,13 @@ const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
  const links=pts.slice(1).map((p,i)=>{const done=S.completedLessons.has(pts[i].k);return `<path d="${linkPath(pts[i],p)}" fill="none" stroke="${done?u.color:'var(--line)'}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" ${done?'opacity=".55"':''}/>`}).join('');
  const tiles=pts.map(p=>{const done=S.completedLessons.has(p.k),isNext=p.k===nk,l=LES[p.k];
   const cls=done?'done':isNext?'next':'todo';
-  const icon=done?'<span class="tick">✓</span>':isNext?'<span class="playi">▶</span>':`<span class="emo">${LESSON_ICON[p.k]||p.k}</span>`;
+  const last=p===pts[pts.length-1];
+  const icon=done?GLYPH.check:isNext?GLYPH.play:p.k===0?GLYPH.sound:last?GLYPH.bolt:GLYPH.chat;
   const name=T(l.t[0].replace(/^บท ?\d+ ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
   return `<button class="mtile ${cls}" style="left:${p.x}px;top:${p.y}px" data-open-lesson="${p.k}" aria-label="${T('บท','Lesson')} ${p.k}: ${name}${done?' ✓':''}">${icon}<span class="mlbl">${p.k}. ${name}</span></button>`}).join('');
  return `<div class="munit" style="--uc:${u.color}">
   <div class="mbanner"><div class="mb-t"><div class="mb-n">${T('ยูนิต','Unit')} ${ui+1}</div><div class="mb-h">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</div></div>
-   <div class="mb-r">${ringSVG(pct,u.color)}<span>${pct===100?'🏆':pct+'%'}</span></div></div>
+   <div class="mb-r">${ringSVG(pct,u.color)}<span>${pct===100?GLYPH.checkSm:pct+'%'}</span></div></div>
   <div class="mpath" style="height:${H}px"><svg class="mlinks" width="${PATH_W}" height="${H}" viewBox="0 0 ${PATH_W} ${H}" aria-hidden="true">${links}</svg>${tiles}</div>
  </div>`};
 const pathHTML=()=>{const nk=nextLessonKey();return UNITS.map((u,ui)=>unitPathHTML(u,ui,nk)).join('')};
