@@ -7,7 +7,7 @@
 # encoder padding: the index drifted ~90 s by the end and lines played the wrong audio.)
 #
 # usage: python3 tools/build-sprite.py <clips dir with m.json, f.json, m/, f/>
-import json, os, sys
+import hashlib, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'audio/lines')
@@ -48,6 +48,10 @@ for v in (sys.argv[2:] or ['m', 'f']):
         sprite[text] = [round(n * FRAME, 3), round(len(fr) * FRAME, 3)]
         out += fr + gap
         n += len(fr) + len(gap)
-    open(os.path.join(DST, f'{v}.mp3'), 'wb').write(b''.join(out))
+    data = b''.join(out)
+    open(os.path.join(DST, f'{v}.mp3'), 'wb').write(data)
+    # "__v" changes whenever the audio does; the app adds it to the mp3 URL so a browser never
+    # plays an old cached mp3 against a new index (that would play the wrong words again)
+    sprite['__v'] = hashlib.sha256(data).hexdigest()[:10]
     json.dump(sprite, open(os.path.join(DST, f'{v}.sprite.json'), 'w'), ensure_ascii=False)
-    print(v, len(sprite), 'lines', round(n * FRAME, 1), 's')
+    print(v, len(sprite) - 1, 'lines', round(n * FRAME, 1), 's')

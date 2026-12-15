@@ -18,10 +18,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // mapping Thai text -> [startSeconds, durationSeconds].
 const norm=t=>String(t||'').replace(/\s+/g,' ').trim();
 const SPRITE={m:{},f:{}};const SPRITE_EL={m:null,f:null};
-['m','f'].forEach(v=>fetch(`audio/lines/${v}.sprite.json`).then(r=>r.ok?r.json():{}).then(j=>{SPRITE[v]=j||{}}).catch(()=>{}));
+['m','f'].forEach(v=>fetch(`audio/lines/${v}.sprite.json`,{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{SPRITE[v]=j||{}}).catch(()=>{}));
 const SPRITE_LISTENER={m:null,f:null};
-const spriteEl=v=>SPRITE_EL[v]||(SPRITE_EL[v]=new Audio(`audio/lines/${v}.mp3`));
-const lineSpan=(text,male)=>{const v=male?'m':'f';return SPRITE[v][norm(text)]||null};
+// ?v= is the audio's hash from the index, so a cached old mp3 is never played against a new index
+const spriteEl=v=>SPRITE_EL[v]||(SPRITE_EL[v]=new Audio(`audio/lines/${v}.mp3?v=${SPRITE[v].__v||''}`));
+const lineSpan=(text,male)=>{const v=male?'m':'f',k=norm(text);return k!=='__v'&&SPRITE[v][k]||null};
 const playSprite=(male,start,dur)=>new Promise(r=>{const v=male?'m':'f',a=spriteEl(v);
  if(SPRITE_LISTENER[v])a.removeEventListener('timeupdate',SPRITE_LISTENER[v]);
  let done=false,tmo=null;const stop=()=>{if(done)return;done=true;a.removeEventListener('timeupdate',onTime);clearTimeout(tmo);a.pause();r()};
