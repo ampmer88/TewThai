@@ -22,7 +22,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 let tts=null, dict=null;
 const say=async(text,btn)=>{btn&&btn.classList.add('on');
- try{ if(tts){await tts.speak(text,{language:'th'});}
+ try{ if(window.TEWTHAI_CLIPS&&await window.TEWTHAI_CLIPS.play(text,S.male)){}
+  else if(tts){await tts.speak(text,{language:'th'});}
   else if('speechSynthesis' in window){await new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('th'));if(v)u.voice=v;u.onend=u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);});}
  }catch(e){} btn&&btn.classList.remove('on');};
 const pb=(text)=>`<button class="play" data-say="${esc(text)}" aria-label="ฟัง ${esc(text)}">${ICON}</button>`;
