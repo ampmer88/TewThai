@@ -306,3 +306,14 @@ body.inles .nav{border-top:2px solid var(--line)}
 .vcard .ro{font-size:14px}
 .vc-sp{margin-top:6px;font-size:13px;color:var(--mute)}
 .vc-sp span{display:inline-block;background:var(--tag3);color:var(--tag3i);border-radius:6px;padding:0 6px;font-weight:700;font-size:11px;margin-right:4px}
+/* Vocabulary: collapsed lessons + compact rows */
+.vsec{margin-top:8px;border:1px solid var(--line);border-left:4px solid var(--uc);border-radius:12px;background:var(--card);overflow:hidden}
+.vsec .vsec-h{width:100%;display:flex;align-items:center;gap:8px;border:0;border-left:0;background:none;padding:12px;margin:0;font:inherit;font-weight:700;font-size:15px;color:var(--ink);text-align:start;cursor:pointer}
+.vsec .vsec-h span:first-child{flex:1}
+.vrows{border-top:1px solid var(--line)}
+.vr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border-bottom:1px dashed var(--line)}
+.vr:last-child{border-bottom:0}
+.vr .play.mini{width:34px;height:34px}
+.vr .th{font-size:17px}.vr .ro{font-size:13px}
+.vr-en{font-size:13px;color:var(--mute);line-height:1.35}
+.vr-sp{color:var(--tag3i)}

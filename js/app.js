@@ -134,9 +134,10 @@ const vocabList=()=>{const q=vNorm((S.vq||'').trim()),ui=vUnit();
  const html=units.map(u=>u.keys.filter(k=>LES[k]&&LES[k].data.PH).map(k=>{const l=LES[k],sp=l.data.spoken||[];
   const rows=l.data.PH.map((p,j)=>({p,sp:sp[j]})).filter(({p,sp})=>!q||vNorm(fill(p.th)+' '+p.ro+' '+p.en+' '+(sp?sp[0]+' '+sp[1]:'')).includes(q));
   total+=rows.length;if(!rows.length)return '';
-  return `<div class="vsec" style="--uc:${u.color}"><div class="vsec-h"><span>${T(l.t[0],l.t[1])}</span><span class="vu-n">${rows.length}</span></div>
-   ${rows.map(({p,sp})=>{const ro=p.ro.includes('#')||!p.th.includes('#')?p.ro:p.ro+' #';
-    return `<div class="vcard">${pb(fill(p.th)).replace('class="play"','class="play mini"')}<div class="vc-b"><div class="vc-en">${p.en}</div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${sp?`<div class="vc-sp"><span>${T('ภาษาพูด','Spoken')}</span> ${fill(sp[0])} · <i>${fillr(sp[1])}</i></div>`:''}</div></div>`}).join('')}</div>`}).join('')).join('');
+  const open=!!q||S.vOpen===k;
+  return `<div class="vsec ${open?'open':''}" style="--uc:${u.color}"><button class="vsec-h" data-vopen="${k}" aria-expanded="${open}"><span>${T(l.t[0],l.t[1])}</span><span class="vu-n">${rows.length} ${T('วลี','phrases')}</span><span class="chev">${open?'▾':'▸'}</span></button>
+   ${open?`<div class="vrows">${rows.map(({p,sp})=>{const ro=p.ro.includes('#')||!p.th.includes('#')?p.ro:p.ro+' #';
+    return `<div class="vr">${pb(fill(p.th)).replace('class="play"','class="play mini"')}<div class="vr-b"><div><span class="th">${fill(p.th)}</span> <span class="ro">${fillr(ro)}</span></div><div class="vr-en">${p.en}${sp?` <span class="vr-sp">· ${T('พูด','spoken')}: ${fill(sp[0])}</span>`:''}</div></div></div>`}).join('')}</div>`:''}</div>`}).join('')).join('');
  return total?html:`<p class="lead" style="text-align:center;margin-top:24px">${T('ไม่พบคำที่ค้นหา','No phrases match your search.')}</p>`};
 const vocabHTML=()=>{const ui=vUnit();
  return `<div class="vsearch"><input id="vsearch" type="search" value="${esc(S.vq||'')}" placeholder="${T('ค้นหา: ไทย, คำอ่าน หรืออังกฤษ','Search Thai, karaoke or English')}" aria-label="${T('ค้นหาวลี','Search phrases')}"></div>
@@ -212,6 +213,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
  if(b.dataset.cunit!==undefined){const o=convOpen(),i=+b.dataset.cunit;o.has(i)?o.delete(i):o.add(i);return render()}
  if(b.dataset.call){const o=convOpen();if(b.dataset.call==='open')UNITS.forEach((u,i)=>o.add(i));else o.clear();return render()}
+ if(b.dataset.vopen!==undefined){const k=+b.dataset.vopen;S.vOpen=S.vOpen===k?null:k;return render()}
  if(b.dataset.vu!==undefined){S.vU=b.dataset.vu==='all'?'all':+b.dataset.vu;return render()}
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
