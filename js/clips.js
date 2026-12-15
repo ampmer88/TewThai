@@ -13,7 +13,13 @@ let cur=null,run=0;
 const playOne=src=>new Promise(r=>{const a=new Audio(src);cur=a;a.onended=a.onerror=()=>r();a.play().catch(()=>r())});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // play text with clips; resolves true if handled, false if TTS should be used
-const play=async(text,male)=>{const p=plan(text);if(!p)return false;const id=++run;if(cur){try{cur.pause()}catch(e){}}
+// whole recorded lines (tools/make-audio.mjs): audio/lines/<m|f>/<id>.mp3, index in audio/lines/<m|f>.json
+const norm=t=>String(t||'').replace(/\s+/g,' ').trim();
+const LINES={m:{},f:{}};
+['m','f'].forEach(v=>fetch(`audio/lines/${v}.json`).then(r=>r.ok?r.json():{}).then(j=>{LINES[v]=j||{}}).catch(()=>{}));
+const lineUrl=(text,male)=>{const v=male?'m':'f',id=LINES[v][norm(text)];return id?`audio/lines/${v}/${id}.mp3`:null};
+const play=async(text,male)=>{const lu=lineUrl(text,male);if(lu){const id=++run;if(cur){try{cur.pause()}catch(e){}}await playOne(lu);return true}
+ const p=plan(text);if(!p)return false;const id=++run;if(cur){try{cur.pause()}catch(e){}}
  for(let w=0;w<p.length;w++){for(const i of p[w]){if(id!==run)return true;await playOne(url(i,male))}if(w<p.length-1)await wait(180)}return true};
-window.TEWTHAI_CLIPS={KEYS,plan,url,play};
+window.TEWTHAI_CLIPS={KEYS,plan,url,play,lineUrl,LINES};
 })();
