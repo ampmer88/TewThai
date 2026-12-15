@@ -337,3 +337,5 @@ body.inles .nav{border-top:2px solid var(--line)}
 .wnote{font-size:13px;margin-top:10px}
 .subtabs .subtab{padding:8px 8px}
 .cmp-row.one{grid-template-columns:1fr}
+.cmp-tr{color:#495057;font-size:14px;line-height:1.35;margin-top:4px}
+.same+.cmp-tr{margin-top:6px}

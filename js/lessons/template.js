@@ -35,11 +35,12 @@ window.TEWTHAI_CASUAL_CHAT=function(App,casual,otherTh,otherEn){
 window.TEWTHAI_PHRASE_CMP=function(App,p,sp,slang){
  const {T,fill,fillr,tag,pb,S}=App;
  const ro=p.th.includes('#')&&!p.ro.includes('#')?p.ro+' #':p.ro;
- if(slang)return `<div class="cmp"><div class="cmp-en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div>
-  <div class="cmp-row one"><div class="side spk"><div class="lbl">${p.t==='warn'?T('ฟังให้ออก ไม่ต้องพูด','Recognise only'):T('สแลง','Slang')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tag(p.t)}</div></div></div></div></div>`;
- return `<div class="cmp"><div class="cmp-en">${S.en?p.en:(p.thx||p.en)+' · '+p.en}</div>
-  <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบสุภาพ','Polite')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tag(p.t)}</div></div></div>
-  <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(fill(sp[0]))}<div><div class="th">${fill(sp[0])}</div><div class="ro">${fillr(sp[1])}</div></div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>`}</div></div></div>`;
+ const tr=`<div class="cmp-tr">${p.en}</div>`;
+ if(slang)return `<div class="cmp">
+  <div class="cmp-row one"><div class="side spk"><div class="lbl">${p.t==='warn'?T('ฟังให้ออก ไม่ต้องพูด','Recognise only'):T('สแลง','Slang')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tr}${tag(p.t)}</div></div></div></div></div>`;
+ return `<div class="cmp">
+  <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบสุภาพ','Polite')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tr}${tag(p.t)}</div></div></div>
+  <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(fill(sp[0]))}<div><div class="th">${fill(sp[0])}</div><div class="ro">${fillr(sp[1])}</div>${tr}</div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>${tr}`}</div></div></div>`;
 };
 window.TEWTHAI_PHRASE_DECK=function(App,PH,spoken,slang){return window.TEWTHAI_DECK(App,'ph',PH.map((p,j)=>window.TEWTHAI_PHRASE_CMP(App,p,(spoken||[])[j],slang)),{unit:['วลี','phrase']})};
 // Sounds drill: a fixed set of 5 listen-and-pick questions.
