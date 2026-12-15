@@ -126,18 +126,23 @@ const conversationsHTML=()=>{const nk=nextLessonKey(),op=convOpen(),allOpen=UNIT
    return `<button class="lesson-card ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><div class="lnum">${LESSON_ICON[k]||''} ${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${badge}</button>`}).join('')}</div>`:''}
   </div>`}).join('')}`};
 
-const vocabHTML=()=>{
- const ul=u=>u.keys.filter(k=>LES[k]&&LES[k].data.PH);
- const allOpen=UNITS.every((u,ui)=>S.vOpenU.has(ui));
- return `<p class="lead">${T('รวมวลีจากทุกบท แตะชื่อยูนิตหรือบทเพื่อเปิด/ปิด กดปุ่มเพื่อฟังเสียง','Every phrase from every lesson. Tap a unit or lesson to open or close it, and tap play to hear it.')}</p>
- <div class="vtools"><button class="vall" data-vall="${allOpen?'close':'open'}">${allOpen?T('ปิดทั้งหมด','Collapse all'):T('เปิดทั้งหมด','Expand all')}</button></div>
- ${UNITS.map((u,ui)=>{const ks=ul(u),n=ks.reduce((a,k)=>a+LES[k].data.PH.length,0),open=S.vOpenU.has(ui);
-  return `<div class="vunit" style="--uc:${u.color}">
-   <button class="vu-h" data-vunit="${ui}" aria-expanded="${open}"><span class="vu-t">${T(u.title[0],u.title[1])}</span><span class="vu-n">${ks.length} ${T('บท','lessons')} · ${n} ${T('วลี','phrases')}</span><span class="chev">${open?'▾':'▸'}</span></button>
-   ${open?ks.map(k=>{const l=LES[k],ph=l.data.PH,lo=S.vOpenL.has(k);
-    return `<div class="vles"><button class="vl-h" data-vles="${k}" aria-expanded="${lo}"><span class="vl-i">${LESSON_ICON[k]||''}</span><span class="vl-t">${T(l.t[0],l.t[1])}</span><span class="vu-n">${ph.length}</span><span class="chev">${lo?'▾':'▸'}</span></button>
-     ${lo?`<div class="vlist">${ph.map(p=>`<div class="vrow">${pb(fill(p.th)).replace('class="play"','class="play mini"')}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro.includes('#')||!p.th.includes('#')?p.ro:p.ro+' #')}</div></div><div class="en">${p.en}</div></div>`).join('')}</div>`:''}</div>`}).join(''):''}
-  </div>`}).join('')}`};
+// Vocabulary: search box + unit chips + one flat list per lesson (no nested accordions).
+const vUnit=()=>{if(S.vU===undefined){const nk=nextLessonKey();const i=UNITS.findIndex(u=>u.keys.includes(nk));S.vU=i<0?0:i}return S.vU};
+const vNorm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s]/g,'');
+const vocabList=()=>{const q=vNorm((S.vq||'').trim()),ui=vUnit();
+ const units=q||ui==='all'?UNITS:[UNITS[ui]];let total=0;
+ const html=units.map(u=>u.keys.filter(k=>LES[k]&&LES[k].data.PH).map(k=>{const l=LES[k],sp=l.data.spoken||[];
+  const rows=l.data.PH.map((p,j)=>({p,sp:sp[j]})).filter(({p,sp})=>!q||vNorm(fill(p.th)+' '+p.ro+' '+p.en+' '+(sp?sp[0]+' '+sp[1]:'')).includes(q));
+  total+=rows.length;if(!rows.length)return '';
+  return `<div class="vsec" style="--uc:${u.color}"><div class="vsec-h"><span>${T(l.t[0],l.t[1])}</span><span class="vu-n">${rows.length}</span></div>
+   ${rows.map(({p,sp})=>{const ro=p.ro.includes('#')||!p.th.includes('#')?p.ro:p.ro+' #';
+    return `<div class="vcard">${pb(fill(p.th)).replace('class="play"','class="play mini"')}<div class="vc-b"><div class="vc-en">${p.en}</div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${sp?`<div class="vc-sp"><span>${T('ภาษาพูด','Spoken')}</span> ${fill(sp[0])} · <i>${fillr(sp[1])}</i></div>`:''}</div></div>`}).join('')}</div>`}).join('')).join('');
+ return total?html:`<p class="lead" style="text-align:center;margin-top:24px">${T('ไม่พบคำที่ค้นหา','No phrases match your search.')}</p>`};
+const vocabHTML=()=>{const ui=vUnit();
+ return `<div class="vsearch"><input id="vsearch" type="search" value="${esc(S.vq||'')}" placeholder="${T('ค้นหา: ไทย, คำอ่าน หรืออังกฤษ','Search Thai, karaoke or English')}" aria-label="${T('ค้นหาวลี','Search phrases')}"></div>
+ <div class="vchips" role="group" aria-label="${T('เลือกยูนิต','Choose a unit')}">${UNITS.map((u,i)=>`<button class="vchip" style="--uc:${u.color}" data-vu="${i}" aria-pressed="${ui===i}">${T('ยูนิต','Unit')} ${i+1}</button>`).join('')}<button class="vchip" data-vu="all" aria-pressed="${ui==='all'}">${T('ทั้งหมด','All')}</button></div>
+ ${ui!=='all'&&!S.vq?`<div class="vtitle" style="--uc:${UNITS[ui].color}">${T(UNITS[ui].title[0],UNITS[ui].title[1])}</div>`:''}
+ <div id="vlist">${vocabList()}</div>`};
 
 const studyTabHTML=()=>`<section class="card home">
  <h2>${T('บทเรียนทั้งหมด','All lessons')}</h2>
@@ -207,9 +212,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
  if(b.dataset.cunit!==undefined){const o=convOpen(),i=+b.dataset.cunit;o.has(i)?o.delete(i):o.add(i);return render()}
  if(b.dataset.call){const o=convOpen();if(b.dataset.call==='open')UNITS.forEach((u,i)=>o.add(i));else o.clear();return render()}
- if(b.dataset.vunit!==undefined){const i=+b.dataset.vunit;S.vOpenU.has(i)?S.vOpenU.delete(i):S.vOpenU.add(i);return render()}
- if(b.dataset.vles!==undefined){const k=+b.dataset.vles;S.vOpenL.has(k)?S.vOpenL.delete(k):S.vOpenL.add(k);return render()}
- if(b.dataset.vall){if(b.dataset.vall==='open'){UNITS.forEach((u,i)=>S.vOpenU.add(i));lessonKeys.forEach(k=>S.vOpenL.add(k))}else{S.vOpenU.clear();S.vOpenL.clear()}return render()}
+ if(b.dataset.vu!==undefined){S.vU=b.dataset.vu==='all'?'all':+b.dataset.vu;return render()}
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
@@ -257,6 +260,8 @@ document.addEventListener('click',e=>{
   const st=dict.onState(({state})=>{if(state==='idle'){const ok=norm(txt)&&norm(target).includes(norm(txt))||norm(txt).includes(norm(target));h.textContent=(txt||'—')+(ok?' ✓':'');h.className='heard '+(ok?'good':'bad');if(ok)S.xp+=4;try{off&&off();st&&st()}catch(e){}}});
   setTimeout(()=>{dict.stop().catch(()=>{})},4000);return}
 });
+
+document.addEventListener('input',e=>{if(e.target.id!=='vsearch')return;S.vq=e.target.value;const l=$('vlist');if(l)l.innerHTML=vocabList();const t=document.querySelector('.vtitle');if(t)t.style.display=S.vq?'none':''});
 
 render();
 (async()=>{try{const c=window.claude;if(c&&c.use){tts=await c.use('tts');dict=await c.use('dictation');render();}}catch(e){}})();
