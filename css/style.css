@@ -368,3 +368,5 @@ body.inles .nav{border-top:2px solid var(--line)}
 .rd-q{font:500 64px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;margin:6px 0}
 .rd-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rd-o .ro{font-size:20px}
 .rd-score{font-size:13px;color:#667;margin:8px 0}
+.rd-spell{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px;font:500 22px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif}.rd-spell span{display:flex;flex-direction:column;align-items:center}.rd-spell i{font-style:normal;font-size:13px}.rd-spell em{font-style:normal;color:#adb5bd}
+.rd-spell{align-items:flex-start}.rd-spell em{line-height:1.4}

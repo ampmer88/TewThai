@@ -26,6 +26,13 @@ const tone=(c,v)=>{const long=v[4];if(c[2]==='m')return long?'':'̀';return long
 const put=(s,acc)=>{if(!acc)return s;const i=s.search(/[aeiouɔɛəʉ]/);return i<0?s:s.slice(0,i+1)+acc+s.slice(i+1)};
 const syl=(c,v)=>{const k=v[0];return PRE[k]?PRE[k]+c[0]:MARK[k]?c[0]+MARK[k]:c[0]+'า'};
 const rom=(c,v)=>c[1]+put(v[2],tone(c,v));
+// Spelling aloud the Thai way: consonant + ɔɔ, vowel said on อ, then the syllable. e.g. กอ – อา – กา
+const conName=c=>c[0]==='อ'?'ออ':c[0]+'อ',conRo=c=>(c[1]||'')+'ɔɔ';
+const vowName=v=>syl(['อ'],v),vowRo=v=>put(v[2],v[4]?'':'\u0300');
+const spellTh=(c,v)=>[conName(c),vowName(v),syl(c,v)],spellRo=(c,v)=>[conRo(c),vowRo(v),rom(c,v)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let spelling=0;
+const spell=async(App,c,v,btn)=>{const id=++spelling;for(const t of spellTh(c,v)){if(id!==spelling)return;await App.say(t,btn);await wait(250)}};
 const R={v:0,mode:'learn',ci:0,q:null,n:0,ok:0,seen:{}};
 
 const vowelChips=T=>`<div class="rd-vowels">${V.map((v,i)=>`<button class="rd-v ${i===R.v?'on':''}" data-rv="${i}" aria-label="${v[5]}">${v[1]}</button>`).join('')}</div>`;
@@ -38,7 +45,8 @@ const learnHTML=App=>{const {T,pb}=App,v=V[R.v],c=C[R.ci],s=syl(c,v),w=WORDS[s];
    <div class="rd-op">=</div>
    <div class="rd-part rd-res"><div class="rd-big">${s}</div><div class="ro">${rom(c,v)}</div><div class="rd-sm">${w?w:T('ฝึกเสียง','practice sound')}</div></div>
   </div>
-  <div class="row" style="justify-content:center">${pb(s)}</div>
+  <div class="rd-spell">${spellTh(c,v).map((t,i)=>`<span><b>${t}</b><i class="ro">${spellRo(c,v)[i]}</i></span>`).join('<em>–</em>')}</div>
+  <div class="row" style="justify-content:center"><button class="btn" id="rd-spell">▶ ${T('สะกดออกเสียง','Spell it out')}</button>${pb(s).replace('class="play"','class="play" title="'+T('ฟังทั้งคำ','Hear the word')+'"')}</div>
   <p class="rd-hint">${T('เสียงสระ','Vowel sound')}: ${v[6]}${v[3]==='pre'?' · '+T('สระนี้เขียนหน้าพยัญชนะ แต่อ่านหลัง','this vowel is written before the consonant but said after it'):''}</p>
   <div class="rd-cons">${C.map((x,i)=>{const t=syl(x,v);return `<button class="rd-c ${i===R.ci?'on':''} ${WORDS[t]?'word':''}" data-rc="${i}">${t}</button>`}).join('')}</div>
   <p class="rd-note">${T('กรอบสีเขียว = เป็นคำที่ใช้จริง','Green outline = a real word')}</p>`};
@@ -66,12 +74,13 @@ const html=App=>{const {T}=App;
  </div>`};
 
 const click=(b,App)=>{
- if(b.dataset.rv!==undefined){R.v=+b.dataset.rv;R.q=null;App.rerender();if(R.mode==='learn')App.say(syl(C[R.ci],V[R.v]));return true}
- if(b.dataset.rc!==undefined){R.ci=+b.dataset.rc;App.rerender();App.say(syl(C[R.ci],V[R.v]));return true}
+ if(b.dataset.rv!==undefined){R.v=+b.dataset.rv;R.q=null;App.rerender();if(R.mode==='learn')spell(App,C[R.ci],V[R.v]);return true}
+ if(b.dataset.rc!==undefined){R.ci=+b.dataset.rc;App.rerender();spell(App,C[R.ci],V[R.v]);return true}
+ if(b.id==='rd-spell'){spell(App,C[R.ci],V[R.v],b);return true}
  if(b.dataset.rm){R.mode=b.dataset.rm;R.q=null;App.rerender();return true}
  if(b.dataset.ro!==undefined){const q=R.q;if(!q||q.pick!=null)return true;q.pick=b.dataset.ro;R.n++;if(q.pick===q.a){R.ok++;App.win(2)}else App.miss();App.rerender();App.say(q.s);return true}
  if(b.id==='rd-next'){newQ();App.rerender();return true}
  return false};
 
-window.TEWTHAI_READ={html,click,syl,rom,V,C,state:R};
+window.TEWTHAI_READ={html,click,syl,rom,spellTh,spellRo,V,C,state:R};
 })();
