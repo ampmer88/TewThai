@@ -46,8 +46,20 @@ const sheetHTML=App=>{const {T}=App,c=cur(),all=W.sheetAll;
  return `<div class="wr"><div class="a4bar noprint"><button class="btn sec" id="wsheet-close">‹ ${T('กลับ','Back')}</button>
   <div class="wmodes" role="group" style="margin:0;flex:1"><button class="wmode" data-wsa="0" aria-pressed="${!all}">${T('ตัวนี้','This letter')}</button><button class="wmode" data-wsa="1" aria-pressed="${!!all}">${T('ทั้งกลุ่ม','Whole group')} (${lettersOf(W.g).length})</button></div>
   <button class="btn" id="wsheet-print">${T('พิมพ์','Print')}</button></div>
+  ${all?'':`<div class="a4tools noprint"><span>${T('เขียนบนกระดาษได้เลย ใช้นิ้วหรือปากกา','Write right on the sheet with your finger or a stylus')}</span><button class="btn sec" id="wsheet-clear">${T('ล้าง','Clear')}</button></div>`}
   <p class="lead noprint" style="font-size:13px">${T('แถวแรกดูตัวอย่าง 4 แถวลากตามเส้นจาง 3 แถวเขียนเอง พิมพ์บนกระดาษ A4 หรือบันทึกเป็น PDF จากหน้าพิมพ์','Row 1: example. Rows 2–5: trace the faint letters. Rows 6–8: write on your own. Print on A4, or save as PDF from the print dialog.')}</p>
-  <div class="a4wrap">${(all?lettersOf(W.g):[c]).map(sheetPage).join('')}</div></div>`};
+  <div class="a4wrap ${all?'':'drawable'}">${(all?lettersOf(W.g):[c]).map(sheetPage).join('')}</div></div>`};
+// Free drawing layer over the single-letter sheet
+const mountSheet=()=>{const page=document.querySelector('.a4wrap.drawable .a4');if(!page)return;page.style.position='relative';
+ const c=document.createElement('canvas');c.className='a4ink';page.appendChild(c);const r=page.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1c7ed6';x.lineWidth=Math.max(2.5,r.width/170);
+ const P=e=>{const b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+ const redraw=()=>{x.clearRect(0,0,c.width,c.height);(W.ink[W.ink.key]||[]).forEach(s=>{x.beginPath();s.forEach((p,j)=>j?x.lineTo(p[0]*r.width,p[1]*r.height):x.moveTo(p[0]*r.width,p[1]*r.height));if(s.length===1)x.lineTo(s[0][0]*r.width+.1,s[0][1]*r.height);x.stroke()})};
+ W.ink=W.ink||{};W.ink.key=cur()[0];W.ink[W.ink.key]=W.ink[W.ink.key]||[];redraw();
+ let curS=null;
+ c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);const p=P(e);curS=[[p[0]/r.width,p[1]/r.height]];W.ink[W.ink.key].push(curS);redraw();e.preventDefault()});
+ c.addEventListener('pointermove',e=>{if(!curS)return;const p=P(e);curS.push([p[0]/r.width,p[1]/r.height]);redraw();e.preventDefault()});
+ const up=()=>{curS=null};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)};
 const html=App=>{if(W.sheet)return sheetHTML(App);const {T}=App,list=lettersOf(W.g),c=cur(),r=W.res;
  const stars=n=>[0,1,2].map(i=>`<span class="wstar ${i<n?'on':''}">★</span>`).join('');
  return `<div class="wr">
@@ -110,7 +122,7 @@ const score=()=>{masks();const a=rawScore(W.strokes),b=rawScore(aligned(W.stroke
  return {cov:Math.round(best.cov*100),pre:Math.round(best.pre*100),pass,stars}};
 
 const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*SZ/r.width,(e.clientY-r.top)*SZ/r.height]};
-const mount=App=>{cv=document.getElementById('wcv');if(!cv){ctx=null;return}ctx=cv.getContext('2d');
+const mount=App=>{if(W.sheet){mountSheet();return}cv=document.getElementById('wcv');if(!cv){ctx=null;return}ctx=cv.getContext('2d');
  const ready=()=>{maskFor='';masks();paint()};
  paint();(document.fonts&&document.fonts.load?document.fonts.load(`80px ${FONT}`,cur()[0]).catch(()=>{}):Promise.resolve()).then(ready);
  cv.addEventListener('pointerdown',e=>{if(W.res){W.res=null;W.strokes=[];const f=document.getElementById('wfb');if(f){f.className='fb';f.textContent=''}}cv.setPointerCapture(e.pointerId);W.cur=[pos(e)];paint();e.preventDefault()});
@@ -122,6 +134,7 @@ const reset=()=>{W.strokes=[];W.cur=null;W.res=null};
 // returns true if handled
 const click=(b,App)=>{
  if(b.id==='wsheet'){W.sheet=true;W.sheetAll=false;App.rerender();window.scrollTo({top:0});return true}
+ if(b.id==='wsheet-clear'){if(W.ink)W.ink[cur()[0]]=[];App.rerender();return true}
  if(b.id==='wsheet-close'){W.sheet=false;App.rerender();return true}
  if(b.dataset.wsa!==undefined){W.sheetAll=b.dataset.wsa==='1';App.rerender();return true}
  if(b.id==='wsheet-print'){try{window.print()}catch(e){}return true}
