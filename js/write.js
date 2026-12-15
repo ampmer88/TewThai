@@ -36,7 +36,19 @@ const fit=(x,ch)=>{x.font=`100px ${FONT}`;x.textAlign='left';x.textBaseline='alp
 const lettersOf=g=>L.filter(x=>x[4]===g);
 const cur=()=>lettersOf(W.g)[W.i];
 
-const html=App=>{const {T}=App,list=lettersOf(W.g),c=cur(),r=W.res;
+// Printable A4 practice sheet: 1 row of solid letters, 4 rows to trace (faint), 3 empty rows.
+const sheetPage=c=>{const cells=(cls,n=8)=>Array.from({length:n},()=>`<div class="a4c ${cls}">${cls==='blank'?'':c[0]}</div>`).join('');
+ return `<div class="a4"><div class="a4hd"><div class="a4big">${c[0]}</div><div><div class="a4name">${c[0]} ${c[2]} <span>${c[1]}</span></div><div class="a4mean">${c[3]} · ${({m:'Mid',h:'High',l:'Low'})[c[4]]} class</div></div><div class="a4brand">TewThai</div></div>
+  <div class="a4grid">${cells('solid')}${cells('trace')}${cells('trace')}${cells('trace')}${cells('trace')}${cells('blank')}${cells('blank')}${cells('blank')}</div>
+  <div class="a4ft">Name: ______________________ &nbsp; Date: ____________</div></div>`};
+window.TEWTHAI_SHEET=sheetPage;
+const sheetHTML=App=>{const {T}=App,c=cur(),all=W.sheetAll;
+ return `<div class="wr"><div class="a4bar noprint"><button class="btn sec" id="wsheet-close">‹ ${T('กลับ','Back')}</button>
+  <div class="wmodes" role="group" style="margin:0;flex:1"><button class="wmode" data-wsa="0" aria-pressed="${!all}">${T('ตัวนี้','This letter')}</button><button class="wmode" data-wsa="1" aria-pressed="${!!all}">${T('ทั้งกลุ่ม','Whole group')} (${lettersOf(W.g).length})</button></div>
+  <button class="btn" id="wsheet-print">${T('พิมพ์','Print')}</button></div>
+  <p class="lead noprint" style="font-size:13px">${T('แถวแรกดูตัวอย่าง 4 แถวลากตามเส้นจาง 3 แถวเขียนเอง พิมพ์บนกระดาษ A4 หรือบันทึกเป็น PDF จากหน้าพิมพ์','Row 1: example. Rows 2–5: trace the faint letters. Rows 6–8: write on your own. Print on A4, or save as PDF from the print dialog.')}</p>
+  <div class="a4wrap">${(all?lettersOf(W.g):[c]).map(sheetPage).join('')}</div></div>`};
+const html=App=>{if(W.sheet)return sheetHTML(App);const {T}=App,list=lettersOf(W.g),c=cur(),r=W.res;
  const stars=n=>[0,1,2].map(i=>`<span class="wstar ${i<n?'on':''}">★</span>`).join('');
  return `<div class="wr">
  <div class="vchips" role="group" aria-label="${T('กลุ่มอักษร','Letter group')}">${GROUPS.map(([k,th,en,n])=>`<button class="vchip" data-wg="${k}" aria-pressed="${W.g===k}">${T('อักษร'+th,en)} · ${n}</button>`).join('')}</div>
@@ -54,6 +66,7 @@ const html=App=>{const {T}=App,list=lettersOf(W.g),c=cur(),r=W.res;
    :T('เขียนตัวอักษรจากความจำ แล้วกดตรวจ','Write the letter from memory, then tap Check.')}</div>
   <div class="wbtns"><button class="btn sec" id="wclear">${T('ล้าง','Clear')}</button><button class="btn" id="wcheck">${T('ตรวจ','Check')}</button><button class="btn sec" id="wnext">${T('ตัวถัดไป','Next letter')} ›</button></div>
  </div>
+ <button class="btn sec wsheet-btn" id="wsheet">${T('แผ่นฝึกเขียน A4 (พิมพ์ได้)','Printable A4 practice sheet')}</button>
  <p class="lead wnote">${T('อักษรกลาง/สูง/ต่ำ มีผลต่อเสียงวรรณยุกต์ ยังไม่ต้องจำตอนนี้','The class (mid/high/low) affects tones when reading — you don\'t need to memorise it yet.')}</p>
  </div>`};
 
@@ -108,6 +121,10 @@ const mount=App=>{cv=document.getElementById('wcv');if(!cv){ctx=null;return}ctx=
 const reset=()=>{W.strokes=[];W.cur=null;W.res=null};
 // returns true if handled
 const click=(b,App)=>{
+ if(b.id==='wsheet'){W.sheet=true;W.sheetAll=false;App.rerender();window.scrollTo({top:0});return true}
+ if(b.id==='wsheet-close'){W.sheet=false;App.rerender();return true}
+ if(b.dataset.wsa!==undefined){W.sheetAll=b.dataset.wsa==='1';App.rerender();return true}
+ if(b.id==='wsheet-print'){try{window.print()}catch(e){}return true}
  if(b.dataset.wg){W.g=b.dataset.wg;W.i=0;reset();App.rerender();return true}
  if(b.dataset.wi!==undefined){W.i=+b.dataset.wi;reset();App.rerender();return true}
  if(b.dataset.wm){W.mode=b.dataset.wm;reset();App.rerender();return true}
