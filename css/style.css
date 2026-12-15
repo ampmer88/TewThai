@@ -394,3 +394,12 @@ body.inles .nav{border-top:2px solid var(--line)}
 .a4tools{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#495057;margin-bottom:8px}.a4tools .btn{min-height:38px}
 .a4ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 @media print{.a4ink{display:block}}
+.rd-stlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rd-story h3{font:500 26px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;margin:0}.rd-sten{font:400 14px "Noto Sans",sans-serif;color:#667;margin-left:6px}
+.rd-line{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.rd-words{display:flex;flex-wrap:wrap;gap:6px}
+.rd-w{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;cursor:pointer}
+.rd-w .th{font:500 28px "Noto Sans Thai Looped","Noto Sans Thai",sans-serif;line-height:1.3}.rd-w .ro{font-size:13px}
+.rd-w:active,.rd-w.on{background:#e7f1fc;border-color:#1c7ed6}
+.rd-en{font-size:14px;color:#495057;margin-top:4px}
+.wmodes.w3{grid-template-columns:1fr 1fr 1fr}

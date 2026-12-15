@@ -33,7 +33,31 @@ const spellTh=(c,v)=>[conName(c),vowName(v),syl(c,v)],spellRo=(c,v)=>[conRo(c),v
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let spelling=0;
 const spell=async(App,c,v,btn)=>{const id=++spelling;for(const t of spellTh(c,v)){if(id!==spelling)return;await App.say(t,btn);await wait(250)}};
-const R={v:0,mode:'learn',ci:0,q:null,n:0,ok:0,seen:{}};
+
+// Graded mini-stories: only the consonants and vowels taught above, no tone marks, no final consonants.
+// Words are syllables separated by "-"; words separated by spaces. Karaoke is generated from the same rules.
+const STORIES=[
+ {t:'ตา มี ปู',en:'Grandpa has a crab',l:[['ตา มี ปู','Grandpa has a crab.'],['ปู ไป รู','The crab goes into a hole.'],['ตา ไป ดู รู','Grandpa goes to look at the hole.'],['ปู ไว','The crab is fast!'],['ตา ดู ปู','Grandpa watches the crab.']]},
+ {t:'กา ดู งู',en:'The crow watches a snake',l:[['กา ดู งู','The crow watches a snake.'],['งู ดุ','The snake is fierce.'],['งู ไป รู','The snake goes into a hole.'],['กา ไป นา','The crow goes to the rice field.'],['นา มี ปู','The field has crabs.'],['กา ดู ปู','The crow watches the crabs.']]},
+ {t:'โม ไป นา',en:'Mo goes to the field',l:[['โม ไป นา','Mo goes to the rice field.'],['ตา ไป นา','Grandpa goes to the field.'],['นา มี งู','There is a snake in the field.'],['ตา ดู งู','Grandpa looks at the snake.'],['งู โต','The snake is big.'],['โม ไป ไว ไว','Mo goes, quick quick!']]},
+ {t:'ลา',en:'The donkey',l:[['ลา มา','A donkey comes.'],['ลา โต','The donkey is big.'],['โม ดู ลา','Mo looks at the donkey.'],['ลา ดู โม','The donkey looks at Mo.'],['ลา ไป นา','The donkey goes to the field.'],['ลา ดี','The donkey is good.']]},
+ {t:'บิ-ดา โม',en:'Mo\'s father',l:[['บิ-ดา โม ไป นา','Mo\'s father goes to the field.'],['โม ไป ดู','Mo goes to look.'],['นา มี กา มี งู มี ปู','The field has crows, snakes and crabs.'],['บิ-ดา ดู ปู','Father looks at the crabs.'],['ปู ไป รู','A crab goes into a hole.'],['มือ บิ-ดา โต','Father\'s hands are big.']]}
+];
+const SYL={};C.forEach(c=>V.forEach(v=>{SYL[syl(c,v)]=rom(c,v)}));
+const wordTh=w=>w.replace(/-/g,''),wordRo=w=>w.split('-').map(x=>{if(!(x in SYL))throw new Error('untaught syllable '+x);return SYL[x]}).join('-');
+const lineTh=l=>l.split(' ').map(wordTh).join(' ');
+const storyHTML=App=>{const {T,pb}=App,st=STORIES[R.si];
+ return `<div class="rd-stlist">${STORIES.map((x,i)=>`<button class="vchip" data-rs="${i}" aria-pressed="${i===R.si}">${i+1}. ${wordTh(x.t)}</button>`).join('')}</div>
+  <div class="rd-story"><h3>${wordTh(st.t)} <span class="rd-sten">${st.en}</span></h3>
+   <div class="row" style="margin:4px 0 10px;gap:8px;flex-wrap:wrap"><button class="btn" id="rd-stplay">▶ ${T('ฟังทั้งเรื่อง','Play story')}</button>
+    <button class="wmode" data-rk aria-pressed="${R.kara}">${T('คาราโอเกะ','Karaoke')}</button><button class="wmode" data-ren aria-pressed="${R.ten}">${T('คำแปล','English')}</button></div>
+   ${st.l.map((ln,i)=>`<div class="rd-line">${pb(lineTh(ln[0])).replace('class="play"','class="play mini"')}
+    <div><div class="rd-words">${ln[0].split(' ').map(w=>`<button class="rd-w" data-rw="${wordTh(w)}"><span class="th">${wordTh(w)}</span>${R.kara?`<span class="ro">${wordRo(w)}</span>`:''}</button>`).join('')}</div>
+    ${R.ten?`<div class="rd-en">${ln[1]}</div>`:''}</div></div>`).join('')}
+   <p class="rd-note">${T('กดที่คำเพื่อฟังทีละคำ ลองปิดคาราโอเกะแล้วอ่านจากตัวไทยอย่างเดียว','Tap a word to hear it. Try turning karaoke off and reading the Thai only.')}</p>
+   ${R.si<STORIES.length-1?`<button class="btn sec" data-rs="${R.si+1}" style="width:100%">${T('เรื่องต่อไป','Next story')} ›</button>`:''}
+  </div>`};
+const R={si:0,kara:true,ten:true,v:0,mode:'learn',ci:0,q:null,n:0,ok:0,seen:{}};
 
 const vowelChips=T=>`<div class="rd-vowels">${V.map((v,i)=>`<button class="rd-v ${i===R.v?'on':''}" data-rv="${i}" aria-label="${v[5]}">${v[1]}</button>`).join('')}</div>`;
 
@@ -67,9 +91,9 @@ const quizHTML=App=>{const {T}=App;if(!R.q)newQ();const q=R.q;
 const html=App=>{const {T}=App;
  return `<div class="rd">
   <p class="lead">${T('ผสมพยัญชนะกับสระ แล้วอ่านออกเสียง เริ่มจากสระง่ายๆ ก่อน','Put a consonant and a vowel together and read it out. Start with the easy vowels.')}</p>
-  ${vowelChips(T)}
-  <div class="wmodes" role="group"><button class="wmode" data-rm="learn" aria-pressed="${R.mode==='learn'}">${T('ผสมคำ','Blend')}</button><button class="wmode" data-rm="quiz" aria-pressed="${R.mode==='quiz'}">${T('ทดสอบอ่าน','Read quiz')}</button></div>
-  <div class="wcard">${R.mode==='learn'?learnHTML(App):quizHTML(App)}</div>
+  ${R.mode==='story'?'':vowelChips(T)}
+  <div class="wmodes w3" role="group"><button class="wmode" data-rm="learn" aria-pressed="${R.mode==='learn'}">${T('ผสมคำ','Blend')}</button><button class="wmode" data-rm="quiz" aria-pressed="${R.mode==='quiz'}">${T('ทดสอบอ่าน','Read quiz')}</button><button class="wmode" data-rm="story" aria-pressed="${R.mode==='story'}">${T('เรื่องสั้น','Stories')}</button></div>
+  <div class="wcard">${R.mode==='learn'?learnHTML(App):R.mode==='quiz'?quizHTML(App):storyHTML(App)}</div>
   <p class="rd-note">${T('ตอนนี้ใช้อักษรกลางและอักษรต่ำ เสียงวรรณยุกต์จะเปลี่ยนตามความยาวสระ: สระสั้นกับอักษรกลาง = เสียงเอก (กิ gì) สระสั้นกับอักษรต่ำ = เสียงตรี (มิ mí)','Mid and low class letters only for now. Short vowels change the tone: mid class + short = low tone (กิ gì), low class + short = high tone (มิ mí).')}</p>
  </div>`};
 
@@ -79,8 +103,14 @@ const click=(b,App)=>{
  if(b.id==='rd-spell'){spell(App,C[R.ci],V[R.v],b);return true}
  if(b.dataset.rm){R.mode=b.dataset.rm;R.q=null;App.rerender();return true}
  if(b.dataset.ro!==undefined){const q=R.q;if(!q||q.pick!=null)return true;q.pick=b.dataset.ro;R.n++;if(q.pick===q.a){R.ok++;App.win(2)}else App.miss();App.rerender();App.say(q.s);return true}
+ if(b.dataset.rs!==undefined){R.si=+b.dataset.rs;App.rerender();window.scrollTo({top:0});return true}
+ if(b.dataset.rk!==undefined){R.kara=!R.kara;App.rerender();return true}
+ if(b.dataset.ren!==undefined){R.ten=!R.ten;App.rerender();return true}
+ if(b.dataset.rw){App.say(b.dataset.rw,b);return true}
+ if(b.dataset.rl!==undefined){App.say(lineTh(STORIES[R.si].l[+b.dataset.rl][0]),b);return true}
+ if(b.id==='rd-stplay'){const id=++spelling;(async()=>{for(const ln of STORIES[R.si].l){if(id!==spelling)return;await App.say(lineTh(ln[0]),b);await wait(400)}})();return true}
  if(b.id==='rd-next'){newQ();App.rerender();return true}
  return false};
 
-window.TEWTHAI_READ={html,click,syl,rom,spellTh,spellRo,V,C,state:R};
+window.TEWTHAI_READ={html,click,syl,rom,spellTh,spellRo,V,C,state:R,STORIES,wordRo};
 })();
