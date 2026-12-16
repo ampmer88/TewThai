@@ -40,6 +40,10 @@ def audio_frames(path):
     return out
 
 gap = audio_frames(SIL) * 3   # ~0.47 s of silence between lines
+# Lines where the voice released a final k/t/p as an audible puff (Thai final stops are unreleased,
+# e.g. the p of ครับ, the t of รถ): keep only the first N seconds, ending inside the closure.
+# Rounded down to whole frames. See tools/release-trim.json.
+TRIM = json.load(open(os.path.join(ROOT, 'tools/release-trim.json')))
 for v in (sys.argv[2:] or ['m', 'f']):
     idx = json.load(open(os.path.join(SRC, f'{v}.json')))
     # Each entry: [startSeconds, durationSeconds, byteStart, byteEnd]. The app cuts bytes
@@ -50,6 +54,8 @@ for v in (sys.argv[2:] or ['m', 'f']):
     lead = audio_frames(SIL)                      # one silence block, ~0.16 s
     for text, cid in sorted(idx.items(), key=lambda kv: kv[1]):
         fr = audio_frames(os.path.join(SRC, v, f'{cid}.mp3'))
+        if text in TRIM.get(v, {}):
+            fr = fr[:int(TRIM[v][text] / FRAME)]
         b0 = nbytes - sum(map(len, lead)) if n else 0
         size = sum(map(len, fr))
         sprite[text] = [round(n * FRAME, 3), round(len(fr) * FRAME, 3), b0, nbytes + size]
