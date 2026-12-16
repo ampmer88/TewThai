@@ -36,7 +36,7 @@ const RP=[
  {v:'ยินดีที่ได้รู้จักเช่นกันค่ะ',vr:'yin-dii tîi dâi rúu-jàk chên-gan kâ',ve:'Nice to meet you too.',me:'Likewise.',
   o:[['เหมือนกัน#','mʉ̌an-gan #',1,'จบบทสนทนาแบบเป็นมิตร','Friendly way to close the exchange.'],
      ['@มาจากอเมริกา#','@ maa jàak a-mee-rí-gaa #',0,'พูดไปแล้วก่อนหน้านี้ ไม่ต้องซ้ำ','Already said earlier — no need to repeat.']]},
- {v:'มาทำอะไรที่ไทยคะ มาเที่ยวหรือมาทำงาน',vr:'maa tai tam-mai ká, maa tîao rʉ̌ʉ maa tam-ngaan',ve:'Why did you come to Thailand — holiday or work?',me:"I'm here for work.",
+ {v:'มาทำอะไรที่ไทยคะ มาเที่ยวหรือมาทำงาน',vr:'maa tam à-rai tîi tai ká, maa tîao rʉ̌ʉ maa tam-ngaan',ve:'Why did you come to Thailand — holiday or work?',me:"I'm here for work.",
   o:[['มาทำงาน#','maa tam-ngaan',1,'ถูกต้อง ตอบตรงคำถาม','Right — directly answers the question.'],
      ['อายุสามสิบปี#','aa-yú sǎam-sìp bpii',0,'ไม่เกี่ยวกับคำถามเรื่องจุดประสงค์','Unrelated to the reason for coming.']]},
  {v:'เข้าใจแล้วค่ะ แล้วแต่งงานหรือยังคะ',vr:'kâo-jai lɛ́ɛo kâ, lɛ́ɛo dtɛ̀ng-ngaan rʉ̌ʉ yang ká',ve:'I see. And are you married?',me:'Not married yet.',
