@@ -52,7 +52,7 @@ const sheetHTML=App=>{const {T}=App,c=cur(),all=W.sheetAll;
 // Free drawing layer over the single-letter sheet
 const mountSheet=()=>{const page=document.querySelector('.a4wrap.drawable .a4');if(!page)return;page.style.position='relative';
  const c=document.createElement('canvas');c.className='a4ink';page.appendChild(c);const r=page.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
- c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1c7ed6';x.lineWidth=Math.max(2.5,r.width/170);
+ c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#d42a1f';x.lineWidth=Math.max(2.5,r.width/170);
  const P=e=>{const b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
  const redraw=()=>{x.clearRect(0,0,c.width,c.height);(W.ink[W.ink.key]||[]).forEach(s=>{x.beginPath();s.forEach((p,j)=>j?x.lineTo(p[0]*r.width,p[1]*r.height):x.moveTo(p[0]*r.width,p[1]*r.height));if(s.length===1)x.lineTo(s[0][0]*r.width+.1,s[0][1]*r.height);x.stroke()})};
  W.ink=W.ink||{};W.ink.key=cur()[0];W.ink[W.ink.key]=W.ink[W.ink.key]||[];redraw();
@@ -87,15 +87,15 @@ const mkMask=(lw)=>{const c=document.createElement('canvas');c.width=c.height=SZ
  x.lineJoin='round';x.lineWidth=lw;x.fillText(cur()[0],px,py);if(lw)x.strokeText(cur()[0],px,py);
  return x.getImageData(0,0,SZ,SZ).data};
 
-const drawGrid=()=>{ctx.clearRect(0,0,SZ,SZ);ctx.fillStyle='#fff';ctx.fillRect(0,0,SZ,SZ);
- for(let i=1;i<12;i++){const p=i*SZ/12;ctx.strokeStyle=i%3?'#e6f0fa':'#b9d6f2';ctx.lineWidth=1;
+const drawGrid=()=>{ctx.clearRect(0,0,SZ,SZ);ctx.fillStyle='#fffaf2';ctx.fillRect(0,0,SZ,SZ);
+ for(let i=1;i<12;i++){const p=i*SZ/12;ctx.strokeStyle=i%3?'#f6ead9':'#ead2bf';ctx.lineWidth=1;
   ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,SZ);ctx.stroke();ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(SZ,p);ctx.stroke()}};
 const drawGlyph=(col)=>{ctx.fillStyle=col;const [px,py]=fit(ctx,cur()[0]);ctx.fillText(cur()[0],px,py)};
 const drawInk=(col)=>{ctx.strokeStyle=col;ctx.lineWidth=14;ctx.lineCap='round';ctx.lineJoin='round';
  [...W.strokes,W.cur].filter(Boolean).forEach(s=>{ctx.beginPath();s.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke()})};
 const paint=()=>{if(!ctx)return;drawGrid();
- if(W.mode==='trace'||W.res)drawGlyph(W.res&&W.mode==='write'?'rgba(47,158,68,.28)':'#dfe7ef');
- drawInk(W.res?(W.res.pass?'#2f9e44':'#e8590c'):'#1c7ed6')};
+ if(W.mode==='trace'||W.res)drawGlyph(W.res&&W.mode==='write'?'rgba(47,158,68,.28)':'#eadcc6');
+ drawInk(W.res?(W.res.pass?'#2f9e44':'#e8590c'):'#d42a1f')};
 
 // Lenient scoring: "can you tell which letter it is?" rather than neat handwriting.
 // 1) Ink is also tried after scaling/moving it onto the letter's box (size/position don't matter).

@@ -434,3 +434,118 @@ body.inles .nav{border-top:2px solid var(--line)}
 .lchip .th2{font-size:22px}.lchip .ro{font-size:11px;white-space:nowrap}
 .lchip.on{border-color:var(--red)}
 .cs .wd .en:empty{display:none}
+/* ===== Redesign 2026-12: rounded, chunky, TewThai red / brown / cream ===== */
+:root{--bg:light-dark(#fbf3e6,#17110e);--card:light-dark(#fffaf2,#241b17);--ink:light-dark(#2b1a12,#f4ece4);--mute:light-dark(#6b5040,#c2b2a2);
+--red:#d42a1f;--redd:light-dark(#9a1c14,#ff7a6e);--red3:#9a1c14;--brown:#6b3f2a;--brown3:#45281a;--cream2:light-dark(#f3e6d3,#2e231d);
+--line:light-dark(#eadcc6,#3a2d26);--pink:light-dark(#fbe3e0,#4a1d1a);--gold:#ffc531;--gold3:#c48f00}
+/* header: red block with a rounded bottom */
+.top{border-radius:0 0 32px 32px}
+.top p{margin-bottom:18px}
+/* cards and buttons: big radius, 3D bottom edge */
+.card{border:2px solid var(--line);border-radius:28px;box-shadow:0 4px 0 var(--line)}
+.btn{border-radius:18px;min-height:52px;box-shadow:0 5px 0 var(--red3);margin-bottom:5px;font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;font-size:17px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red3)}
+.btn.sec{background:var(--card);color:var(--brown);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+:root[data-theme=dark] .btn.sec{color:var(--ink)}
+.btn.sec:active{box-shadow:0 2px 0 var(--line)}
+.play{box-shadow:0 4px 0 var(--red3)}
+.play.mini{box-shadow:0 3px 0 var(--red3)}
+.play.on{box-shadow:0 4px 0 var(--gold3)}
+.opt{border:3px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line)}
+.opt.ok{border-color:#4f8a3a;box-shadow:0 5px 0 #4f8a3a}.opt.no{border-color:var(--red);box-shadow:0 5px 0 var(--red)}
+.tile{border-radius:14px;border-width:2px;border-bottom-width:2px;box-shadow:0 4px 0 var(--line)}
+.tile.ghost{box-shadow:none}
+.mic{background:var(--brown);box-shadow:0 4px 0 var(--brown3)}
+.tag{border-radius:999px;padding:1px 10px}
+/* bottom tab bar: icon + label, the current tab in a pink pill */
+.tabbar{border-top:2px solid var(--line);padding-top:8px}
+.tab{gap:3px;font-weight:600}
+.tab .ic{display:grid;place-items:center;width:60px;height:34px;border-radius:14px;font-size:0}
+.tab .ic svg{width:24px;height:24px}
+.tab[aria-pressed=true] .ic{background:var(--pink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--red) 30%,transparent)}
+.tab[aria-pressed=true]{color:var(--redd)}
+/* Home: chips, review card, unit banner, round path tiles */
+.mchip,.mcourse,.rv-home{border:2px solid var(--line);border-radius:22px;box-shadow:0 4px 0 var(--line)}
+.rv-home.due{border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+.rv-badge{background:var(--red)}
+.mfield{background-color:transparent;background-image:none;padding-top:4px}
+.mbanner{background:var(--uc);color:#fff;border:0;border-radius:24px;padding:14px 14px 14px 20px;box-shadow:0 6px 0 color-mix(in srgb,var(--uc) 70%,#000)}
+.mb-n{color:#fff;opacity:.9}
+.mb-r{color:#fff}
+.mb-r .ring circle:first-child{stroke:rgba(255,255,255,.28)}
+.mbanner .mb-r svg[aria-label=done] path{stroke:#fff}
+.mtile{border-radius:50%;border:0}
+.mtile.done{background:var(--uc);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--uc) 65%,#000)}
+.mtile.next{background:var(--gold);color:#5a3a00;box-shadow:0 7px 0 var(--gold3),0 0 0 8px var(--bg),0 0 0 12px color-mix(in srgb,var(--gold) 55%,var(--line))}
+.mtile.todo{background:light-dark(#e6d8c4,#2c231e);color:light-dark(#fffaf2,#4a3c34);box-shadow:0 7px 0 light-dark(#c9b79f,#3d312a)}
+.mtile.next .mlbl{color:var(--ink)}
+/* lesson screen: red progress + red Continue */
+.lb-prog span,.bld-bar span{background:var(--red)}
+.nav #next,.bld-go,.end-next{background:var(--red);box-shadow:0 5px 0 var(--red3);font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;border-radius:18px}
+.nav #next:active{box-shadow:0 2px 0 var(--red3)}
+.nav #back{border-radius:18px}
+.pd.ok{background:#4f8a3a}.pd.no{background:var(--red)}
+.fb.good:not(:empty),.fb.bad:not(:empty){border-radius:18px}
+.fb.good{color:light-dark(#2f5d22,#a6dba7)}
+/* phrase cards: Textbook in cream, Real talk in pink */
+.side{border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.side.spk{background:var(--pink)}
+.side:not(.spk) .play{background:var(--brown);box-shadow:0 3px 0 var(--brown3)}
+.deck-bar span{background:var(--red)}
+/* chat bubbles (role-play): them = brown, me = red */
+.msg{border-radius:22px 22px 22px 6px;background:var(--brown);color:#fbf3e6;border:0}
+.msg .ro{color:#ffd98a}.msg .en,.msg .who{color:#f3e6d3}
+.msg.me{border-radius:22px 22px 6px 22px;background:var(--red)}
+.msg:not(.me) .who .play.mini{background:var(--red)}
+/* sub-tabs: one cream segmented bar */
+.subtabs{background:var(--cream2);border-radius:999px;padding:4px;gap:4px}
+.subtab{border:0;background:transparent;color:var(--brown);font-weight:600}
+:root[data-theme=dark] .subtab{color:var(--ink)}
+.subtab[aria-pressed=true]{background:var(--red);color:#fff}
+/* settings toggles inside cards (not in the red header) */
+.settings-grp .tog{background:var(--card);color:var(--brown);border:2px solid var(--line);font-weight:600;box-shadow:0 3px 0 var(--line)}
+.settings-grp .tog[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 3px 0 var(--red3)}
+/* Me: profile + stat blocks */
+.me-blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px;text-align:center}
+.me-b{border-radius:22px;padding:12px 4px 10px;background:var(--cream2)}
+.me-b .ic{width:44px;height:44px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.me-b .ic svg{width:22px;height:22px}
+.me-b .v{font-family:Mitr,sans-serif;font-size:22px;line-height:1.2;margin-top:6px}
+.me-b .l{font-size:12px;color:var(--mute)}
+.me-b.b1 .v{color:var(--redd)}.me-b.b1 .ic{color:var(--red)}
+.me-b.b2 .v,.me-b.b2 .ic{color:light-dark(#7a5200,#ffd77a)}
+.me-b.b3 .v,.me-b.b3 .ic{color:light-dark(var(--brown),#e6c7b0)}
+.me-rv{display:flex;align-items:center;gap:16px;background:var(--brown);color:#fbf3e6;border-radius:26px;padding:16px 18px;margin:12px 0 4px;border:0;width:100%;font:inherit;text-align:start;cursor:pointer;box-shadow:0 5px 0 var(--brown3)}
+.me-rv .rg{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center}
+.me-rv .rg b{width:58px;height:58px;border-radius:50%;background:var(--brown);display:grid;place-items:center;font:500 22px Mitr,sans-serif}
+.me-rv .t{font:500 18px Mitr,sans-serif}.me-rv .s{font-size:14px;opacity:.88}
+.avatar{background:var(--red);box-shadow:0 4px 0 var(--red3)}
+/* end of lesson: XP red, accuracy brown, time gold */
+.es{border-radius:20px;border-width:3px}
+.es-xp{border-color:var(--red)}.es-xp .es-h{background:var(--red)}
+.es-acc{border-color:var(--brown)}.es-acc .es-h{background:var(--brown)}
+.es-time{border-color:#c48f00}.es-time .es-h{background:#c48f00}
+/* lesson list, vocab, review: rounder, warmer */
+.lesson-card,.vunit,.vsec{border:2px solid var(--line);border-radius:22px;box-shadow:0 4px 0 var(--line)}
+.vunit,.vsec{border-left:6px solid var(--uc)}
+.lesson-card.next{border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+.badge-next{background:var(--red)}.badge-done{background:var(--brown)}
+.vsearch input{border-radius:18px;background:var(--card)}
+.vchip{box-shadow:0 3px 0 var(--line)}
+.rv-g{border-radius:18px;border-bottom-width:2px;box-shadow:0 4px 0 var(--line)}
+.rv-g.g0{background:var(--pink)}.rv-g.g2{background:light-dark(#e8f1e1,#1f3320)}
+/* Read and Write tabs: red/cream instead of blue */
+.rd-v,.rd-c,.wl,.rd-w,.wmode,.rd-part{background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--line);color:var(--ink)}
+.rd-v.on,.rd-c.on,.wl.on,.rd-w.on,.rd-w:active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 var(--red3)}
+.rd-c.word{border-color:#6fbf57}
+.rd-c.on.word{border-color:var(--red)}
+.rd-res{background:var(--brown);border-color:var(--brown);color:#fbf3e6}.rd-res .rd-sm{color:#f3e6d3}
+.wmode[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fbf3e6}
+.wcard{background:var(--card);border:2px solid var(--line);border-radius:24px}
+#wcv{border:3px solid var(--line);border-radius:24px}
+.wl.done::after{background:var(--brown)}
+.lchip{border-radius:14px;border-bottom-width:2px;box-shadow:0 3px 0 var(--line)}
+.lchip.on{border-color:var(--red);box-shadow:0 3px 0 var(--red)}
+.modal{border-radius:26px}
+.rd-res .ro{color:#ffd98a}.rd-v.on .ro,.rd-c.on .ro,.rd-w.on .ro{color:#ffe1dc}
+.rv-big{display:flex;justify-content:center}.rv-mode{display:flex;justify-content:center;gap:6px}

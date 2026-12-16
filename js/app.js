@@ -8,13 +8,13 @@ let progSaved='';
 const saveProgress=()=>{const v=JSON.stringify({xp:S.xp,done:[...S.completedLessons]});if(v===progSaved)return;progSaved=v;try{localStorage.setItem(PROG_KEY,v)}catch(e){}};
 const RV=()=>window.TEWTHAI_REVIEW;
 const UNITS=[
- {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
- {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
- {title:['ยูนิต 3 อาหารและการสั่ง','Unit 3 Food & ordering'],keys:[8,9,10,11],color:'#e08610'},
- {title:['ยูนิต 4 การเดินทาง','Unit 4 Getting around'],keys:[12,13,14],color:'#7b4fc9'},
- {title:['ยูนิต 5 ซื้อของและต่อราคา','Unit 5 Shopping & bargaining'],keys:[15,16,17],color:'#d6336c'},
- {title:['ยูนิต 6 ธุระประจำวัน','Unit 6 Everyday errands'],keys:[18,19,20],color:'#0c8599'},
- {title:['ยูนิต 7 ภาษาพูดจริงและสแลง','Unit 7 Real spoken Thai & slang'],keys:[21,22],color:'#5f3dc4'}];
+ {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#d42a1f'},
+ {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#6b3f2a'},
+ {title:['ยูนิต 3 อาหารและการสั่ง','Unit 3 Food & ordering'],keys:[8,9,10,11],color:'#b7791f'},
+ {title:['ยูนิต 4 การเดินทาง','Unit 4 Getting around'],keys:[12,13,14],color:'#d42a1f'},
+ {title:['ยูนิต 5 ซื้อของและต่อราคา','Unit 5 Shopping & bargaining'],keys:[15,16,17],color:'#6b3f2a'},
+ {title:['ยูนิต 6 ธุระประจำวัน','Unit 6 Everyday errands'],keys:[18,19,20],color:'#b7791f'},
+ {title:['ยูนิต 7 ภาษาพูดจริงและสแลง','Unit 7 Real spoken Thai & slang'],keys:[21,22],color:'#d42a1f'}];
 const LESSON_ICON={0:'🔊',1:'👋',2:'🙋',3:'💼',4:'❓',5:'🔢',6:'📅',7:'😊',8:'🍜',9:'🌶️',10:'☕',11:'🧾',12:'🚕',13:'🧭',14:'🚝',15:'🏷️',16:'🤝',17:'👕',18:'🔧',19:'💊',20:'🏪',21:'💬',22:'🎉'};
 const P=()=>S.male?'ครับ':'ค่ะ', PR=()=>S.male?'kráp':'kâ';
 const TAGS={pol:['t1','สุภาพ','Polite'],gen:['t2','ทั่วไป','Everyday'],cas:['t3','กันเอง','Casual'],warn:['t4','ระวัง','Careful']};
@@ -77,7 +77,7 @@ const floatXP=n=>{const d=document.createElement('div');d.className='xpfloat';d.
 const win=n=>{S.xp+=n;S.ans.ok++;S.ans.n++;sfx(true);floatXP(n);const x=document.querySelector('.lb-xp');if(x)x.textContent='⭐ '+S.xp};
 const miss=()=>{S.ans.n++;sfx(false)};
 App.win=win;App.miss=miss;App.say=(t,b)=>say(t,b);App.rerender=()=>render();App.render=()=>render();
-const confetti=()=>{if(reduced())return;const box=document.createElement('div');box.className='confetti';const C=['#c8281f','#ffc531','#2f9e44','#3b7dd8','#7b4fc9','#e08610'];
+const confetti=()=>{if(reduced())return;const box=document.createElement('div');box.className='confetti';const C=['#d42a1f','#ffc531','#6b3f2a','#f08a7e','#fbe3e0','#c48f00'];
  box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.2).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('');
  document.body.appendChild(box);setTimeout(()=>box.remove(),3400);if(S.sfx){sfx(true);setTimeout(()=>sfx(true),180)}};
 const fmtTime=ms=>{const s=Math.max(1,Math.round(ms/1000));return s<60?s+'s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -180,12 +180,17 @@ const studyTabHTML=()=>`<section class="card home">
  ${S.studySub==='vocabulary'?vocabHTML():S.studySub==='read'&&window.TEWTHAI_READ?window.TEWTHAI_READ.html(App):S.studySub==='write'&&window.TEWTHAI_WRITE?window.TEWTHAI_WRITE.html(App):conversationsHTML()}
 </section>`;
 
-const meTabHTML=()=>`<section class="card home">
+const meTabHTML=()=>{const due=RV()?RV().dueCount():0,pct=Math.round(S.completedLessons.size/lessonKeys.length*100);return `<section class="card home">
  <div class="profile-hd"><div class="avatar">${S.male?'🙂':'😊'}</div><div><h2 style="margin:0">${T('โปรไฟล์ของคุณ','Your profile')}</h2><p class="lead" style="margin:2px 0 0">${T('TewThai learner','TewThai learner')}</p></div></div>
- <div class="stats-row"><div class="stat"><div class="score">${S.xp}</div><div class="lbl">XP</div></div><div class="stat"><div class="score">${S.completedLessons.size}/${lessonKeys.length}</div><div class="lbl">${T('บทเรียนจบ','lessons done')}</div></div></div>
+ <div class="me-blocks">
+  <div class="me-b b1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></div><div class="v">${S.completedLessons.size}/${lessonKeys.length}</div><div class="l">${T('บทเรียนจบ','Lessons done')}</div></div>
+  <div class="me-b b2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="v">${S.xp}</div><div class="l">XP</div></div>
+  <div class="me-b b3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.3M4 4v4h4"/></svg></div><div class="v">${due}</div><div class="l">${T('รอทบทวน','To review')}</div></div>
+ </div>
+ ${RV()?`<button class="me-rv" id="rv-open"><span class="rg" style="background:conic-gradient(var(--gold) 0 ${pct}%,rgba(255,255,255,.18) ${pct}% 100%)"><b>${pct}%</b></span><span><span class="t">${T('ความคืบหน้าทั้งคอร์ส','Course progress')}</span><br><span class="s">${due?T(`วันนี้ต้องทวน ${due} ประโยค`,`${due} phrase${due===1?'':'s'} to review today`):T('ไม่มีอะไรต้องทวนตอนนี้','Nothing to review right now')}</span></span></button>`:''}
  <h3 style="margin-top:18px">${T('ตั้งค่า','Settings')}</h3>
  ${settingsHTML()}
-</section>`;
+</section>`};
 
 const render=()=>{saveProgress();
  document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'');
@@ -305,10 +310,10 @@ document.addEventListener('input',e=>{if(e.target.id!=='vsearch')return;S.vq=e.t
 
 render();
 (async()=>{try{const c=window.claude;if(c&&c.use){tts=await c.use('tts');dict=await c.use('dictation');render();}}catch(e){}})();
+setTimeout(()=>{window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(S.male)},1500);
 })();
 
 // Swipe left/right on the phrase deck.
 let swX=null,swW=null;
 document.addEventListener('touchstart',e=>{swW=e.target.closest('.deckwrap');swX=e.target.closest('.deck')?e.touches[0].clientX:null},{passive:true});
 document.addEventListener('touchend',e=>{if(swX===null)return;const dx=e.changedTouches[0].clientX-swX;swX=null;if(Math.abs(dx)<50)return;const w=swW;const b=w&&w.querySelector(`[data-dkdir="${dx<0?1:-1}"]`);if(b&&!b.disabled)b.click()},{passive:true});
-setTimeout(()=>{window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(S.male)},1500);
