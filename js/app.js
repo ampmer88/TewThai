@@ -20,9 +20,12 @@ const P=()=>S.male?'ครับ':'ค่ะ', PR=()=>S.male?'kráp':'kâ';
 const TAGS={pol:['t1','สุภาพ','Polite'],gen:['t2','ทั่วไป','Everyday'],cas:['t3','กันเอง','Casual'],warn:['t4','ระวัง','Careful']};
 const tag=k=>`<span class="tag ${TAGS[k][0]}">${S.en?TAGS[k][2]:TAGS[k][1]}</span>`;
 // Women say ค่ะ (kâ) after statements but คะ (ká) after questions and นะ.
-const Q_TH=/(ไหม|มั้ย|ป่ะ|ป่าว|มะ|ไร|ไหน|ไง|เท่าไหร่|ยัง|ล่ะ|หรือ|ทำไม|นะ|เหรอ|\?)\s*$/, Q_RO=/(mǎi|mái|bpà|bpàao|má|rai|nǎi|ngai|tâo-rài|yang|lâ|rʉ̌ʉ|tham-mai|ná|rə̌ə|\?)\s*$/;
-const fill=s=>s.replace('#',(m,i)=>S.male?'ครับ':Q_TH.test(s.slice(0,i))?'คะ':'ค่ะ'),
- fillr=s=>s.replace('#',(m,i)=>S.male?'kráp':Q_RO.test(s.slice(0,i))?'ká':'kâ').trim();
+// A question word may be followed by the casual อ่ะ/อะ (ทำงานไรอ่ะคะ), which keeps it a question.
+const Q_TH=/(ไหม|มั้ย|ป่ะ|ป่าว|มะ|ไร|ไหน|ไง|เท่าไหร่|ยัง|ล่ะ|หรือ|ทำไม|นะ|เหรอ|\?)(\s*(อ่ะ|อะ))?\s*$/, Q_RO=/(mǎi|mái|bpà|bpàao|má|rai|nǎi|ngai|tâo-rài|yang|lâ|rʉ̌ʉ|tham-mai|ná|rə̌ə|\?)(,?\s*à)?\s*$/;
+// Placeholders in lesson text: "#" = the speaker's particle (ครับ for men, ค่ะ/คะ for women),
+// "#?" = same but always a question (women: คะ), "@" = the speaker's "I" (ผม for men, ฉัน for women).
+const fill=s=>s.replace(/@/g,()=>S.male?'ผม':'ฉัน').replace(/#(\?)?/,(m,q,i,t)=>S.male?'ครับ':(q||Q_TH.test(t.slice(0,i)))?'คะ':'ค่ะ'),
+ fillr=s=>s.replace(/@/g,()=>S.male?'pǒm':'chǎn').replace(/#(\?)?/,(m,q,i,t)=>S.male?'kráp':(q||Q_RO.test(t.slice(0,i)))?'ká':'kâ').trim();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -31,9 +34,12 @@ let tts=null, dict=null;
 const VOICE_RATE=()=>S.slow?0.8:1;
 // Lesson 0 (sounds, tones, letters) always uses the female voice: the male voice squeaks on
 // some isolated practice syllables (e.g. ก๊า), and one voice for the whole lesson avoids switching.
-const voiceMale=()=>S.male&&!(S.view==='lesson'&&S.les===0);
+// A line that ends a phrase with ค่ะ/คะ is a woman speaking, so it always gets the female voice;
+// one with ครับ always gets the male voice. Anything else follows the voice setting.
+const F_PART=/(ค่ะ|คะ)(?=$|[\s,.!?…])/, M_PART=/ครับ(?=$|[\s,.!?…])/;
+const voiceMale=text=>{if(S.view==='lesson'&&S.les===0)return false;if(text&&F_PART.test(text))return false;if(text&&M_PART.test(text))return true;return S.male};
 const say=async(text,btn)=>{btn&&btn.classList.add('on');if(window.TEWTHAI_CLIPS)window.TEWTHAI_CLIPS.rate=VOICE_RATE();
- try{ if(window.TEWTHAI_CLIPS&&await window.TEWTHAI_CLIPS.play(text,voiceMale())){}
+ try{ if(window.TEWTHAI_CLIPS&&await window.TEWTHAI_CLIPS.play(text,voiceMale(text))){}
   else if(tts){await tts.speak(text,{language:'th'});}
   else if('speechSynthesis' in window){await new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';u.rate=VOICE_RATE();const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('th'));if(v)u.voice=v;u.onend=u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);});}
  }catch(e){} btn&&btn.classList.remove('on');};
@@ -263,12 +269,14 @@ document.addEventListener('click',e=>{
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
  if(b.id==='pair-reset'){S.pair={n:0,ok:0,cur:null};return render()}
  if(b.id==='pairplay'){const SP=data().soundPair;if(!SP)return;const p=S.pair;if(p.n>=window.TEWTHAI_PAIR_N)return;
-  if(!p.seq){const a=Math.random()<.5;p.seq=[SP.a.th,SP.a.th,SP.b.th,SP.b.th,a?SP.a.th:SP.b.th].sort(()=>Math.random()-.5)}
-  if(p.cur)return say(p.cur,b);p.cur=p.seq[p.n];render();$('pairfb').textContent='';return say(S.pair.cur,$('pairplay'))}
+  if(!p.seq){const a=Math.random()<.5,keys=[SP.a.th,SP.a.th,SP.b.th,SP.b.th,a?SP.a.th:SP.b.th].sort(()=>Math.random()-.5);
+   const ws=SP.words?SP.words.slice().sort(()=>Math.random()-.5):null;
+   p.seq=keys.map((k,i)=>({k,say:ws?ws[i%ws.length]+k:k}))}
+  if(p.cur)return say(p.cur.say,b);p.cur=p.seq[p.n];render();$('pairfb').textContent='';return say(S.pair.cur.say,$('pairplay'))}
  if(b.dataset.pair){const p=S.pair;if(!p.cur){$('pairfb').textContent=T('กด "เริ่มฟัง" ก่อน','Tap Start first');return}
-  const ok=b.dataset.pair===p.cur;p.res=p.res||[];p.res[p.n]=ok;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;render();
-  const fb=$('pairfb');fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก! ','Right! ')+was:T('ยังไม่ใช่ เสียงนั้นคือ ','Not quite, it was ')+was;
-  document.querySelector(`[data-pair="${was}"]`).classList.add(ok?'ok':'no');return}
+  const ok=b.dataset.pair===p.cur.k;p.res=p.res||[];p.res[p.n]=ok;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;render();
+  const fb=$('pairfb');fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก! ','Right! ')+was.say:T('ยังไม่ใช่ เสียงนั้นคือ ','Not quite, it was ')+was.say;
+  document.querySelector(`[data-pair="${was.k}"]`).classList.add(ok?'ok':'no');return}
  if(b.dataset.rp){const RP=data().RP;const r=RP[S.rp],o=r.o[+b.dataset.rp];const fb=$('rpfb');
   document.querySelectorAll('[data-rp]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');
   fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];

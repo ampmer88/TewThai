@@ -39,8 +39,8 @@ window.TEWTHAI_PHRASE_CMP=function(App,p,sp,slang){
  if(slang)return `<div class="cmp">
   <div class="cmp-row one"><div class="side spk"><div class="lbl">${p.t==='warn'?T('ฟังให้ออก ไม่ต้องพูด','Recognise only'):T('สแลง','Slang')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tr}${tag(p.t)}</div></div></div></div></div>`;
  return `<div class="cmp">
-  <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบสุภาพ','Polite')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tr}${tag(p.t)}</div></div></div>
-  <div class="side spk"><div class="lbl">${T('ภาษาพูด','Spoken')}</div>${sp?`<div class="sline">${pb(fill(sp[0]))}<div><div class="th">${fill(sp[0])}</div><div class="ro">${fillr(sp[1])}</div>${tr}</div></div>`:`<div class="same">${T('พูดเหมือนกัน','Said the same way')}</div>${tr}`}</div></div></div>`;
+  <div class="cmp-row"><div class="side"><div class="lbl">${T('แบบตำรา','Textbook')}</div><div class="sline">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(ro)}</div>${tr}${tag(p.t)}</div></div></div>
+  <div class="side spk"><div class="lbl">${T('แบบคนไทยพูดจริง','Real talk')}</div>${sp?`<div class="sline">${pb(fill(sp[0]))}<div><div class="th">${fill(sp[0])}</div><div class="ro">${fillr(sp[1])}</div>${tr}</div></div>`:`<div class="same">${T('คนไทยก็พูดแบบนี้','Thais say it this way too')}</div>${tr}`}</div></div></div>`;
 };
 window.TEWTHAI_PHRASE_DECK=function(App,PH,spoken,slang){return window.TEWTHAI_DECK(App,'ph',PH.map((p,j)=>window.TEWTHAI_PHRASE_CMP(App,p,(spoken||[])[j],slang)),{unit:['วลี','phrase']})};
 // Sounds drill: a fixed set of 5 listen-and-pick questions.
@@ -49,18 +49,18 @@ window.TEWTHAI_PAIR_STATUS=function(App){const {T,S}=App;const p=S.pair,N=window
  const dots=Array.from({length:N},(_,i)=>`<span class="pd ${i<p.n?(p.res&&p.res[i]?'ok':'no'):i===p.n&&p.cur?'cur':''}"></span>`).join('');
  if(p.n>=N)return `<div class="pdots">${dots}</div><div class="pdone"><div class="score">${p.ok}/${N}</div><div>${p.ok===N?T('เยี่ยมมาก! แยกเสียงได้ครบทุกข้อ','Perfect! You heard every one right.'):p.ok>=3?T('ดีมาก ลองอีกรอบให้ได้เต็ม','Nice! Try again for a perfect score.'):T('ฟังอีกรอบนะ ค่อยๆ ฟังความต่าง','Have another go and listen for the difference.')}</div><button class="btn sec" id="pair-reset">${T('ฝึกอีกรอบ','Practise again')}</button></div>`;
  return `<div class="pdots">${dots}</div><div class="row"><button class="btn" id="pairplay">${p.cur?T('▶ ฟังอีกครั้ง','▶ Play again'):p.n?T(`▶ ข้อ ${p.n+1}/${N}`,`▶ Question ${p.n+1}/${N}`):T(`▶ เริ่ม (${N} ข้อ)`,`▶ Start (${N} questions)`)}</button><span>${T('ถูก','Correct')} ${p.ok}/${p.n}</span></div>`};
-window.TEWTHAI_PHRASE_LEAD=T=>T('ซ้าย: แบบสุภาพ ใช้ได้กับทุกคน · ขวา: ภาษาพูด ใช้กับเพื่อนหรือคนคุ้นเคย กดฟังได้ทั้งสองฝั่ง','Left: polite, safe with anyone. Right: how it is said casually with friends. Tap either side to hear it.');
+window.TEWTHAI_PHRASE_LEAD=T=>T('ซ้าย: แบบตำรา ถูกต้องเต็มรูป · ขวา: แบบที่คนไทยพูดกันจริง ทั้งสองแบบสุภาพ กดฟังได้ทั้งสองฝั่ง','Left: the full textbook form. Right: how Thais really say it. Both are polite. Tap either side to hear it.');
 
 // "Build it": see an English sentence, tap karaoke (romanized Thai) word tiles into the right order.
 // Tiles come from the phrase's romanization split on spaces; "#" stays a tile and shows as kráp/kâ.
-const bTok=(ro,th)=>{ro=th.includes('#')&&!ro.includes('#')?ro+' #':ro;return ro.replace(/[,?!.]/g,' ').trim().split(/\s+/).filter(Boolean)};
+const bTok=(ro,th)=>{ro=th.includes('#')&&!ro.includes('#')?ro+' #':ro;return ro.replace(/#\?/g,'\u0001').replace(/[,?!.]/g,' ').replace(/\u0001/g,'#?').trim().split(/\s+/).filter(Boolean)};
 const bSeed=n=>()=>{n=(n*9301+49297)%233280;return n/233280};
 const bShuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 window.TEWTHAI_BUILD_ITEMS=function(PH,les){
  const r=bSeed(les*7919+13);
  const ok=PH.map((p,i)=>({p,i,w:bTok(p.ro,p.th)})).filter(x=>x.p.t!=='warn'&&!/\.\.\./.test(x.p.ro+x.p.th)&&x.w.length>=2&&x.w.length<=8);
  const pick=bShuf(ok,r).slice(0,5);
- const pool=[...new Set(PH.flatMap(p=>p.t==='warn'||/\.\.\./.test(p.ro)?[]:bTok(p.ro,p.th)))].filter(w=>w!=='#');
+ const pool=[...new Set(PH.flatMap(p=>p.t==='warn'||/\.\.\./.test(p.ro)?[]:bTok(p.ro,p.th)))].filter(w=>w[0]!=='#'&&w!=='@');
  return pick.map(x=>{const have=new Set(x.w);
   const dis=bShuf(pool.filter(w=>!have.has(w)),r).slice(0,x.w.length<=3?3:4);
   return {i:x.i,ans:x.w,bank:bShuf([...x.w,...dis],r)}});
@@ -75,8 +75,8 @@ window.TEWTHAI_BUILD_VIEW=function(App,PH,les){
   <div class="row" style="gap:24px;margin:12px 0"><div><div class="score">${B.ok}/${N}</div><div>${T('ถูกตั้งแต่ครั้งแรก','right first time')}</div></div></div>
   <button class="btn sec" id="bld-reset">${T('ทำอีกครั้ง','Try again')}</button>`;
  const it=B.items[B.i],p=PH[it.i],th=fill(p.th);
- const hi=it.ans.indexOf('#'),part=hi<0?'':fillr(it.ans.slice(0,hi).join(' ')+' #').split(' ').pop();
- tw=w=>w==='#'?part:w;
+ const hi=it.ans.findIndex(w=>w[0]==='#'),part=hi<0?'':fillr(it.ans.slice(0,hi+1).join(' ')).split(' ').pop();
+ tw=w=>w[0]==='#'?part:w==='@'?(S.male?'pǒm':'chǎn'):w;
  const used=new Set(B.pick);
  return `<div class="bld-top"><div class="bld-bar"><span style="width:${Math.round(B.i/N*100)}%"></span></div><span class="sm">${B.i+1}/${N}</span></div>
   <h2>${T('พูดเป็นภาษาไทย','Say it in Thai')}</h2>

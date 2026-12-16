@@ -12,13 +12,12 @@ const PH=[
  {th:'แล้วแต่คุณ#',ro:'lɛ́ɛo-dtɛ̀ɛ kun #',en:"It's up to you.",t:'gen'},
  {th:'ไปเที่ยวด้วยกันไหม#',ro:'bpai tîao dûai-gan mǎi #',en:'Want to go hang out together?',t:'gen'},
  {th:'ชอบมากกว่า#',ro:'chɔ̂ɔp mâak-gwàa',en:'I like this one more.',t:'gen'},
- {th:'เกลียด#',ro:'glìat',en:'I hate it. (strong — use sparingly)',t:'gen'},
  {th:'อยากลอง#',ro:'yàak lɔɔng',en:'I want to try it.',t:'gen'},
  {th:'ไม่อยากทำ#',ro:'mâi yàak tam',en:"I don't want to do it.",t:'gen'},
  {th:'คิดว่าไง#',ro:'kít wâa ngai #',en:'What do you think?',t:'gen'}];
 const cfg={
  t:['บท 7 ชอบ อยาก ไม่เอา','Lesson 7: Likes, wants, no thanks'],
- s:['ยูนิต 2 ชีวิตประจำวัน · บทปิดยูนิต · ประมาณ 20 นาที · 15 วลี','Unit 2 Daily life · unit closer · about 20 min · 15 phrases'],
+ s:['ยูนิต 2 ชีวิตประจำวัน · บทปิดยูนิต · ประมาณ 20 นาที · 14 วลี','Unit 2 Daily life · unit closer · about 20 min · 14 phrases'],
  PH,
  RP:[
   {v:'เสาร์นี้ว่างไหม อยากชวนไปเที่ยวทะเล',vr:'sǎo-níi wâang-mǎi, yàak chuan bpai tîao tá-lee',ve:'Free this Saturday? Want to invite you to the beach.',me:'I want to go!',
@@ -53,7 +52,7 @@ const cfg={
  real:[
   {th:'เอาด้วย',ro:'ao dûai',en:"I'm in! (casual way to say yes to a plan)",t:'cas'},
   {th:'งั้นไม่เอาดีกว่า',ro:'ngán mâi ao dii-gwàa',en:"I'll pass then (softer casual decline)",t:'cas'}],
- spoken:[["ชอบๆ#","chɔ̂ɔp-chɔ̂ɔp #"],["ไม่ค่อยชอบ#","mâi kɔ̂i chɔ̂ɔp #"],["ไปด้วย#","bpai dûai #"],["อยากกินอ่ะ#","yàak gin à #"],["ไม่เป็นไร#","mâi-bpen-rai #"],["เอาๆ#","ao-ao #"],["น่าสนใจ#","nâa sǒn-jai #"],["เฉยๆ#","chə̌əi-chə̌əi #"],["แล้วแต่#","lɛ́ɛo-dtɛ̀ɛ #"],["ไปเที่ยวกันป่ะ#","bpai tîao gan bpà #"],["...ดีกว่า#","... dii-gwàa #"],["ไม่ปลื้ม#","mâi bplʉ̂m #"],["ลองดิ#","lɔɔng dì #"],["ไม่อยากอ่ะ#","mâi yàak à #"],["ว่าไง#","wâa ngai #"]],
+ spoken:[null,["ไม่ค่อยชอบ#","mâi kɔ̂i chɔ̂ɔp #"],["ไปด้วย#","bpai dûai #"],["อยากกินอ่ะ#","yàak gin à #"],["ไม่เป็นไร#","mâi-bpen-rai #"],null,["น่าสนใจ#","nâa sǒn-jai #"],["เฉยๆ#","chə̌əi-chə̌əi #"],["แล้วแต่#","lɛ́ɛo-dtɛ̀ɛ #"],["ไปเที่ยวกันป่ะ#","bpai tîao gan bpà #"],["...ดีกว่า#","... dii-gwàa #"],["ลองดิ#","lɔɔng dì #"],["ไม่อยากอ่ะ#","mâi yàak à #"],["ว่าไง#","wâa ngai #"]],
  casual:[{"v":"เสาร์นี้ไปทะเลกันป่ะ","vr":"sǎo-níi bpai tá-lee gan bpà","ve":"Beach this Saturday?","m":"ไปๆ#","mr":"bpai-bpai #","me":"Yes, let's go!","n":["พูดซ้ำ \"ไปๆ\" แสดงว่าอยากไปมาก","Doubling \"bpai-bpai\" shows you're keen."]},{"v":"ชอบทะเลป่ะ","vr":"chɔ̂ɔp tá-lee bpà","ve":"Like the beach?","m":"ชอบมาก#","mr":"chɔ̂ɔp mâak #","me":"Love it."},{"v":"แวะกินส้มตำกันป่ะ","vr":"wɛ́ gin sôm-dtam gan bpà","ve":"Stop for som tam?","m":"เอาด้วย#","mr":"ao dûai #","me":"I'm in.","n":["\"เอาด้วย\" แปลว่า \"ขอร่วมด้วย\" ใช้ตอบรับคำชวนบ่อยมาก","\"ao dûai\" = \"count me in\" — the go-to yes to an invite."]},{"v":"กินเผ็ดได้ป่ะ","vr":"gin pèt dâi bpà","ve":"Can you take spicy?","m":"ไม่ไหวอ่ะ ไม่เผ็ดนะ#","mr":"mâi wǎi à, mâi pèt ná #","me":"Can't handle it, mild please.","n":["\"ไม่ไหว\" แปลว่า \"ทนไม่ไหว\" เป็นการปฏิเสธที่นุ่มกว่า \"ไม่เอา\"","\"mâi wǎi\" = \"can't handle it\" — a softer no than \"mâi ao\"."]},{"v":"โอเค ไม่เผ็ด เจอกันเสาร์","vr":"oo-kee mâi pèt, jəə gan sǎo","ve":"Okay, mild. See you Saturday.","m":"เจอกัน#","mr":"jəə gan #","me":"See ya."},{"v":"มีร้านเปิดใหม่ ลองป่ะ","vr":"mii ráan bpə̀ət mài, lɔɔng bpà","ve":"New place opened — try it?","m":"ลองดิ#","mr":"lɔɔng dì #","me":"Sure, let's try.","n":["\"ดิ\" (มาจาก \"สิ\") ทำให้ฟังกระตือรือร้น \"ลองดิ\" = \"ลองเลย!\"","\"dì\" (from \"sì\") adds eagerness: \"lɔɔng dì\" = \"sure, let's!\""]},{"v":"ส้มตำหรือซีฟู้ดดี","vr":"sôm-dtam rʉ̌ʉ sii-fúut dii","ve":"Som tam or seafood?","m":"ส้มตำดีกว่า#","mr":"sôm-dtam dii-gwàa #","me":"Som tam's better.","n":["\"...ดีกว่า\" ใช้บอกว่าเลือกอันไหน บ่อยกว่า \"ชอบมากกว่า\"","\"... dii-gwàa\" (... is better) is how people pick, more than \"chɔ̂ɔp mâak-gwàa\"."]},{"v":"ไปส้มตำก่อนละกัน ว่าไง","vr":"bpai sôm-dtam gɔ̀n lá-gan, wâa ngai","ve":"Som tam first then — what say?","m":"ได้หมด#","mr":"dâi mòt #","me":"Anything works.","n":["\"ได้หมด\" แปลว่า \"อะไรก็ได้\" ฟังสบายๆ กว่า \"แล้วแต่คุณ\"","\"dâi mòt\" = \"anything works\" — more laid-back than \"lɛ́ɛo-dtɛ̀ɛ kun\"."]}],
  doneTh:'จบยูนิต 2!',doneEn:'Unit 2 complete!',
  doneSubTh:'คุณบอกความชอบ ความต้องการ และปฏิเสธอย่างสุภาพได้แล้ว',doneSubEn:'You can now say what you like, want, and politely say no.',

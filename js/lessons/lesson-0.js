@@ -36,6 +36,10 @@ function views(App){
  const letterChips=str=>{const N=NAMES();return `<span class="lchips">${str.split(' ').map(ch=>{const l=N[ch];
   return l?`<button class="lchip" data-say="${ch}อ ${l[2]}" aria-label="${ch}อ ${l[2]}"><span class="th2">${ch}</span><span class="ro">${l[1]}</span></button>`:`<span class="th2">${ch}</span>`}).join('')}</span>`};
  // "ไข่ kài · ปาก bpàak" -> tappable word chips
+ // Vowel chips: each written form is said on อ (e.g. -า = อา). A few marks are said by the vowel they spell.
+ const VSAY={'เ-็':'เอะ','-ั':'อะ','เ-ิ':'เออ','ใ-':'ไอ'};
+ const vowelChips=str=>str?`<span class="lchips">${str.split(' ').map(f=>{const s=VSAY[f]||f.replace('-','อ');
+  return `<button class="lchip" data-say="${s}" aria-label="${s}"><span class="th2">${f}</span></button>`}).join('')}</span>`:'';
  const exWords=str=>str.split(' · ').map(x=>{const i=x.indexOf(' ');return w(x.slice(0,i),x.slice(i+1),'')}).join(' ');
  return [
  ()=>`<h2>${T('วรรณยุกต์ 5 เสียง','Tones: the 5 marks')}</h2><p class="lead">${T('ในภาษาไทย เสียงเดียวกันแปลต่างกันได้ ขึ้นกับวรรณยุกต์ (ระดับเสียง) ฟังดู:','In Thai, the same sound can mean different things, depending on the tone (the pitch of your voice). Listen:')}</p>
@@ -73,7 +77,7 @@ function views(App){
   ${listen?`<button class="btn" id="qplay">▶ ${T('ฟัง','Play')}</button>`:''}${it.say?`<div class="pairs">${w(it.o[0][0],it.o[0][1],'hello')}</div><button class="btn mic" data-mic0="1">● ${T('พูด','Speak')}</button> <button class="btn sec" id="qnext">${T('ข้าม','Skip')}</button><div class="heard" id="h0"></div>`:`<div class="big">${it.o.map((o,i)=>`<button class="opt" data-q="${i}"><div class="th">${o[0]}</div><div class="ro">${o[1]}</div></button>`).join('')}</div>`}<div class="fb" id="qfb"></div>`},
  ()=>`<h2>${T('ตารางเทียบตัวอักษร','Cheat sheet: Thai letters → our spelling')}</h2><p class="lead">${T('เปิดดูได้ตลอด ไม่ต้องท่อง','Open it any time. No need to memorise it.')}</p>
   <h3>${T('พยัญชนะ','Consonants')}</h3><p class="note">${T('แตะตัวอักษรเพื่อฟังชื่อเรียก (เช่น ก = กอ ไก่) แตะคำตัวอย่างเพื่อฟังคำนั้น','Tap a letter to hear its name (e.g. ก = gɔɔ gài, "g as in chicken"). Tap an example to hear the word.')}</p><div class="scroll"><table class="cs"><thead><tr><th>${T('เสียง','Sound')}</th><th>${T('ต้นคำ','Start of word')}</th><th>${T('ตัวสะกด','End of word')}</th><th>${T('ตัวอย่าง','Example')}</th></tr></thead><tbody>${CONS.map(c=>`<tr><td class="ro"><b>${c[0]}</b></td><td>${letterChips(c[1])}</td><td>${c[2]}</td><td>${exWords(c[3])}</td></tr>`).join('')}</tbody></table></div>
-  <h3 style="margin-top:18px">${T('สระ','Vowels')}</h3><div class="scroll"><table class="cs"><thead><tr><th>${T('สั้น','Short')}</th><th>${T('ยาว','Long')}</th><th>${T('เสียง','Sound')}</th><th>${T('ตัวอย่าง','Example')}</th></tr></thead><tbody>${VOW.map(v=>`<tr><td class="th2">${v[0]}</td><td class="th2">${v[1]}</td><td class="ro"><b>${v[2]}</b></td><td>${v[3]}</td></tr>`).join('')}</tbody></table></div>
+  <h3 style="margin-top:18px">${T('สระ','Vowels')}</h3><p class="note">${T('แตะสระเพื่อฟังเสียง (เช่น -า = อา) แตะคำตัวอย่างเพื่อฟังคำนั้น','Tap a vowel to hear it (e.g. -า = aa). Tap an example to hear the word.')}</p><div class="scroll"><table class="cs"><thead><tr><th>${T('สั้น','Short')}</th><th>${T('ยาว','Long')}</th><th>${T('เสียง','Sound')}</th><th>${T('ตัวอย่าง','Example')}</th></tr></thead><tbody>${VOW.map(v=>`<tr><td>${vowelChips(v[0])}</td><td>${vowelChips(v[1])}</td><td class="ro"><b>${v[2]}</b></td><td>${exWords(v[3])}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">${T('ห กับ อ ที่นำหน้าพยัญชนะอื่น (หมา, อยาก) ไม่ออกเสียง แค่เปลี่ยนวรรณยุกต์ บางคำเขียนสั้นแต่ออกเสียงยาว เช่น น้ำ náam','ห and อ in front of another consonant (หมา, อยาก) are silent; they only change the tone. Some words are written short but said long, e.g. น้ำ náam.')}</p>`];
 }
 

@@ -2,10 +2,10 @@
 (function(){
 const PH=[
  {th:'คุณทำงานอะไร#',ro:'kun tam-ngaan a-rai #',en:'What do you do (for work)?',t:'gen'},
- {th:'ผมเป็นครู#',ro:'pǒm bpen kruu #',en:'I am a teacher. (male)',t:'gen'},
- {th:'ฉันทำงานออนไลน์#',ro:'chǎn tam-ngaan ɔɔn-lai #',en:'I work online. (female)',t:'gen'},
+ {th:'@เป็นครู#',ro:'@ bpen kruu #',en:'I am a teacher. (male)',t:'gen'},
+ {th:'@ทำงานออนไลน์#',ro:'@ tam-ngaan ɔɔn-lai #',en:'I work online. (female)',t:'gen'},
  {th:'คุณอยู่ที่ไหน#',ro:'kun yùu tîi nǎi #',en:'Where do you live?',t:'gen'},
- {th:'ผมอยู่คอนโดแถวนี้#',ro:'pǒm yùu kɔɔn-doo tɛ̌ɛo níi #',en:'I live in a condo around here. (male)',t:'gen'},
+ {th:'@อยู่คอนโดแถวนี้#',ro:'@ yùu kɔɔn-doo tɛ̌ɛo níi #',en:'I live in a condo around here. (male)',t:'gen'},
  {th:'อยู่ไทยมานานหรือยัง#',ro:'yùu tai maa naan rʉ̌ʉ yang #',en:'Have you lived in Thailand long?',t:'gen'},
  {th:'อยู่มาสองปีแล้ว#',ro:'yùu maa sɔ̌ɔng bpii lɛ́ɛo #',en:'I have lived here two years.',t:'gen'},
  {th:'เพิ่งมาได้ไม่นาน#',ro:'pə̂ng maa dâi mâi naan #',en:'I just arrived recently.',t:'gen'},
@@ -24,10 +24,10 @@ const cfg={
  PH,
  RP:[
   {v:'ทำงานอะไรคะ',vr:'tam-ngaan a-rai ká',ve:'What do you do?',me:'I am a teacher.',
-   o:[['ผมเป็นครู#','pǒm bpen kruu #',1,'ถูกต้อง','Correct.'],
+   o:[['@เป็นครู#','@ bpen kruu #',1,'ถูกต้อง','Correct.'],
       ['ชอบมาก อากาศดี อาหารอร่อย#','chɔ̂ɔp mâak aa-gàat dii aa-hǎan a-rɔ̀i #',0,'นี่ตอบคำถามอื่น','Answers a different question.']]},
   {v:'อยู่ที่ไหนคะ',vr:'yùu tîi nǎi ká',ve:'Where do you live?',me:'I live in a condo around here.',
-   o:[['ผมอยู่คอนโดแถวนี้#','pǒm yùu kɔɔn-doo tɛ̌ɛo níi #',1,'ถูกต้อง','Correct.'],
+   o:[['@อยู่คอนโดแถวนี้#','@ yùu kɔɔn-doo tɛ̌ɛo níi #',1,'ถูกต้อง','Correct.'],
       ['เพิ่งมาได้ไม่นาน#','pə̂ng maa dâi mâi naan #',0,'นี่ตอบเรื่องเวลา ไม่ใช่สถานที่','Answers about time, not place.']]},
   {v:'อยู่ไทยมานานหรือยังคะ',vr:'yùu tai maa naan rʉ̌ʉ yang ká',ve:'Have you lived in Thailand long?',me:'Two years already.',
    o:[['อยู่มาสองปีแล้ว#','yùu maa sɔ̌ɔng bpii lɛ́ɛo #',1,'ถูกต้อง','Correct.'],
@@ -55,7 +55,7 @@ const cfg={
  real:[
   {th:'ทำงานอะไรอ่ะ',ro:'tam-ngaan a-rai à',en:'what do you do (casual)',t:'cas'},
   {th:'อยู่มาตั้งนานแล้ว',ro:'yùu maa dtâng naan lɛ́ɛo #',en:'been here ages (adds emphasis with "dtâng")',t:'gen'}],
- spoken:[["ทำงานไรอ่ะ#","tam-ngaan rai à #"],["เป็นครู#","bpen kruu #"],["ทำงานออนไลน์#","tam-ngaan ɔɔn-lai #"],["อยู่แถวไหน#","yùu tɛ̌ɛo nǎi #"],["คอนโดแถวนี้เอง#","kɔɔn-doo tɛ̌ɛo níi eeng #"],["อยู่ไทยนานยัง#","yùu tai naan yang #"],["สองปีละ#","sɔ̌ɔng bpii lá #"],["เพิ่งมา#","pə̂ng maa #"],["ชอบเมืองไทยป่ะ#","chɔ̂ɔp mʉang-tai bpà #"],["ชอบมาก อาหารอร่อย#","chɔ̂ɔp mâak aa-hǎan a-rɔ̀i #"],["ทำออฟฟิศในเมือง#","tam ɔ́ɔp-fít nai mʉang #"],["เช่าหรือซื้ออ่ะ#","châo rʉ̌ʉ sʉ́ʉ à #"],["เช่า#","châo #"],["ค่าเช่าเท่าไหร่อ่ะ#","kâa-châo tâo-rài à #"],["ห้องพร้อมอยู่#","hɔ̂ng prɔ́ɔm yùu #"],["ใกล้บีทีเอส#","glâi bii-tii-ét #"],["เข้างานกี่โมง#","kâo ngaan gìi moong #"]],
+ spoken:[["ทำงานไรอ่ะ#","tam-ngaan rai à #"],["เป็นครู#","bpen kruu #"],["ทำงานออนไลน์#","tam-ngaan ɔɔn-lai #"],["อยู่แถวไหน#","yùu tɛ̌ɛo nǎi #"],["คอนโดแถวนี้เอง#","kɔɔn-doo tɛ̌ɛo níi eeng #"],["อยู่ไทยนานยัง#","yùu tai naan yang #"],["สองปีละ#","sɔ̌ɔng bpii lá #"],["เพิ่งมา#","pə̂ng maa #"],["ชอบเมืองไทยป่ะ#","chɔ̂ɔp mʉang-tai bpà #"],["ชอบมาก อาหารอร่อย#","chɔ̂ɔp mâak aa-hǎan a-rɔ̀i #"],["ทำออฟฟิศในเมือง#","tam ɔ́ɔp-fít nai mʉang #"],["เช่าหรือซื้ออ่ะ#","châo rʉ̌ʉ sʉ́ʉ à #"],null,["ค่าเช่าเท่าไหร่อ่ะ#","kâa-châo tâo-rài à #"],["ห้องพร้อมอยู่#","hɔ̂ng prɔ́ɔm yùu #"],["ใกล้บีทีเอส#","glâi bii-tii-ét #"],["เข้างานกี่โมง#","kâo ngaan gìi moong #"]],
  casual:[{"v":"ทำงานไรอ่ะ","vr":"tam-ngaan rai à","ve":"What do you do?","m":"เป็นครู#","mr":"bpen kruu #","me":"Teacher.","n":["ตัด \"ผม/ฉัน\" ออก และ \"อะไร\" เหลือ \"ไร\"","Drop the \"I\", and \"a-rai\" becomes \"rai\"."]},{"v":"อยู่แถวไหน","vr":"yùu tɛ̌ɛo nǎi","ve":"Which area do you live in?","m":"คอนโดแถวนี้เอง#","mr":"kɔɔn-doo tɛ̌ɛo níi eeng #","me":"Just a condo around here.","n":["คนไทยถาม \"แถวไหน\" (ย่านไหน) มากกว่า \"ที่ไหน\" และ \"เอง\" แปลว่า \"แค่...นี่เอง\"","People ask \"tɛ̌ɛo nǎi\" (which area) more than \"tîi nǎi\". \"eeng\" adds \"just, only\"."]},{"v":"อยู่ไทยนานยัง","vr":"yùu tai naan yang","ve":"Been in Thailand long?","m":"สองปีละ#","mr":"sɔ̌ɔng bpii lá #","me":"Two years now.","n":["\"แล้ว\" หดเหลือ \"ละ\" บ่อยมากในการพูด","\"lɛ́ɛo\" shrinks to \"lá\" all the time in speech."]},{"v":"ชอบเมืองไทยป่ะ","vr":"chɔ̂ɔp mʉang-tai bpà","ve":"Like Thailand?","m":"ชอบมาก# อาหารอร่อย","mr":"chɔ̂ɔp mâak # aa-hǎan a-rɔ̀i","me":"Love it, the food's great.","n":["\"ป่ะ\" คือ \"ไหม\" แบบกันเองมาก","\"bpà\" is a very casual \"mǎi\"."]},{"v":"ทำที่ไหนอ่ะ","vr":"tam tîi-nǎi à","ve":"Where do you work?","m":"ออฟฟิศในเมือง#","mr":"ɔ́ɔp-fít nai mʉang #","me":"An office in town.","n":["\"ทำงาน\" หดเหลือ \"ทำ\" ได้เมื่อรู้กันว่าคุยเรื่องงาน","\"tam-ngaan\" shrinks to \"tam\" once you both know the topic is work."]},{"v":"เช่าหรือซื้ออ่ะ","vr":"châo rʉ̌ʉ sʉ́ʉ à","ve":"Renting or bought?","m":"เช่า#","mr":"châo #","me":"Renting."},{"v":"แพงป่ะ","vr":"pɛɛng bpà","ve":"Pricey?","m":"ก็โอเค# ใกล้บีทีเอสด้วย","mr":"gɔ̂ɔ oo-kee # glâi bii-tii-ét dûai","me":"It's okay, close to the BTS too.","n":["คนไทยเรียกรถไฟฟ้าว่า \"บีทีเอส\" ตามชื่อจริง ส่วน \"ก็โอเค\" แปลว่า \"ก็พอได้\"","People say \"BTS\" rather than \"rót-fai-fáa\". \"gɔ̂ɔ oo-kee\" = \"it's fine, I guess\"."]},{"v":"เข้างานกี่โมงอ่ะ","vr":"kâo ngaan gìi-moong à","ve":"What time do you start work?","m":"เก้าโมง# เลิกหกโมง","mr":"gâo moong # lə̂ək hòk moong","me":"Nine, finish at six.","n":["คนไทยพูด \"เข้างาน\" (เริ่ม) กับ \"เลิกงาน\" (เลิก) แทนการถาม \"กี่โมงถึงกี่โมง\"","Thais talk about \"kâo ngaan\" (start) and \"lə̂ək ngaan\" (finish) rather than \"from what time to what time\"."]}],
  doneTh:'คุยเรื่องงานและที่อยู่สำเร็จ!',doneEn:'Job & living talk complete!',
  nextTh:'บทหน้า: วลีเอาตัวรอดเมื่อฟังไม่ทัน',nextEn:'Next: survival phrases for when you miss what they said.'

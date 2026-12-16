@@ -141,7 +141,7 @@ const click=(b,App)=>{
  if(b.dataset.wg){W.g=b.dataset.wg;W.i=0;reset();App.rerender();return true}
  if(b.dataset.wi!==undefined){W.i=+b.dataset.wi;reset();App.rerender();return true}
  if(b.dataset.wm){W.mode=b.dataset.wm;reset();App.rerender();return true}
- if(b.id==='wsay'){const c=cur();App.say(c[0]+' '+c[2],b);return true}
+ if(b.id==='wsay'){const c=cur();App.say(c[0]+'อ '+c[2],b);return true} // letter name, e.g. กอ ไก่ (recorded)
  if(b.id==='wclear'){reset();App.rerender();return true}
  if(b.id==='wnext'){const n=lettersOf(W.g).length;if(W.i<n-1)W.i++;else{const gi=GROUPS.findIndex(g=>g[0]===W.g);W.g=GROUPS[(gi+1)%GROUPS.length][0];W.i=0}reset();App.rerender();return true}
  if(b.id==='wcheck'){if(!W.strokes.length){const f=document.getElementById('wfb');f.className='fb bad';f.textContent=App.T('ลองเขียนก่อนนะ','Draw the letter first');return true}
