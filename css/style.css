@@ -403,3 +403,28 @@ body.inles .nav{border-top:2px solid var(--line)}
 .rd-w:active,.rd-w.on{background:#e7f1fc;border-color:#1c7ed6}
 .rd-en{font-size:14px;color:#495057;margin-top:4px}
 .wmodes.w3{grid-template-columns:1fr 1fr 1fr}
+/* review (spaced repetition) */
+.rv-home{width:100%;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:64px;padding:10px 16px;margin-bottom:10px;font:inherit;color:var(--ink);text-align:start;cursor:pointer}
+.rv-home.due{border:2px solid var(--red);box-shadow:0 4px 0 color-mix(in srgb,var(--red) 35%,transparent)}
+.rv-hi{font-size:26px}.rv-ht{flex:1;display:flex;flex-direction:column;line-height:1.35}.rv-ht span{font-size:13px;color:var(--mute)}
+.rv-badge{background:var(--red);color:#fff;border-radius:999px;min-width:32px;height:32px;display:grid;place-items:center;font-weight:700;padding:0 8px}
+.rv-top{display:flex;align-items:center;gap:12px}.rv-n{font-weight:700;font-size:14px;color:var(--mute);min-width:44px;text-align:end}
+.rv-from{font-size:13px;color:var(--mute);margin:6px 0 0 56px}
+.rv-card{text-align:center;padding:28px 8px 8px;min-height:220px}
+.rv-mode{font-size:14px;color:var(--mute);font-weight:600;margin-bottom:14px}
+.rv-en{font-size:24px;font-weight:600;line-height:1.4}
+.rv-big .rv-play{width:88px;height:88px;border-radius:50%}.rv-big .rv-play svg{width:40px;height:40px}
+.rv-ans{margin-top:22px;padding-top:18px;border-top:2px dashed var(--line);animation:rvin .25s ease-out}
+@keyframes rvin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rv-th{font-size:30px;font-family:"Noto Sans Thai Looped","Noto Sans Thai",sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.rv-ans .ro{font-size:17px;margin-top:4px}.rv-en2{color:var(--mute);margin-top:6px}
+.rv-show{width:100%;margin-top:14px}
+.rv-ask{text-align:center;color:var(--mute);font-size:14px;margin:14px 0 8px}
+.rv-grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rv-g{border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);border-radius:14px;min-height:64px;padding:6px 4px;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.rv-g b{font-size:15px}.rv-g span{font-size:12px;color:var(--mute)}
+.rv-g.g0{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}.rv-g.g2{border-color:color-mix(in srgb,var(--basil) 60%,var(--line))}
+.rv-end{text-align:center}
+.rv-add{text-align:start;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rv-add summary{cursor:pointer;font-weight:600}
+.rv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rv-chips .vchip[disabled]{opacity:.6;cursor:default}

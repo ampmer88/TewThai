@@ -1,6 +1,12 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
 const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,slow:(()=>{try{return localStorage.getItem('tewthai-slow')!=='0'}catch(e){return true}})(),ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,dk:{},ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
+// XP and finished lessons are kept on this device
+const PROG_KEY='tewthai-progress';
+try{const j=JSON.parse(localStorage.getItem(PROG_KEY)||'null');if(j){S.xp=+j.xp||0;S.completedLessons=new Set(j.done||[])}}catch(e){}
+let progSaved='';
+const saveProgress=()=>{const v=JSON.stringify({xp:S.xp,done:[...S.completedLessons]});if(v===progSaved)return;progSaved=v;try{localStorage.setItem(PROG_KEY,v)}catch(e){}};
+const RV=()=>window.TEWTHAI_REVIEW;
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#3b7dd8'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#2f9e44'},
@@ -61,7 +67,7 @@ const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce
 const floatXP=n=>{const d=document.createElement('div');d.className='xpfloat';d.textContent=`+${n} XP`;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)};
 const win=n=>{S.xp+=n;S.ans.ok++;S.ans.n++;sfx(true);floatXP(n);const x=document.querySelector('.lb-xp');if(x)x.textContent='⭐ '+S.xp};
 const miss=()=>{S.ans.n++;sfx(false)};
-App.win=win;App.miss=miss;App.say=(t,b)=>say(t,b);App.rerender=()=>render();
+App.win=win;App.miss=miss;App.say=(t,b)=>say(t,b);App.rerender=()=>render();App.render=()=>render();
 const confetti=()=>{if(reduced())return;const box=document.createElement('div');box.className='confetti';const C=['#c8281f','#ffc531','#2f9e44','#3b7dd8','#7b4fc9','#e08610'];
  box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.2).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('');
  document.body.appendChild(box);setTimeout(()=>box.remove(),3400);if(S.sfx){sfx(true);setTimeout(()=>sfx(true),180)}};
@@ -117,6 +123,7 @@ const pathHTML=()=>{const nk=nextLessonKey();return UNITS.map((u,ui)=>unitPathHT
 
 const homeTabHTML=()=>`<section class="home mhome">
  <div class="mchips"><div class="mchip">⭐ <b>${S.xp}</b> <span>XP</span></div><div class="mchip">📘 <b>${S.completedLessons.size}/${lessonKeys.length}</b> <span>${T('บทเรียนจบ','lessons')}</span></div></div>
+ ${RV()?RV().homeHTML(App):''}
  <button class="mcourse" data-tab="study"><span class="mc-i" aria-hidden="true">☰</span><span>${T('เรียนพูดไทย · นักท่องเที่ยวและคนต่างชาติ','Speaking Thai · tourists & expats')}</span></button>
  <div class="mfield">${pathHTML()}</div>
  ${nextLessonKey()===undefined?`<p class="lead" style="text-align:center">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`:''}
@@ -171,10 +178,10 @@ const meTabHTML=()=>`<section class="card home">
  ${settingsHTML()}
 </section>`;
 
-const render=()=>{
+const render=()=>{saveProgress();
  document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'');
  const inLesson=S.view==='lesson';
- $('tabbar').classList.toggle('hide',inLesson);
+ $('tabbar').classList.toggle('hide',inLesson||S.view==='review');
  $('steps').classList.toggle('show',inLesson);
  $('lessonnav').classList.toggle('show',inLesson);
  document.querySelectorAll('#tabbar .tab').forEach(b=>b.setAttribute('aria-pressed',!inLesson&&b.dataset.tab===S.view));
@@ -183,6 +190,7 @@ const render=()=>{
   $('lesson-switch').innerHTML='';
   if(S.view==='home'){$('ttl').textContent='TewThai';$('sub').textContent=T('เรียนพูดไทยสำหรับนักท่องเที่ยวและคนต่างชาติ','Learn Thai — for tourists & expats');$('main').innerHTML=homeTabHTML();}
   else if(S.view==='study'){$('ttl').textContent='TewThai';$('sub').textContent=T('บทเรียนทั้งหมด','All lessons');$('main').innerHTML=studyTabHTML();if(S.studySub==='write'&&window.TEWTHAI_WRITE)window.TEWTHAI_WRITE.mount(App);}
+  else if(S.view==='review'&&RV()){$('ttl').textContent=T('ทบทวนวันนี้','Today\'s review');$('sub').textContent=T('ทวนประโยคที่เรียนแล้ว ก่อนจะลืม','Go over phrases you have learned, just before you forget them');$('main').innerHTML=RV().html(App);}
   else {$('ttl').textContent='TewThai';$('sub').textContent=T('โปรไฟล์และตั้งค่า','Profile & settings');$('main').innerHTML=meTabHTML();}
   return;
  }
@@ -195,7 +203,7 @@ const render=()=>{
   <div class="lb-step">${T("บท","Lesson")} ${S.les} · ${S.step+1}/${nSt} · ${T(L().st[S.step][0],L().st[S.step][1])}</div>`;
  $('steps').innerHTML=L().st.map((s,i)=>`<button data-step="${i}" class="${i===S.step?'on':S.done.has(i)?'done':''}">${i+1}. ${S.en?s[1]:s[0]}</button>`).join('');
  $('main').innerHTML=`<section class="card">${L().v[S.step]()}</section>`;
- if(S.step===L().st.length-1){S.completedLessons.add(S.les);if(!S.confetti){S.confetti=true;setTimeout(confetti,150)}}
+ if(S.step===L().st.length-1){S.completedLessons.add(S.les);RV()&&RV().addLesson(S.les);saveProgress();if(!S.confetti){S.confetti=true;setTimeout(confetti,150)}}
  $('back').disabled=S.step===0;$('back').setAttribute('aria-label',T('ย้อน','Back'));
  const last=S.step===L().st.length-1,bldOpen=L().st[S.step][1]==='Build it'&&S.bld&&S.bld.i<S.bld.items.length;
  $('next').textContent=last?T('เสร็จสิ้น','Finish'):bldOpen?T('ข้าม','Skip'):T('ต่อไป','Continue');
@@ -219,6 +227,7 @@ document.addEventListener('click',e=>{
 
  if(b.id==='go-home'){if(S.step>0&&S.step<L().st.length-1)return openLeave();S.view='study';render();window.scrollTo({top:0});return}
  if(b.id==='leave-stay')return closeLeave();
+ if(RV()&&RV().click(b,App))return;
  if(b.id==='leave-go'){closeLeave();S.view='study';render();window.scrollTo({top:0});return}
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
  if(b.dataset.cunit!==undefined){const o=convOpen(),i=+b.dataset.cunit;o.has(i)?o.delete(i):o.add(i);return render()}
