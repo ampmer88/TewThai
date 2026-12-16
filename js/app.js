@@ -58,14 +58,13 @@ Object.keys(window.TEWTHAI_LESSONS||{}).forEach(key=>{
 const lessonKeys=Object.keys(LES).map(Number).sort((a,b)=>a-b);
 const L=()=>LES[S.les];
 
-const settingsHTML=()=>`<div class="bar settings-grp" role="group" aria-label="settings">
- <button class="tog" id="tg-m" aria-pressed="${S.male}">ครับ · male</button>
- <button class="tog" id="tg-f" aria-pressed="${!S.male}">ค่ะ · female</button>
- <button class="tog" id="tg-slow" aria-pressed="${S.slow}">${S.en?'Slow voice':'เสียงพูดช้า'}</button>
- <button class="tog" id="tg-ro" aria-pressed="${S.ro}">Karaoke</button>
- <button class="tog" id="tg-lang" aria-pressed="${S.en}">${S.en?'Explain: English':'อธิบาย: ไทย'}</button>
- <button class="tog" id="tg-sfx" aria-pressed="${S.sfx}">${S.en?'Sound effects':'เสียงเอฟเฟกต์'}</button>
-</div>`;
+const settingsHTML=()=>{const seg=(on,id,lab)=>`<button class="sg" id="${id}" aria-pressed="${on}">${lab}</button>`,
+ sw=(id,on,lab)=>`<div class="srow"><span>${lab}</span><button class="sw" id="${id}" role="switch" aria-checked="${on}" aria-pressed="${on}" aria-label="${lab}"><i></i></button></div>`;
+ return `<div class="settings" role="group" aria-label="settings"><div class="st-h">${T('ตั้งค่า','Settings')}</div>
+ <div class="srow"><span>${T('ฉันพูดเป็น','I speak as')}</span><div class="seg">${seg(S.male,'tg-m',T('ผู้ชาย · ครับ','Male · ครับ'))}${seg(!S.male,'tg-f',T('ผู้หญิง · ค่ะ','Female · ค่ะ'))}</div></div>
+ <div class="srow"><span>${T('คำอธิบายเป็น','Explanations in')}</span><div class="seg"><button class="sg" id="tg-lang" aria-pressed="${!S.en}">ไทย</button><button class="sg" id="tg-lang2" aria-pressed="${S.en}">English</button></div></div>
+ ${sw('tg-slow',S.slow,T('เสียงพูดช้า','Slow voice'))}${sw('tg-ro',S.ro,T('คำอ่านแบบคาราโอเกะ','Karaoke (romanization)'))}${sw('tg-sfx',S.sfx,T('เสียงเอฟเฟกต์','Sound effects'))}
+</div>`};
 
 // Feedback: chime / soft buzz, floating +XP, confetti. Sounds are synthesised (no files), off via Me → Sound effects.
 let actx=null;
@@ -86,9 +85,9 @@ const endHTML=o=>{if(!S.tEnd)S.tEnd=Date.now();const xp=S.xp-S.xp0,acc=S.ans.n?M
  const i=lessonKeys.indexOf(S.les),nx=lessonKeys[i+1];
  return `<div class="endscr"><div class="end-badge" aria-hidden="true">🎉</div>
   <h2>${T(o.titleTh,o.titleEn)}</h2>
-  <div class="end-stats"><div class="es es-xp"><div class="es-h">${T('XP ที่ได้','XP earned')}</div><div class="es-v">⭐ ${xp}</div></div>
-   <div class="es es-acc"><div class="es-h">${T('ความแม่นยำ','Accuracy')}</div><div class="es-v">🎯 ${acc}</div></div>
-   <div class="es es-time"><div class="es-h">${T('เวลา','Time')}</div><div class="es-v">⏱ ${fmtTime(S.tEnd-S.t0)}</div></div></div>
+  <div class="end-stats"><div class="es es-xp"><div class="es-h">${T('XP ที่ได้','XP earned')}</div><div class="es-v">+${xp}</div></div>
+   <div class="es es-acc"><div class="es-h">${T('ความแม่นยำ','Accuracy')}</div><div class="es-v">${acc}</div></div>
+   <div class="es es-time"><div class="es-h">${T('เวลา','Time')}</div><div class="es-v">${fmtTime(S.tEnd-S.t0)}</div></div></div>
   ${o.extra||''}
   <p class="lead">${T(o.nextTh,o.nextEn)}</p>
   <div class="end-acts">${nx!==undefined?`<button class="btn end-next" data-open-lesson="${nx}">${T('บทต่อไป','Next lesson')}: ${T(LES[nx].t[0].replace(/^บท ?\d+ ?/,''),LES[nx].t[1].replace(/^Lesson \d+:? ?/,''))} →</button>`:''}
@@ -106,7 +105,7 @@ const GLYPH={
  chat:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.4A.5.5 0 0 1 6 19v-3h.5A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>',
  bolt:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.2a.6.6 0 0 0 .47.98H11l-1.5 7.3a.3.3 0 0 0 .54.24L18.6 11a.6.6 0 0 0-.47-.98H12.6l1.42-7.2a.3.3 0 0 0-.53-.32z" fill="currentColor"/></svg>',
  sound:'<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
-const PATH_W=320,TILE=80,ROW=150,COLS=[160,262,160,58];
+const PATH_W=320,TILE=80,ROW=108,COLS=[160,236,160,84];
 const ringSVG=(pct,color)=>{const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/>${pct?`<circle cx="32" cy="32" r="${r}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 32 32)"/>`:""}</svg>`};
 const linkPath=(a,b)=>{const h=TILE/2,rr=18;
  if(a.x===b.x)return `M ${a.x} ${a.y+h} V ${b.y-h}`;
@@ -114,40 +113,39 @@ const linkPath=(a,b)=>{const h=TILE/2,rr=18;
  return `M ${a.x+d*h} ${a.y} H ${b.x-d*rr} Q ${b.x} ${a.y} ${b.x} ${a.y+rr} V ${b.y-h}`};
 const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
  const dn=ks.filter(k=>S.completedLessons.has(k)).length,pct=ks.length?Math.round(dn/ks.length*100):0;
- const pts=ks.map((k,i)=>({k,x:COLS[i%COLS.length],y:i*ROW+60}));
- const H=pts.length?pts[pts.length-1].y+TILE/2+50:0;
+ const pi=ks.indexOf(S.pop),pts=ks.map((k,i)=>({k,x:COLS[i%COLS.length],y:i*ROW+(ks[0]===nk?84:50)+(pi>=0&&i>pi?(ks.indexOf(nk)>pi?240:200):0)}));
+ const H=pts.length?pts[pts.length-1].y+TILE/2+30+(pi>=0&&pi===ks.length-1?210:0):0;
  const links=pts.slice(1).map((p,i)=>{const done=S.completedLessons.has(pts[i].k);return `<path d="${linkPath(pts[i],p)}" fill="none" stroke="${done?u.color:'var(--line)'}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" ${done?'opacity=".55"':''}/>`}).join('');
  const tiles=pts.map(p=>{const done=S.completedLessons.has(p.k),isNext=p.k===nk,l=LES[p.k];
   const cls=done?'done':isNext?'next':'todo';
   const last=p===pts[pts.length-1];
   const icon=done?GLYPH.check:isNext?GLYPH.play:p.k===0?GLYPH.sound:last?GLYPH.bolt:GLYPH.chat;
   const name=T(l.t[0].replace(/^บท ?\d+ ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
-  return `<button class="mtile ${cls}" style="left:${p.x}px;top:${p.y}px" data-open-lesson="${p.k}" aria-label="${T('บท','Lesson')} ${p.k}: ${name}${done?' ✓':''}">${icon}<span class="mlbl">${p.k}. ${name}</span></button>`}).join('');
+  const pop=S.pop===p.k?`<div class="mpop" style="top:${p.y+TILE/2+18}px;left:${Math.min(Math.max(p.x-130,0),PATH_W-260)}px"><i style="left:${p.x-Math.min(Math.max(p.x-130,0),PATH_W-260)}px"></i><div class="mp-n">${T('บท','Lesson')} ${p.k}${done?' · '+T('เรียนจบแล้ว','done'):''}</div><div class="mp-t">${name}</div><div class="mp-s">${T(l.s[0],l.s[1])}</div><button class="btn mp-go" data-open-lesson="${p.k}">${done?T('เรียนอีกครั้ง','Practise again'):T('เริ่มเรียน','Start')}</button></div>`:'';
+  return `${isNext?`<div class="mstart" style="left:${p.x}px;top:${p.y-TILE/2-44}px">${T('เริ่ม','START')}</div>`:''}<button class="mtile ${cls}" style="left:${p.x}px;top:${p.y}px" data-pop="${p.k}" aria-expanded="${S.pop===p.k}" aria-label="${T('บท','Lesson')} ${p.k}: ${name}${done?' ✓':''}">${icon}</button>${pop}`}).join('');
  return `<div class="munit" style="--uc:${u.color}">
-  <div class="mbanner"><div class="mb-t"><div class="mb-n">${T('ยูนิต','Unit')} ${ui+1}</div><div class="mb-h">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</div></div>
-   <div class="mb-r">${ringSVG(pct,u.color)}<span>${pct===100?GLYPH.checkSm:pct+'%'}</span></div></div>
-  <div class="mpath" style="height:${H}px"><svg class="mlinks" width="${PATH_W}" height="${H}" viewBox="0 0 ${PATH_W} ${H}" aria-hidden="true">${links}</svg>${tiles}</div>
+  <div class="mbanner"><div class="mb-t"><div class="mb-n">${T('ยูนิต','Unit')} ${ui+1} · ${T('บท','Lessons')} ${ks[0]}–${ks[ks.length-1]}</div><div class="mb-h">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</div></div>
+   <div class="mb-r" style="--p:${pct}%"><span>${pct}%</span></div></div>
+  <div class="mpath" style="height:${H}px">${tiles}</div>
  </div>`};
 const pathHTML=()=>{const nk=nextLessonKey();return UNITS.map((u,ui)=>unitPathHTML(u,ui,nk)).join('')};
 
 const homeTabHTML=()=>`<section class="home mhome">
- <div class="mchips"><div class="mchip">⭐ <b>${S.xp}</b> <span>XP</span></div><div class="mchip">📘 <b>${S.completedLessons.size}/${lessonKeys.length}</b> <span>${T('บทเรียนจบ','lessons')}</span></div></div>
+ <div class="hbar"><div class="hlogo">TewThai</div><div class="hpills"><span class="pill p-xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>${S.xp} XP</span><span class="pill p-ls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>${S.completedLessons.size}/${lessonKeys.length}</span></div></div>
  ${RV()?RV().homeHTML(App):''}
- <button class="mcourse" data-tab="study"><span class="mc-i" aria-hidden="true">☰</span><span>${T('เรียนพูดไทย · นักท่องเที่ยวและคนต่างชาติ','Speaking Thai · tourists & expats')}</span></button>
  <div class="mfield">${pathHTML()}</div>
  ${nextLessonKey()===undefined?`<p class="lead" style="text-align:center">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`:''}
 </section>`;
 
 const convOpen=()=>{if(!S.cOpenU){const nk=nextLessonKey();const i=UNITS.findIndex(u=>u.keys.includes(nk));S.cOpenU=new Set([i<0?0:i])}return S.cOpenU};
-const conversationsHTML=()=>{const nk=nextLessonKey(),op=convOpen(),allOpen=UNITS.every((u,i)=>op.has(i));
- return `<p class="lead">${T('เลือกบทที่จะเรียนได้เลย ไม่ต้องเรียงลำดับ แตะชื่อยูนิตเพื่อเปิด/ปิด','Pick any lesson — no fixed order. Tap a unit to open or close it.')}</p>
- <div class="vtools"><button class="vall" data-call="${allOpen?'close':'open'}">${allOpen?T('ปิดทั้งหมด','Collapse all'):T('เปิดทั้งหมด','Expand all')}</button></div>
- ${UNITS.map((u,ui)=>{const ks=u.keys.filter(k=>LES[k]),dn=ks.filter(k=>S.completedLessons.has(k)).length,open=op.has(ui),hasNext=ks.includes(nk);
-  return `<div class="vunit" style="--uc:${u.color}">
-   <button class="vu-h" data-cunit="${ui}" aria-expanded="${open}"><span class="vu-t">${T(u.title[0],u.title[1])}</span><span class="vu-n">${hasNext&&!open?'<span class="badge badge-next" style="position:static;margin-right:6px">'+T('ต่อไป','Next')+'</span>':''}${dn}/${ks.length} ${T('เรียนจบ','done')}</span><span class="chev">${open?'▾':'▸'}</span></button>
-   ${open?`<div class="lesson-grid cgrid">${ks.map(k=>{const l=LES[k],done=S.completedLessons.has(k),isNext=k===nk;
-   const badge=done?`<div class="badge badge-done">✓ ${T('เรียนจบ','Done')}</div>`:isNext?`<div class="badge badge-next">${T('ต่อไป','Next')}</div>`:'';
-   return `<button class="lesson-card ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><div class="lnum">${LESSON_ICON[k]||''} ${T('บท','Lesson')} ${k}</div><div class="ltitle">${T(l.t[0],l.t[1])}</div><div class="lsub">${T(l.s[0],l.s[1])}</div>${badge}</button>`}).join('')}</div>`:''}
+const conversationsHTML=()=>{const nk=nextLessonKey(),op=convOpen();
+ const chev='<svg class="cu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+ return `<p class="lead">${T('เลือกบทไหนก่อนก็ได้ ไม่ต้องเรียงลำดับ','Pick any lesson — no fixed order.')}</p>
+ ${UNITS.map((u,ui)=>{const ks=u.keys.filter(k=>LES[k]),dn=ks.filter(k=>S.completedLessons.has(k)).length,open=op.has(ui),pct=ks.length?Math.round(dn/ks.length*100):0;
+  return `<div class="cunit ${open?'open':''}" style="--uc:${u.color}">
+   <button class="cu-h" data-cunit="${ui}" aria-expanded="${open}"><span class="cu-t"><span class="cu-n">${T('ยูนิต','Unit')} ${ui+1} · ${dn}/${ks.length} ${T('เรียนจบ','done')}</span><span class="cu-h2">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</span></span>${open?`<span class="mb-r" style="--p:${pct}%"><span>${pct}%</span></span>`:chev}</button>
+   ${open?`<div class="cu-list">${ks.map(k=>{const l=LES[k],done=S.completedLessons.has(k),isNext=k===nk,name=T(l.t[0].replace(/^บท ?\d+ ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
+    return `<button class="cl ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><span class="cl-i">${done?'✓':k}</span><span class="cl-t">${done?k+' · ':''}${name}<span class="cl-s">${T(l.s[0],l.s[1])}</span></span>${isNext?`<span class="cl-go">${T('เรียนต่อ','Continue')}</span>`:''}</button>`}).join('')}</div>`:''}
   </div>`}).join('')}`};
 
 // Vocabulary: search box + unit chips + one flat list per lesson (no nested accordions).
@@ -170,7 +168,7 @@ const vocabHTML=()=>{const ui=vUnit();
  <div id="vlist">${vocabList()}</div>`};
 
 const studyTabHTML=()=>`<section class="card home">
- <h2>${T('บทเรียนทั้งหมด','All lessons')}</h2>
+ <h1 class="ptitle">${T('เรียน','Study')}</h1>
  <div class="subtabs" role="group" aria-label="study sections">
   <button class="subtab" data-sub="conversations" aria-pressed="${S.studySub==='conversations'}">${T('บทสนทนา','Talk')}</button>
   <button class="subtab" data-sub="vocabulary" aria-pressed="${S.studySub==='vocabulary'}">${T('คำศัพท์','Words')}</button>
@@ -181,19 +179,17 @@ const studyTabHTML=()=>`<section class="card home">
 </section>`;
 
 const meTabHTML=()=>{const due=RV()?RV().dueCount():0,pct=Math.round(S.completedLessons.size/lessonKeys.length*100);return `<section class="card home">
- <div class="profile-hd"><div class="avatar">${S.male?'🙂':'😊'}</div><div><h2 style="margin:0">${T('โปรไฟล์ของคุณ','Your profile')}</h2><p class="lead" style="margin:2px 0 0">${T('TewThai learner','TewThai learner')}</p></div></div>
  <div class="me-blocks">
   <div class="me-b b1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></div><div class="v">${S.completedLessons.size}/${lessonKeys.length}</div><div class="l">${T('บทเรียนจบ','Lessons done')}</div></div>
   <div class="me-b b2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="v">${S.xp}</div><div class="l">XP</div></div>
   <div class="me-b b3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.3M4 4v4h4"/></svg></div><div class="v">${due}</div><div class="l">${T('รอทบทวน','To review')}</div></div>
  </div>
  ${RV()?`<button class="me-rv" id="rv-open"><span class="rg" style="background:conic-gradient(var(--gold) 0 ${pct}%,rgba(255,255,255,.18) ${pct}% 100%)"><b>${pct}%</b></span><span><span class="t">${T('ความคืบหน้าทั้งคอร์ส','Course progress')}</span><br><span class="s">${due?T(`วันนี้ต้องทวน ${due} ประโยค`,`${due} phrase${due===1?'':'s'} to review today`):T('ไม่มีอะไรต้องทวนตอนนี้','Nothing to review right now')}</span></span></button>`:''}
- <h3 style="margin-top:18px">${T('ตั้งค่า','Settings')}</h3>
  ${settingsHTML()}
 </section>`};
 
 const render=()=>{saveProgress();
- document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'');
+ document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'')+' v-'+S.view;
  const inLesson=S.view==='lesson';
  $('tabbar').classList.toggle('hide',inLesson||S.view==='review');
  $('steps').classList.toggle('show',inLesson);
@@ -205,7 +201,7 @@ const render=()=>{saveProgress();
   if(S.view==='home'){$('ttl').textContent='TewThai';$('sub').textContent=T('เรียนพูดไทยสำหรับนักท่องเที่ยวและคนต่างชาติ','Learn Thai — for tourists & expats');$('main').innerHTML=homeTabHTML();}
   else if(S.view==='study'){$('ttl').textContent='TewThai';$('sub').textContent=T('บทเรียนทั้งหมด','All lessons');$('main').innerHTML=studyTabHTML();if(S.studySub==='write'&&window.TEWTHAI_WRITE)window.TEWTHAI_WRITE.mount(App);}
   else if(S.view==='review'&&RV()){$('ttl').textContent=T('ทบทวนวันนี้','Today\'s review');$('sub').textContent=T('ทวนประโยคที่เรียนแล้ว ก่อนจะลืม','Go over phrases you have learned, just before you forget them');$('main').innerHTML=RV().html(App);}
-  else {$('ttl').textContent='TewThai';$('sub').textContent=T('โปรไฟล์และตั้งค่า','Profile & settings');$('main').innerHTML=meTabHTML();}
+  else {$('ttl').textContent=T('โปรไฟล์ของคุณ','Your profile');$('sub').textContent=T('ผู้เรียน TewThai · สายพูด','TewThai learner · Speaking');$('main').innerHTML=meTabHTML();}
   return;
  }
  $('ttl').textContent=T(L().t[0],L().t[1]);$('sub').textContent=T(L().s[0],L().s[1]);
@@ -213,8 +209,8 @@ const render=()=>{saveProgress();
  const nSt=L().st.length,pct=Math.round(S.step/(nSt-1)*100);
  $('lbar').innerHTML=`<div class="in"><button class="lb-x" id="go-home" aria-label="${T('ออกจากบทเรียน','Leave lesson')}">✕</button>
   <div class="lb-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${nSt}" aria-valuenow="${S.step+1}"><span style="width:${Math.max(pct,4)}%"></span></div>
-  <div class="lb-xp">⭐ ${S.xp}</div></div>
-  <div class="lb-step">${T("บท","Lesson")} ${S.les} · ${S.step+1}/${nSt} · ${T(L().st[S.step][0],L().st[S.step][1])}</div>`;
+  <div class="lb-xp">${S.step+1}/${nSt}</div></div>
+  <div class="lb-step">${T("บท","Lesson")} ${S.les} · ${T(L().st[S.step][0],L().st[S.step][1])}</div>`;
  $('steps').innerHTML=L().st.map((s,i)=>`<button data-step="${i}" class="${i===S.step?'on':S.done.has(i)?'done':''}">${i+1}. ${S.en?s[1]:s[0]}</button>`).join('');
  $('main').innerHTML=`<section class="card">${L().v[S.step]()}</section>`;
  if(S.step===L().st.length-1){S.completedLessons.add(S.les);RV()&&RV().addLesson(S.les);saveProgress();if(!S.confetti){S.confetti=true;setTimeout(confetti,150)}}
@@ -251,7 +247,8 @@ document.addEventListener('click',e=>{
  if(S.view==='study'&&S.studySub==='write'&&window.TEWTHAI_WRITE&&window.TEWTHAI_WRITE.click(b,App))return;
  if(S.view==='study'&&S.studySub==='read'&&window.TEWTHAI_READ&&window.TEWTHAI_READ.click(b,App))return;
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
- if(b.dataset.openLesson!==undefined){S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
+ if(b.dataset.pop!==undefined){const k=+b.dataset.pop;S.pop=S.pop===k?undefined:k;render();return}
+ if(b.dataset.openLesson!==undefined){S.pop=undefined;S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
   if(ans===null||ans===undefined){fb.className='fb bad';fb.textContent=T('กดฟังก่อน','Tap Play first');return}
@@ -268,7 +265,7 @@ document.addEventListener('click',e=>{
  if(b.id==='tg-m'){S.male=true;window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(true);return render()} if(b.id==='tg-f'){S.male=false;window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(false);return render()}
  if(b.id==='tg-slow'){S.slow=!S.slow;try{localStorage.setItem('tewthai-slow',S.slow?'1':'0')}catch(e){}if(window.TEWTHAI_CLIPS)window.TEWTHAI_CLIPS.rate=VOICE_RATE();return render()} if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-sfx'){S.sfx=!S.sfx;return render()}
  if(b.dataset.dkdir||b.dataset.dkall!==undefined){const w=b.closest('.deckwrap');if(!w)return;const st=S.dk[w.dataset.dk];if(!st)return;
-  if(b.dataset.dkdir)st.i=Math.max(0,st.i+ +b.dataset.dkdir);else st.all=!st.all;render();return} if(b.id==='tg-lang'){S.en=!S.en;return render()}
+  if(b.dataset.dkdir)st.i=Math.max(0,st.i+ +b.dataset.dkdir);else st.all=!st.all;render();return} if(b.id==='tg-lang'||b.id==='tg-lang2'){S.en=b.id==='tg-lang2';return render()}
  if(b.dataset.say)return say(b.dataset.say,b);
  if(b.id==='playreal'){const C=data().casual||[];(async()=>{for(const c of C){await say(c.v);await say(fill(c.m));}})();return}
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}

@@ -49,7 +49,7 @@ window.TEWTHAI_PAIR_STATUS=function(App){const {T,S}=App;const p=S.pair,N=window
  const dots=Array.from({length:N},(_,i)=>`<span class="pd ${i<p.n?(p.res&&p.res[i]?'ok':'no'):i===p.n&&p.cur?'cur':''}"></span>`).join('');
  if(p.n>=N)return `<div class="pdots">${dots}</div><div class="pdone"><div class="score">${p.ok}/${N}</div><div>${p.ok===N?T('เยี่ยมมาก! แยกเสียงได้ครบทุกข้อ','Perfect! You heard every one right.'):p.ok>=3?T('ดีมาก ลองอีกรอบให้ได้เต็ม','Nice! Try again for a perfect score.'):T('ฟังอีกรอบนะ ค่อยๆ ฟังความต่าง','Have another go and listen for the difference.')}</div><button class="btn sec" id="pair-reset">${T('ฝึกอีกรอบ','Practise again')}</button></div>`;
  return `<div class="pdots">${dots}</div><div class="row"><button class="btn" id="pairplay">${p.cur?T('▶ ฟังอีกครั้ง','▶ Play again'):p.n?T(`▶ ข้อ ${p.n+1}/${N}`,`▶ Question ${p.n+1}/${N}`):T(`▶ เริ่ม (${N} ข้อ)`,`▶ Start (${N} questions)`)}</button><span>${T('ถูก','Correct')} ${p.ok}/${p.n}</span></div>`};
-window.TEWTHAI_PHRASE_LEAD=T=>T('ซ้าย: แบบตำรา ถูกต้องเต็มรูป · ขวา: แบบที่คนไทยพูดกันจริง ทั้งสองแบบสุภาพ กดฟังได้ทั้งสองฝั่ง','Left: the full textbook form. Right: how Thais really say it. Both are polite. Tap either side to hear it.');
+window.TEWTHAI_PHRASE_LEAD=T=>T('Textbook: แบบตำรา ถูกต้องเต็มรูป · Real talk: แบบที่คนไทยพูดกันจริง ทั้งสองแบบสุภาพ กดฟังได้ทั้งคู่','Textbook: the full, correct form. Real talk: how Thais really say it. Both are polite. Tap either one to hear it.');
 
 // "Build it": see an English sentence, tap karaoke (romanized Thai) word tiles into the right order.
 // Tiles come from the phrase's romanization split on spaces; "#" stays a tile and shows as kráp/kâ.

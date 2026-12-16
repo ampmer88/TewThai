@@ -549,3 +549,133 @@ body.inles .nav{border-top:2px solid var(--line)}
 .modal{border-radius:26px}
 .rd-res .ro{color:#ffd98a}.rd-v.on .ro,.rd-c.on .ro,.rd-w.on .ro{color:#ffe1dc}
 .rv-big{display:flex;justify-content:center}.rv-mode{display:flex;justify-content:center;gap:6px}
+/* ===== Redesign pass 2: closer to the mockups ===== */
+h1,h2,h3,.btn,.mb-h,.vu-t{font-weight:600}
+body{background:var(--bg)}
+/* Home & Study: no big red banner, the page starts on cream */
+body.v-home .top,body.v-study .top{display:none}
+body.v-home main>.card,body.v-study main>.card,body.v-me main>.card,body.inles main>.card{background:transparent;border:0;box-shadow:none;padding:4px 4px 8px;margin-top:0}
+body.v-home main,body.v-study main{padding-top:20px}
+.hbar{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px}
+.hlogo{font:600 24px Mitr,sans-serif;color:var(--redd)}
+.hpills{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font:600 15px Mitr,sans-serif}
+.pill svg{width:18px;height:18px}
+.p-xp{background:light-dark(#fff1c9,#3d3010);color:light-dark(#7a5200,#ffd77a)}.p-xp svg{color:#e09a00}
+.p-ls{background:var(--pink);color:var(--redd)}
+.rv-home{background:var(--card);min-height:68px;border-radius:24px;padding:12px 16px;gap:14px}
+.rv-hi{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--cream2);color:var(--brown)}
+:root[data-theme=dark] .rv-hi{color:var(--ink)}
+.rv-hi svg{width:22px;height:22px}
+.rv-home.due .rv-hi{background:var(--pink);color:var(--red)}
+.rv-ht b{font-family:Mitr,sans-serif;font-weight:600;font-size:17px}
+.mfield{margin-top:18px;padding:0}
+.munit{margin-bottom:26px}
+.mbanner{margin:0 0 26px;border-radius:26px;padding:16px 16px 16px 20px}
+.mb-n{text-transform:none;letter-spacing:0;font-weight:400;font-size:13px}
+.mb-h{font-size:21px}
+.mb-r{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--gold) 0 var(--p),rgba(255,255,255,.25) var(--p) 100%)}
+.mb-r span{width:40px;height:40px;border-radius:50%;background:var(--uc);display:grid;place-items:center;font:600 13px Mitr,sans-serif;color:#fff}
+.mtile{width:80px;height:72px}
+.mtile .gl{width:30px;height:30px}
+.mtile.next{width:96px;height:86px}
+.mtile.next .gl{width:36px;height:36px}
+.mtile.todo{color:light-dark(#8a7560,#7a6a5c)}
+.mtile.todo .gl{filter:none;opacity:.8}
+.mstart{position:absolute;transform:translateX(-50%);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px 12px;font:600 14px Mitr,sans-serif;color:var(--redd);white-space:nowrap;z-index:2;animation:bob 1.6s ease-in-out infinite}
+.mstart::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-4px}}
+.mpop{position:absolute;width:260px;z-index:3;background:var(--uc);color:#fff;border-radius:22px;padding:14px 16px 16px;box-shadow:0 6px 0 color-mix(in srgb,var(--uc) 65%,#000);animation:rvin .18s ease-out}
+.mpop i{position:absolute;top:-8px;width:16px;height:16px;background:var(--uc);transform:translateX(-50%) rotate(45deg)}
+.mp-n{font-size:13px;opacity:.9}.mp-t{font:600 19px/1.25 Mitr,sans-serif;margin:2px 0}.mp-s{font-size:13px;opacity:.85;margin-bottom:12px}
+.mp-go{width:100%;background:var(--card);color:var(--uc);box-shadow:0 5px 0 color-mix(in srgb,var(--uc) 40%,#000)}
+@media (prefers-reduced-motion:reduce){.mstart,.mpop{animation:none}}
+/* bottom bar: icons only, big pill on the current tab */
+.tabbar{height:auto;padding:10px max(16px,5vw) calc(10px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+.tab{flex:none;width:72px;min-height:52px;justify-content:center}
+.tab>span:not(.ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tab .ic{width:64px;height:48px;border-radius:16px;color:var(--brown)}
+:root[data-theme=dark] .tab .ic{color:var(--mute)}
+.tab[aria-pressed=true] .ic{color:var(--red3);border:2px solid #f0b3ad;box-shadow:none}
+:root[data-theme=dark] .tab[aria-pressed=true] .ic{color:#ff9c92;border-color:#7a2e28}
+/* Study page title */
+.ptitle{font-size:28px;margin:0 0 12px}
+.subtabs{margin:0 0 14px}
+/* Me: red header with the stats card overlapping it */
+body.v-me .top{padding-bottom:58px;border-radius:0 0 40px 40px}
+body.v-me .top svg,body.v-review .top svg{display:none}
+body.v-me .top h1{font-size:28px}
+body.v-me main{padding-top:0}
+body.v-me .me-blocks{background:var(--card);border-radius:30px;padding:18px 12px;margin:-44px 0 0;box-shadow:0 4px 0 var(--line);gap:6px}
+.me-b{background:none;padding:0}
+.me-b .ic{background:var(--cream2)}
+.me-b.b1 .ic{background:var(--pink)}.me-b.b2 .ic{background:light-dark(#fff1c9,#3d3010)}
+.me-rv{border-radius:30px;padding:18px 20px;margin-top:16px}
+body.v-me h3{font-size:20px;margin-top:22px!important}
+/* Review: brown page */
+body.v-review{background:light-dark(#6b3f2a,#2a1a12)}
+body.v-review .top{background:transparent;border-radius:0}
+body.v-review main>.card{background:var(--bg);border:0;border-radius:32px;box-shadow:0 8px 0 var(--brown3)}
+/* lesson: open layout like the mockup */
+body.inles .lbar{padding-top:16px}
+.lb-xp{font-family:Mitr,sans-serif;font-weight:600;color:var(--redd)}
+.lb-step{text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;padding-left:58px}
+body.inles main>.card>h2{font-size:28px}
+body.inles .nav{background:var(--bg);border-top:0}
+.nav #back{background:var(--card);box-shadow:0 5px 0 var(--line);margin-bottom:5px}
+.side{border-radius:24px;padding:14px;box-shadow:0 4px 0 var(--line)}
+.side.spk{border-color:color-mix(in srgb,var(--red) 25%,var(--line));box-shadow:0 4px 0 color-mix(in srgb,var(--red) 25%,var(--line))}
+.side .lbl{display:inline-block;background:var(--cream2);color:var(--brown);border-radius:999px;padding:3px 10px;font-weight:600;letter-spacing:0}
+.side.spk .lbl{background:var(--card);color:var(--redd)}
+.side .th{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;font-size:20px}
+.ro{font-weight:600}
+.msg{padding:12px 16px}
+.msg .th{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500}
+.opt{padding:18px;background:var(--card)}
+.opt .th{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500;font-size:26px}
+/* end of lesson: stat blocks like the mockup */
+.end-badge{width:150px;height:150px;margin:8px auto 14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 18px color-mix(in srgb,var(--pink) 50%,transparent);display:grid;place-items:center;font-size:64px}
+.endscr h2{color:var(--red);font-size:28px}
+.es{border:0;border-radius:22px;padding:4px 4px 10px}
+.es-xp{background:var(--red)}.es-acc{background:var(--brown)}.es-time{background:#c48f00}
+.es-h{background:none!important;text-transform:none;letter-spacing:0;font-size:12px}
+.es-v{background:var(--card);border-radius:16px;font:600 22px Mitr,sans-serif;padding:12px 2px}
+.es-xp .es-v{color:var(--redd)}.es-acc .es-v{color:light-dark(var(--brown),#e6c7b0)}.es-time .es-v{color:light-dark(#7a5200,#ffd77a)}
+/* Me: header sits under the overlapping stats card; settings as rows */
+body.v-me .top{padding-bottom:64px}
+body.v-me .top .bar:empty{display:none}
+body.v-me main{position:relative;z-index:1}
+.settings{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:6px 16px 4px;margin-top:16px}
+.st-h{font:600 17px Mitr,sans-serif;padding:10px 0 4px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:2px solid var(--cream2);font-size:15px}
+.seg{display:flex;background:var(--cream2);border-radius:999px;padding:3px;flex:none}
+.sg{min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--brown);padding:0 12px;font-weight:600;font-size:14px}
+:root[data-theme=dark] .sg{color:var(--ink)}
+.sg[aria-pressed=true]{background:var(--red);color:#fff}
+.sw{width:52px;height:30px;flex:none;border:0;border-radius:999px;background:var(--line);position:relative;padding:0}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:left .15s}
+.sw[aria-checked=true]{background:var(--red)}.sw[aria-checked=true] i{left:25px}
+.me-rv{margin-top:16px}
+/* Study → Talk: solid unit cards with lesson rows (mockup) */
+.cunit{background:var(--card);border:2px solid var(--line);border-radius:24px;margin:12px 0;box-shadow:0 4px 0 var(--line);overflow:hidden}
+.cunit.open{background:var(--uc);border-color:var(--uc);color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--uc) 65%,#000)}
+.cu-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:14px 16px 14px 18px;text-align:start;color:inherit}
+.cu-t{display:flex;flex-direction:column}
+.cu-n{font-size:12px;opacity:.85}
+.cu-h2{font:600 18px/1.2 Mitr,sans-serif}
+.cunit.open .cu-h2{font-size:20px}
+.cu-chev{width:20px;height:20px;flex:none;color:var(--mute)}
+.cu-list{display:flex;flex-direction:column;gap:8px;padding:0 12px 14px}
+.cl{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:0;border-radius:16px;padding:10px 12px;color:#fff;text-align:start;font-size:15px}
+.cl-i{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;font:600 14px Mitr,sans-serif}
+.cl.done .cl-i{background:#fff;color:var(--uc);border:0}
+.cl-t{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.cl-s{font-size:12px;opacity:.8}
+.cl.next{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--gold);font-weight:600}
+.cl.next .cl-i{background:var(--gold);border:0;color:#5a3a00}
+.cl.next .cl-s{font-weight:400;color:var(--mute);opacity:1}
+.cl-go{font-size:13px;color:var(--redd);font-weight:600}
+.cunit .mb-r span{background:var(--uc)}
+@media(max-width:520px){.cmp-row{grid-template-columns:minmax(0,1fr);gap:12px}.side .th{font-size:22px}}
+.side .play{width:46px;height:46px}
+.cmp-en{font:600 17px Mitr,sans-serif}
