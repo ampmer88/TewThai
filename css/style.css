@@ -679,3 +679,115 @@ body.v-me main{position:relative;z-index:1}
 @media(max-width:520px){.cmp-row{grid-template-columns:minmax(0,1fr);gap:12px}.side .th{font-size:22px}}
 .side .play{width:46px;height:46px}
 .cmp-en{font:600 17px Mitr,sans-serif}
+/* ===== Pass 3: lesson steps like the mockups ===== */
+/* Sounds: big brown play button, two raised choices side by side */
+.pstage{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 0 8px}
+.pbig{width:132px;height:124px;border:0;border-radius:50%;background:var(--brown);color:#fbf3e6;box-shadow:0 9px 0 var(--brown3),0 0 0 12px var(--cream2);display:grid;place-items:center;transition:transform .1s}
+.pbig svg{width:52px;height:52px}
+.pbig:active{transform:translateY(5px);box-shadow:0 4px 0 var(--brown3),0 0 0 12px var(--cream2)}
+.pbig.on{background:var(--red);box-shadow:0 9px 0 var(--red3),0 0 0 12px var(--pink)}
+.pbig.pulse{animation:ppulse 1.8s ease-in-out infinite}
+@keyframes ppulse{0%,100%{box-shadow:0 9px 0 var(--brown3),0 0 0 12px var(--cream2)}50%{box-shadow:0 9px 0 var(--brown3),0 0 0 20px var(--cream2)}}
+@media (prefers-reduced-motion:reduce){.pbig.pulse{animation:none}}
+.plab{font-size:14px;font-weight:600;color:var(--mute);margin-top:10px}
+.pdots{margin:6px 0 4px}
+.pd{width:12px;height:12px}
+.big.popts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px;margin-top:22px}
+.popts .opt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 8px 16px;border-radius:24px;box-shadow:0 6px 0 var(--line)}
+.popts .opt .th{font-size:40px;line-height:1.2;font-weight:600}
+.popts .opt .ro{font-size:16px}
+.popts .opt .en{font-size:13px;line-height:1.35}
+.popts .opt.ok{background:light-dark(#e8f1e1,#1f3320);box-shadow:0 6px 0 #4f8a3a}
+.popts .opt.no{background:var(--pink);box-shadow:0 6px 0 var(--red)}
+.pdone{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px;margin-top:16px;box-shadow:0 4px 0 var(--line)}
+/* lesson headings and lead */
+body.inles main>.card>h2{margin-top:6px}
+body.inles .lead{font-size:15px}
+/* Build it: brown prompt, red picked tiles, dashed answer line */
+.bld-top{display:none}
+.bld-q{background:var(--brown);color:#fbf3e6;border:0;border-radius:22px;padding:14px 16px}
+.bld-q .play{background:var(--red)}
+.bld-en{font-size:18px;font-weight:500}
+.bld-ans{min-height:110px;border-top:0;border-bottom:3px dashed light-dark(#d9c6ac,#4a3a30);align-content:flex-start}
+.bld-ans .tile{background:var(--red);color:#fff;border:0;box-shadow:0 4px 0 var(--red3);font-weight:600}
+.tile{font-weight:600;border-radius:14px}
+.tile.ro-t{color:var(--ink)}
+.bld-ans .tile.ro-t{color:#fff}
+.tile.ghost{background:var(--line)}
+.bld-fb{border-radius:20px;padding:14px 16px}
+/* Role-play: bigger bubble, choices as raised cards */
+.msg{border-radius:24px 24px 24px 6px;padding:14px 16px}
+.chat .msg .th{font-size:22px}
+.msg .ro{font-weight:600}
+body.inles .big:not(.popts){grid-template-columns:minmax(0,1fr)}
+body.inles .big:not(.popts) .opt .th{font-size:20px}
+body.inles .big:not(.popts) .opt{padding:14px 16px;min-height:0}
+/* Speak: one card per phrase */
+.ph{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 0 var(--line);border-top:2px solid var(--line)}
+.ph:first-of-type{border-top:2px solid var(--line)}
+.ph .th{font-family:Mitr,"Noto Sans Thai",sans-serif;font-weight:500}
+.mic{border-radius:999px}
+/* Lesson 0 tables and lists: rounder */
+.cs{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 0 0 2px var(--line)}
+.cs th{background:var(--cream2);color:var(--brown)}
+.puff,.pg{border-radius:20px}
+.tone,.sp{border-top:2px solid var(--line)}
+.real{border-inline-start:0;background:light-dark(#fff1c9,#3d3010);border-radius:20px;padding:12px 16px}
+.cnote{border-radius:14px}
+/* Read: underline tabs, brown blend card, consonant/vowel rows */
+.rd-tabs{display:flex;gap:20px;margin:2px 2px 14px}
+.rd-tab{background:none;border:0;padding:4px 0;font-weight:600;font-size:15px;color:light-dark(#8a7560,#a8968a);border-bottom:3px solid transparent;border-radius:0}
+.rd-tab[aria-pressed=true]{color:var(--redd);border-bottom-color:var(--red)}
+.rd-hero{position:relative;overflow:hidden;background:var(--brown);color:#fbf3e6;border-radius:30px;padding:18px 16px 20px;text-align:center;box-shadow:0 6px 0 var(--brown3)}
+.rd-hero::before{content:"";position:absolute;left:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:#7a4a33}
+.rd-hero>*{position:relative}
+.rd-eq{display:flex;justify-content:center;align-items:center;gap:10px;font:500 26px "Noto Sans Thai Looped",Mitr,sans-serif}
+.rd-eq span{background:rgba(255,255,255,.14);border-radius:14px;padding:0 14px}
+.rd-eq em{font-style:normal;opacity:.7}
+.rd-word{display:inline-block;margin-top:10px;border:4px solid transparent;border-radius:24px;padding:0 26px;font:500 64px/1.3 "Noto Sans Thai Looped","Noto Sans Thai",sans-serif}
+.rd-word.isword{border-color:#8fd07a}
+.rd-wro{font-size:20px;font-weight:600;color:#ffd98a;font-family:"Noto Sans",sans-serif}
+.rd-wen{font-size:14px;opacity:.9}
+.rd-hero .rd-spell{margin:10px 0 0;font-size:18px;color:#fbf3e6}
+.rd-hero .rd-spell .ro{color:#ffd98a;font-size:12px}
+.rd-hero .rd-spell em{color:rgba(255,255,255,.5)}
+.rd-acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.rd-hear.play{width:auto;height:auto;min-height:44px;border-radius:999px;padding:0 18px;font-weight:600;font-size:14px;display:inline-flex;box-shadow:0 4px 0 var(--red3)}
+.rd-sp{min-height:44px;border:2px solid rgba(255,255,255,.5);border-radius:999px;background:transparent;color:#fbf3e6;padding:0 16px;font-weight:600;font-size:14px}
+.rd-lab{margin:18px 2px 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.rd-cons,.rd-vowels{justify-content:flex-start;gap:8px;margin:0}
+.rd-c,.rd-v{min-width:54px;height:54px;border-radius:16px;font-size:24px;box-shadow:0 4px 0 var(--line)}
+.rd-c.on,.rd-v.on{box-shadow:0 5px 0 var(--red3)}
+.rd-c.word:not(.on){border-color:#8fd07a;box-shadow:0 4px 0 #8fd07a}
+.rd-note{margin-top:14px}
+body.v-study .wcard{background:var(--card);border:2px solid var(--line);border-radius:28px;box-shadow:0 4px 0 var(--line);margin-top:12px}
+.rd-q{font-size:72px}
+.rd-o{border-radius:20px}
+/* Write: segmented Trace/Write, round canvas, chunky buttons */
+.whd .wbig{font-size:40px}
+.wname .ro{font-weight:600}
+.wmodes:not(.w3){display:flex;width:220px;background:var(--cream2);border-radius:999px;padding:4px;gap:4px;margin:14px 0}
+.wmodes:not(.w3) .wmode{flex:1;min-height:36px;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--brown);font-weight:600;padding:0}
+.wmodes:not(.w3) .wmode[aria-pressed=true]{background:var(--brown);color:#fbf3e6}
+#wcv{border-radius:30px;max-width:none;box-shadow:0 4px 0 var(--line)}
+.wbtns .btn{min-height:52px;font-size:15px;padding:0 8px}
+.wl{width:46px;height:46px;border-radius:14px}
+.wl.on{box-shadow:0 4px 0 var(--red3)}
+.rd-o{justify-content:center}.rd-o .ro{font-size:22px}
+body.v-study .wcard:has(#wcv){background:none;border:0;box-shadow:none;padding:4px 0 0}
+.whd{flex-direction:row-reverse;justify-content:flex-end;gap:14px}
+.vchip[aria-pressed=true]:not([style*="--uc"]){background:var(--brown);border-color:var(--brown)}
+.wmean{color:var(--mute)}
+/* Lesson 0: each tone / sound row is its own card */
+.tones,.spec{gap:12px}
+.tone,.sp{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 14px;box-shadow:0 4px 0 var(--line)}
+.tone>svg{width:52px}
+.tone b,.sp b{font-family:Mitr,sans-serif;font-weight:600}
+.big1{font-family:Mitr,sans-serif;font-weight:600;color:var(--red)}
+.wd{background:var(--cream2);border-radius:999px;padding:3px 12px 3px 3px}
+.tone .wd,.sp .wd{background:var(--bg)}
+.puff{background:var(--card);box-shadow:0 4px 0 var(--line)}
+.puff.air{border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+.pg{box-shadow:0 4px 0 var(--line);border-bottom-width:2px}
+.pg.air{border-color:color-mix(in srgb,var(--red) 40%,var(--line));box-shadow:0 4px 0 color-mix(in srgb,var(--red) 40%,var(--line))}
+.wd,.tone .wd,.sp .wd{background:none;padding:0;border-radius:0}

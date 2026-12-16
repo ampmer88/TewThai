@@ -48,7 +48,8 @@ window.TEWTHAI_PAIR_N=5;
 window.TEWTHAI_PAIR_STATUS=function(App){const {T,S}=App;const p=S.pair,N=window.TEWTHAI_PAIR_N;
  const dots=Array.from({length:N},(_,i)=>`<span class="pd ${i<p.n?(p.res&&p.res[i]?'ok':'no'):i===p.n&&p.cur?'cur':''}"></span>`).join('');
  if(p.n>=N)return `<div class="pdots">${dots}</div><div class="pdone"><div class="score">${p.ok}/${N}</div><div>${p.ok===N?T('เยี่ยมมาก! แยกเสียงได้ครบทุกข้อ','Perfect! You heard every one right.'):p.ok>=3?T('ดีมาก ลองอีกรอบให้ได้เต็ม','Nice! Try again for a perfect score.'):T('ฟังอีกรอบนะ ค่อยๆ ฟังความต่าง','Have another go and listen for the difference.')}</div><button class="btn sec" id="pair-reset">${T('ฝึกอีกรอบ','Practise again')}</button></div>`;
- return `<div class="pdots">${dots}</div><div class="row"><button class="btn" id="pairplay">${p.cur?T('▶ ฟังอีกครั้ง','▶ Play again'):p.n?T(`▶ ข้อ ${p.n+1}/${N}`,`▶ Question ${p.n+1}/${N}`):T(`▶ เริ่ม (${N} ข้อ)`,`▶ Start (${N} questions)`)}</button><span>${T('ถูก','Correct')} ${p.ok}/${p.n}</span></div>`};
+ const lab=p.cur?T('แตะเพื่อฟังอีกครั้ง','Tap to hear it again'):p.n?T(`แตะเพื่อฟังข้อ ${p.n+1}/${N}`,`Tap for question ${p.n+1} of ${N}`):T(`แตะเพื่อเริ่ม · ${N} ข้อ`,`Tap to start · ${N} questions`);
+ return `<div class="pstage"><button class="pbig${p.cur?'':' pulse'}" id="pairplay" aria-label="${lab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button><div class="plab">${lab}</div></div><div class="pdots">${dots}</div>`};
 window.TEWTHAI_PHRASE_LEAD=T=>T('Textbook: แบบตำรา ถูกต้องเต็มรูป · Real talk: แบบที่คนไทยพูดกันจริง ทั้งสองแบบสุภาพ กดฟังได้ทั้งคู่','Textbook: the full, correct form. Real talk: how Thais really say it. Both are polite. Tap either one to hear it.');
 
 // "Build it": see an English sentence, tap karaoke (romanized Thai) word tiles into the right order.
@@ -133,8 +134,8 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
   ()=>{if(!SP)return `<h2>${T('ทบทวนเสียง','Sound review')}</h2><p class="lead">${T('บทนี้ไม่มีคู่เสียงใหม่ ลองกลับไปฟังวลีหลักอีกรอบแทน','No new sound pair this lesson — go back and re-listen to the phrases instead.')}</p>`;
    const p=S.pair,D=(p.cur&&p.cur.pair)||p.last||SP;return `<h2>${SP.more?T('ฟังแล้วเลือกคำที่ได้ยิน','Which word did you hear?'):T(SP.titleTh||`${SP.a.th} หรือ ${SP.b.th}?`,SP.titleEn||`${SP.a.en} or ${SP.b.en}?`)}</h2>
    <p class="lead">${T(SP.introTh||'ฟังแล้วเลือกคำที่ได้ยิน',SP.introEn||'Listen and pick which one you heard.')}</p>
-   <div class="big"><button class="opt" data-pair="${D.a.th}"><div class="th">${D.a.th}</div><div class="ro">${D.a.ro}</div><div class="en">${D.a.en}</div></button><button class="opt" data-pair="${D.b.th}"><div class="th">${D.b.th}</div><div class="ro">${D.b.ro}</div><div class="en">${D.b.en}</div></button></div>
    ${window.TEWTHAI_PAIR_STATUS(App)}
+   ${S.pair.n>=window.TEWTHAI_PAIR_N?'':`<div class="big popts"><button class="opt" data-pair="${D.a.th}"><div class="th">${D.a.th}</div><div class="ro">${D.a.ro}</div><div class="en">${D.a.en}</div></button><button class="opt" data-pair="${D.b.th}"><div class="th">${D.b.th}</div><div class="ro">${D.b.ro}</div><div class="en">${D.b.en}</div></button></div>`}
    <div class="fb" id="pairfb"></div>`},
   ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
    ${SPEAK.map(i=>{const p=PH[i];return `<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="row"><button class="btn mic" data-mic="${i}">${T('● พูด','● Speak')}</button><span class="heard" id="h${i}"></span></div></div>`}).join('')}`,

@@ -281,7 +281,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.pair){const p=S.pair;if(!p.cur){$('pairfb').textContent=T('กด "เริ่มฟัง" ก่อน','Tap Start first');return}
   const ok=b.dataset.pair===p.cur.k;p.res=p.res||[];p.res[p.n]=ok;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;p.last=was.pair;render();
   const fb=$('pairfb');fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก! ','Right! ')+was.say:T('ยังไม่ใช่ เสียงนั้นคือ ','Not quite, it was ')+was.say;
-  document.querySelector(`[data-pair="${was.k}"]`).classList.add(ok?'ok':'no');return}
+  const ob=document.querySelector(`[data-pair="${was.k}"]`);ob&&ob.classList.add(ok?'ok':'no');return}
  if(b.dataset.rp){const RP=data().RP;const r=RP[S.rp],o=r.o[+b.dataset.rp];const fb=$('rpfb');
   document.querySelectorAll('[data-rp]').forEach(x=>x.className='opt');b.classList.add(o[2]?'ok':'no');
   fb.className='fb '+(o[2]?'good':'bad');fb.textContent=S.en?o[4]:o[3];

@@ -61,19 +61,20 @@ const R={si:0,kara:true,ten:true,v:0,mode:'learn',ci:0,q:null,n:0,ok:0,seen:{}};
 
 const vowelChips=T=>`<div class="rd-vowels">${V.map((v,i)=>`<button class="rd-v ${i===R.v?'on':''}" data-rv="${i}" aria-label="${v[5]}">${v[1]}</button>`).join('')}</div>`;
 
-const learnHTML=App=>{const {T,pb}=App,v=V[R.v],c=C[R.ci],s=syl(c,v),w=WORDS[s];
- return `<div class="rd-blend">
-   <div class="rd-part"><div class="rd-big">${c[0]}</div><div class="ro">${c[1]||T('(ไม่มีเสียง)','(silent)')}</div><div class="rd-sm">${c[3]}</div></div>
-   <div class="rd-op">+</div>
-   <div class="rd-part"><div class="rd-big">${v[1]}</div><div class="ro">${v[2]}</div><div class="rd-sm">${v[5]}</div></div>
-   <div class="rd-op">=</div>
-   <div class="rd-part rd-res"><div class="rd-big">${s}</div><div class="ro">${rom(c,v)}</div><div class="rd-sm">${w?w:T('ฝึกเสียง','practice sound')}</div></div>
-  </div>
+const learnHTML=App=>{const {T,esc}=App,v=V[R.v],c=C[R.ci],s=syl(c,v),w=WORDS[s];
+ return `<div class="rd-hero">
+  <div class="rd-eq"><span>${c[0]}</span><em>+</em><span>${v[1]}</span><em>=</em></div>
+  <div class="rd-word ${w?'isword':''}">${s}</div>
+  <div class="rd-wro">${rom(c,v)}</div>
+  <div class="rd-wen">${w?w:T('เสียงฝึก (ไม่ใช่คำ)','practice sound (not a word)')}</div>
   <div class="rd-spell">${spellTh(c,v).map((t,i)=>`<span><b>${t}</b><i class="ro">${spellRo(c,v)[i]}</i></span>`).join('<em>–</em>')}</div>
-  <div class="row" style="justify-content:center"><button class="btn" id="rd-spell">▶ ${T('สะกดออกเสียง','Spell it out')}</button>${pb(s).replace('class="play"','class="play" title="'+T('ฟังทั้งคำ','Hear the word')+'"')}</div>
-  <p class="rd-hint">${T('เสียงสระ','Vowel sound')}: ${v[6]}${v[3]==='pre'?' · '+T('สระนี้เขียนหน้าพยัญชนะ แต่อ่านหลัง','this vowel is written before the consonant but said after it'):''}</p>
-  <div class="rd-cons">${C.map((x,i)=>{const t=syl(x,v);return `<button class="rd-c ${i===R.ci?'on':''} ${WORDS[t]?'word':''}" data-rc="${i}">${t}</button>`}).join('')}</div>
-  <p class="rd-note">${T('กรอบสีเขียว = เป็นคำที่ใช้จริง','Green outline = a real word')}</p>`};
+  <div class="rd-acts"><button class="rd-hear play" data-say="${s}">${T('ฟังทั้งคำ','Hear the word')}</button><button class="rd-sp" id="rd-spell">${T('สะกดออกเสียง','Spell it out')}</button></div>
+ </div>
+ <div class="rd-lab">${T('พยัญชนะ','Consonant')} · ${c[3]}</div>
+ <div class="rd-cons">${C.map((x,i)=>{const t=syl(x,v);return `<button class="rd-c ${i===R.ci?'on':''} ${WORDS[t]?'word':''}" data-rc="${i}" aria-label="${t}">${t}</button>`}).join('')}</div>
+ <div class="rd-lab">${T('สระ','Vowel')} · ${v[5]}</div>
+ ${vowelChips(T)}
+ <p class="rd-note">${T('กรอบสีเขียว = เป็นคำที่ใช้จริง','Green outline = a real word')} · ${T('เสียงสระ','Vowel sound')}: ${v[6]}${v[3]==='pre'?' · '+T('สระนี้เขียนหน้าพยัญชนะ แต่อ่านหลัง','this vowel is written before the consonant but said after it'):''}</p>`};
 
 const newQ=()=>{const v=V[R.v],pool=C.map(c=>({c,v}));const ans=pool[Math.floor(Math.random()*pool.length)];
  const dis=new Set([rom(ans.c,ans.v)]);const opts=[rom(ans.c,ans.v)];
@@ -90,10 +91,8 @@ const quizHTML=App=>{const {T}=App;if(!R.q)newQ();const q=R.q;
 
 const html=App=>{const {T}=App;
  return `<div class="rd">
-  <p class="lead">${T('ผสมพยัญชนะกับสระ แล้วอ่านออกเสียง เริ่มจากสระง่ายๆ ก่อน','Put a consonant and a vowel together and read it out. Start with the easy vowels.')}</p>
-  ${R.mode==='story'?'':vowelChips(T)}
-  <div class="wmodes w3" role="group"><button class="wmode" data-rm="learn" aria-pressed="${R.mode==='learn'}">${T('ผสมคำ','Blend')}</button><button class="wmode" data-rm="quiz" aria-pressed="${R.mode==='quiz'}">${T('ทดสอบอ่าน','Read quiz')}</button><button class="wmode" data-rm="story" aria-pressed="${R.mode==='story'}">${T('เรื่องสั้น','Stories')}</button></div>
-  <div class="wcard">${R.mode==='learn'?learnHTML(App):R.mode==='quiz'?quizHTML(App):storyHTML(App)}</div>
+    <div class="rd-tabs" role="group"><button class="rd-tab" data-rm="learn" aria-pressed="${R.mode==='learn'}">${T('ผสมคำ','Blend')}</button><button class="rd-tab" data-rm="quiz" aria-pressed="${R.mode==='quiz'}">${T('ทดสอบอ่าน','Read quiz')}</button><button class="rd-tab" data-rm="story" aria-pressed="${R.mode==='story'}">${T('เรื่องสั้น','Stories')}</button></div>
+  ${R.mode==='learn'?learnHTML(App):R.mode==='quiz'?vowelChips(T)+`<div class="wcard">${quizHTML(App)}</div>`:`<div class="wcard">${storyHTML(App)}</div>`}
   <p class="rd-note">${T('ตอนนี้ใช้อักษรกลางและอักษรต่ำ เสียงวรรณยุกต์จะเปลี่ยนตามความยาวสระ: สระสั้นกับอักษรกลาง = เสียงเอก (กิ gì) สระสั้นกับอักษรต่ำ = เสียงตรี (มิ mí)','Mid and low class letters only for now. Short vowels change the tone: mid class + short = low tone (กิ gì), low class + short = high tone (มิ mí).')}</p>
  </div>`};
 

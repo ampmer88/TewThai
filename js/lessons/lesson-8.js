@@ -70,8 +70,8 @@ function views(App){
   <ul class="how"><li><b>ไข่ kài</b> ${T('มีลมพ่นออกมาชัดๆ เหมือน k ในคำว่า <i>key</i>','strong puff of air, like the k in <i>key</i>')}</li>
   <li><b>ไก่ gài</b> ${T('ไม่มีลมพ่นออกมา เหมือน k ในคำว่า <i>sky</i> (แม้คาราโอเกะเขียน g แต่ไม่ใช่ g ในภาษาอังกฤษ)','no puff, like the k in <i>sky</i> (written g, but not an English g)')}</li></ul>
   <p class="lead">${T('ลองเอามือไว้หน้าปาก พูด ไข่ แล้วจะรู้สึกลมโดนมือ พูด ไก่ แล้วแทบไม่รู้สึก จากนั้นกดฟังแล้วเลือกคำที่ได้ยิน','Hold your hand in front of your mouth: you feel air on kài, almost none on gài. Then listen and pick what you hear.')}</p>
-  <div class="big">${[D.a,D.b].map(x=>`<button class="opt" data-pair="${x.th}"><div class="th">${x.th}</div><div class="ro">${x.ro}</div><div class="en">${x.en}</div></button>`).join('')}</div>
   ${window.TEWTHAI_PAIR_STATUS(App)}
+  ${S.pair.n>=window.TEWTHAI_PAIR_N?'':`<div class="big popts">${[D.a,D.b].map(x=>`<button class="opt" data-pair="${x.th}"><div class="th">${x.th}</div><div class="ro">${x.ro}</div><div class="en">${x.en}</div></button>`).join('')}</div>`}
   <div class="fb" id="pairfb"></div>
   `},
  ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
