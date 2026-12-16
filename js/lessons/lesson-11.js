@@ -46,9 +46,9 @@ const cfg={
    o:[['จะแนะนำเพื่อนให้มาลอง#','jà nɛ́-nam pʉ̂an hâi maa lɔɔng',1,'เป็นคำชมที่ร้านชอบฟังมากที่สุด','A compliment restaurants love most of all.'],
       ['แยกจ่ายได้ไหม#','yɛ̂ɛk jàai dâi-mǎi #',0,'จ่ายเงินเสร็จไปแล้ว','You already finished paying.']]}],
  otherTh:'พนักงานเสิร์ฟ', otherEn:'Server',
- soundPair:{a:{th:'อร่อย',ro:'a-rɔ̀i',en:'delicious — low tone'},b:{th:'อร่าม',ro:'a-ràam',en:'radiant/gleaming — low tone, different vowel'},
+ soundPair:{a:{th:'อร่อย',ro:'a-rɔ̀i',en:'delicious — low tone'},b:{th:'อร่าม',ro:'a-ràam',en:'radiant/gleaming — low tone, different vowel'},more:[{a:{th:'ชิม',ro:'chim',en:'to taste — short i'},b:{th:'ชาม',ro:'chaam',en:'bowl — long aa'}},{a:{th:'หมู',ro:'mǔu',en:'pork — uu'},b:{th:'หมา',ro:'mǎa',en:'dog — aa'}}],
   titleTh:'ฟังความยาวสระ: อร่อย',titleEn:'Listen for vowel length: a-rɔ̀i',shortEn:'a-rɔ̀i vowel',
-  introTh:'คำชมที่ใช้บ่อยที่สุดคำหนึ่ง ควรออกเสียงให้คล่อง',introEn:'One of the most common compliments — worth making fluent.'},
+  introTh:'คำคู่นี้ต่างกันที่เสียงสระ ฟังให้ดี',introEn:'Each pair differs in the vowel sound.'},
  speakIdx:[0,3,6],
  real:[
   {th:'เก็บตังค์ด้วย',ro:'gèp-dtang dûai',en:'"dtang" is the casual word for money, instead of ngən',t:'cas'},

@@ -45,9 +45,9 @@ const cfg={
    o:[['แล้วแต่คุณ#','lɛ́ɛo-dtɛ̀ɛ kun #',1,'ถูกต้อง ตอบแบบผ่อนปรนและเป็นมิตร','Right — an easy-going, friendly answer.'],
       ['ไม่อยากทำ#','mâi yàak tam',0,'ขัดกับสิ่งที่เพิ่งตกลงกันไป','Contradicts what you just agreed to.']]}],
  otherTh:'เพื่อน', otherEn:'Friend',
- soundPair:{a:{th:'ชอบ',ro:'chɔ̂ɔp',en:'to like — falling tone'},b:{th:'ชอป',ro:'chɔ́ɔp',en:'(borrowed "shop") — high tone'},
+ soundPair:{a:{th:'ชอบ',ro:'chɔ̂ɔp',en:'to like — falling tone'},b:{th:'ชอป',ro:'chɔ́ɔp',en:'(borrowed "shop") — high tone'},more:[{a:{th:'เสื้อ',ro:'sʉ̂a',en:'shirt — falling tone'},b:{th:'เสือ',ro:'sʉ̌a',en:'tiger — rising tone'}},{a:{th:'ซื้อ',ro:'sʉ́ʉ',en:'to buy — high tone'},b:{th:'ซื่อ',ro:'sʉ̂ʉ',en:'honest — falling tone'}}],
   titleTh:'ฟังวรรณยุกต์: ชอบ',titleEn:'Listen for the tone: chɔ̂ɔp',shortEn:'chɔ̂ɔp tones',
-  introTh:'คำยืมจากอังกฤษก็มีวรรณยุกต์ของตัวเองในภาษาไทย',introEn:'Even borrowed English words get their own Thai tone.'},
+  introTh:'คำคู่นี้ต่างกันแค่วรรณยุกต์ ฟังให้ดี',introEn:'Each pair differs only by tone.'},
  speakIdx:[0,2,4],
  real:[
   {th:'เอาด้วย',ro:'ao dûai',en:"I'm in! (casual way to say yes to a plan)",t:'cas'},

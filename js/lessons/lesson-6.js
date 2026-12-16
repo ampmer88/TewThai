@@ -49,9 +49,9 @@ const cfg={
    o:[['สัปดาห์หน้า#','sàp-daa nâa',1,'ตอบรับด้วยการพูดช่วงเวลาซ้ำ','Confirm by repeating back the time frame.'],
       ['นานๆ ครั้ง#','naan-naan kráng',0,'ไม่ตอบคำถามเรื่องนัดหมาย','Doesn\'t answer the scheduling question.']]}],
  otherTh:'ช่างซ่อม', otherEn:'Technician (on the phone)',
- soundPair:{a:{th:'วัน',ro:'wan',en:'day — mid tone'},b:{th:'ว่าน',ro:'wâan',en:'(an herb) — falling tone'},
+ soundPair:{a:{th:'วัน',ro:'wan',en:'day — mid tone'},b:{th:'ว่าน',ro:'wâan',en:'(an herb) — falling tone'},more:[{a:{th:'ใกล้',ro:'glâi',en:'near — falling tone'},b:{th:'ไกล',ro:'glai',en:'far — mid tone'}},{a:{th:'เข้า',ro:'kâo',en:'to enter — short vowel'},b:{th:'ข้าว',ro:'kâao',en:'rice — long vowel'}}],
   titleTh:'ฟังวรรณยุกต์: วัน',titleEn:'Listen for the tone: wan',shortEn:'wan tones',
-  introTh:'ลองแยกวรรณยุกต์สั้นๆ ของคำว่า วัน',introEn:'Practice telling apart short tone differences on "wan".'},
+  introTh:'ฟังวรรณยุกต์และความยาวสระให้ดี',introEn:'Listen for the tone and the vowel length.'},
  speakIdx:[0,5,8],
  real:[
   {th:'ว่างป่ะ',ro:'wâang bpà',en:'free? (very casual, "bpà" instead of "mǎi")',t:'cas'},

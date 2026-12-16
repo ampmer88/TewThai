@@ -44,7 +44,7 @@ const cfg={
    o:[['ขอชาเย็นหนึ่งแก้ว ไม่ใส่ครีมเทียม#','kɔ̌ɔ chaa-yen nʉ̀ng gɛ̂ɛo, mâi sài kriim-tiam',1,'ถูกต้อง สั่งเพิ่มพร้อมระบุความต้องการ','Right — order more and specify your preference.'],
       ['รหัสไวไฟอะไร#','rá-hàt wai-fai a-rai #',0,'ถามไปแล้วก่อนหน้านี้','You already asked this earlier.']]}],
  otherTh:'บาริสต้า', otherEn:'Barista',
- soundPair:{a:{th:'เย็น',ro:'yen',en:'cold / evening — mid tone'},b:{th:'เย็บ',ro:'yép',en:'to sew — high tone'},
+ soundPair:{a:{th:'เย็น',ro:'yen',en:'cold / evening — mid tone'},b:{th:'เย็บ',ro:'yép',en:'to sew — high tone'},more:[{a:{th:'บ้าน',ro:'bâan',en:'house — ends in n'},b:{th:'บ้าง',ro:'bâang',en:'some — ends in ng'}},{a:{th:'ขาย',ro:'kǎai',en:'to sell — ends in i'},b:{th:'ขาว',ro:'kǎao',en:'white — ends in o'}}],
   titleTh:'เย็น หรือ เย็บ?',titleEn:'yen or yép?',shortEn:'yen / yép',
   introTh:'เสียงสั้นๆ ที่คล้ายกันมาก ฟังวรรณยุกต์และตัวสะกดให้ดี',introEn:'Very similar sounding — listen for both tone and ending.'},
  speakIdx:[0,1,7],

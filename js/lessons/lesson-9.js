@@ -44,9 +44,9 @@ const cfg={
    o:[['กินได้ทุกอย่าง#','gin dâi túk-yàang',1,'ถูกต้อง','Correct.'],
       ['ขอแยกจาน#','kɔ̌ɔ yɛ̂ɛk jaan #',0,'คนละเรื่องกับคำถามเรื่องแพ้อาหาร','A different request than the allergy question.']]}],
  otherTh:'พนักงานเสิร์ฟ', otherEn:'Server',
- soundPair:{a:{th:'เผ็ด',ro:'pèt',en:'spicy — low tone, quiet final stop'},b:{th:'เพชร',ro:'pét',en:'diamond — high tone'},
+ soundPair:{a:{th:'เผ็ด',ro:'pèt',en:'spicy — low tone, quiet final stop'},b:{th:'เพชร',ro:'pét',en:'diamond — high tone'},more:[{a:{th:'ผัด',ro:'pàt',en:'stir-fry — low tone'},b:{th:'พัด',ro:'pát',en:'fan — high tone'}},{a:{th:'ปิด',ro:'bpìt',en:'to close — no puff of air'},b:{th:'ผิด',ro:'pìt',en:'wrong — puff of air'}}],
   titleTh:'เผ็ด หรือ เพชร?',titleEn:'pèt or pét?',shortEn:'pèt / pét',
-  introTh:'ตัวสะกดเงียบ + วรรณยุกต์ ทั้งสองอย่างสำคัญ',introEn:'Both the quiet final stop and the tone matter here.'},
+  introTh:'ฟังวรรณยุกต์ ลมตอนต้นคำ และตัวสะกดเงียบให้ดี',introEn:'Listen for the tone, the puff of air at the start, and the quiet final stop.'},
  speakIdx:[0,4,6],
  real:[
   {th:'เผ็ดสุดๆ',ro:'pèt sùt-sùt',en:'super spicy (casual emphasis, "sùt-sùt" = to the max)',t:'cas'},

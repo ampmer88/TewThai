@@ -45,7 +45,7 @@ const cfg={
    o:[['พูดช้าลงอีกนิดได้ไหม#','pûut cháa long ìik nít dâi-mǎi #',1,'ถูกต้อง ขอให้พูดช้าลงอีก','Right — ask for a bit more slowness.'],
       ['หมายความว่าอะไร#','mǎai-kwaam wâa a-rai #',0,'เธออธิบายความหมายไปแล้ว','She already explained the meaning.']]}],
  otherTh:'แม่บ้าน', otherEn:'Housekeeper',
- soundPair:{a:{th:'ช้า',ro:'cháa',en:'slow — high tone'},b:{th:'ชา',ro:'chaa',en:'tea — mid tone'},
+ soundPair:{a:{th:'ช้า',ro:'cháa',en:'slow — high tone'},b:{th:'ชา',ro:'chaa',en:'tea — mid tone'},more:[{a:{th:'ไม่',ro:'mâi',en:'not — falling tone'},b:{th:'ไหม',ro:'mǎi',en:'question word — rising tone'}},{a:{th:'ใหม่',ro:'mài',en:'new — low tone'},b:{th:'ไม้',ro:'máai',en:'wood — high tone'}}],
   titleTh:'ช้า หรือ ชา?',titleEn:'cháa or chaa?',shortEn:'cháa / chaa',
   introTh:'คำเดียวกันเกือบหมด ต่างแค่วรรณยุกต์',introEn:'Almost the same word — only the tone differs.'},
  speakIdx:[0,1,2],

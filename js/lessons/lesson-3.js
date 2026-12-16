@@ -48,9 +48,9 @@ const cfg={
    o:[['ทำงานที่ออฟฟิศในเมือง#','tam-ngaan tîi ɔ́ɔp-fít nai mʉang #',1,'ได้ ตอบด้วยที่ทำงานก่อนแล้วขยายเวลาต่อได้','Fine — answer with the workplace, you can add hours after.'],
       ['ค่าเช่าเดือนละเท่าไหร่#','kâa-châo tâo-rài #',0,'นี่เป็นคำถาม ไม่ใช่คำตอบ','This is a question, not an answer.']]}],
  otherTh:'เพื่อนร่วมงาน', otherEn:'Coworker',
- soundPair:{a:{th:'ครู',ro:'kruu',en:'teacher — unaspirated start'},b:{th:'คู่',ro:'kûu',en:'pair — different tone & vowel length'},
+ soundPair:{a:{th:'ครู',ro:'kruu',en:'teacher — unaspirated start'},b:{th:'คู่',ro:'kûu',en:'pair — different tone & vowel length'},more:[{a:{th:'ปลา',ro:'bplaa',en:'fish — bl cluster'},b:{th:'ปา',ro:'bpaa',en:'to throw — no cluster'}},{a:{th:'ขวา',ro:'kwǎa',en:'right (side) — kw cluster'},b:{th:'ขา',ro:'kǎa',en:'leg — no cluster'}}],
   titleTh:'ฟังดีๆ: ครู กับ คู่',titleEn:'Listen closely: kruu vs kûu',shortEn:'kruu / kûu',
-  introTh:'ฟังความยาวสระและวรรณยุกต์ให้ดี',introEn:'Listen for the vowel length and the tone.'},
+  introTh:'ฟังเสียงควบกล้ำ (คร ปล ขว) วรรณยุกต์ และความยาวสระให้ดี',introEn:'Listen for the blended start (kr, bl, kw), the tone and the vowel length.'},
  speakIdx:[1,3,6],
  real:[
   {th:'ทำงานอะไรอ่ะ',ro:'tam-ngaan a-rai à',en:'what do you do (casual)',t:'cas'},

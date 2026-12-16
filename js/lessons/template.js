@@ -131,9 +131,9 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
    ${window.TEWTHAI_PHRASE_DECK(App,PH,cfg.spoken,cfg.slang)}
    <p class="note">${T('ป้าย: สุภาพ = ใช้กับทุกคน · ทั่วไป = ใช้ได้ทั่วไป · กันเอง = เพื่อนหรือคนคุ้นเคย · ระวัง = อย่าใช้กับคนไม่สนิท','Tags: Polite = anyone · Everyday = fine generally · Casual = friends · Careful = not with strangers')}</p>`,
   ()=>{if(!SP)return `<h2>${T('ทบทวนเสียง','Sound review')}</h2><p class="lead">${T('บทนี้ไม่มีคู่เสียงใหม่ ลองกลับไปฟังวลีหลักอีกรอบแทน','No new sound pair this lesson — go back and re-listen to the phrases instead.')}</p>`;
-   const p=S.pair;return `<h2>${T(SP.titleTh||`${SP.a.th} หรือ ${SP.b.th}?`,SP.titleEn||`${SP.a.en} or ${SP.b.en}?`)}</h2>
+   const p=S.pair,D=(p.cur&&p.cur.pair)||p.last||SP;return `<h2>${SP.more?T('ฟังแล้วเลือกคำที่ได้ยิน','Which word did you hear?'):T(SP.titleTh||`${SP.a.th} หรือ ${SP.b.th}?`,SP.titleEn||`${SP.a.en} or ${SP.b.en}?`)}</h2>
    <p class="lead">${T(SP.introTh||'ฟังแล้วเลือกคำที่ได้ยิน',SP.introEn||'Listen and pick which one you heard.')}</p>
-   <div class="big"><button class="opt" data-pair="${SP.a.th}"><div class="th">${SP.a.th}</div><div class="ro">${SP.a.ro}</div><div class="en">${SP.a.en}</div></button><button class="opt" data-pair="${SP.b.th}"><div class="th">${SP.b.th}</div><div class="ro">${SP.b.ro}</div><div class="en">${SP.b.en}</div></button></div>
+   <div class="big"><button class="opt" data-pair="${D.a.th}"><div class="th">${D.a.th}</div><div class="ro">${D.a.ro}</div><div class="en">${D.a.en}</div></button><button class="opt" data-pair="${D.b.th}"><div class="th">${D.b.th}</div><div class="ro">${D.b.ro}</div><div class="en">${D.b.en}</div></button></div>
    ${window.TEWTHAI_PAIR_STATUS(App)}
    <div class="fb" id="pairfb"></div>`},
   ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>

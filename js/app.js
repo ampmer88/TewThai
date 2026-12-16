@@ -269,12 +269,15 @@ document.addEventListener('click',e=>{
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
  if(b.id==='pair-reset'){S.pair={n:0,ok:0,cur:null};return render()}
  if(b.id==='pairplay'){const SP=data().soundPair;if(!SP)return;const p=S.pair;if(p.n>=window.TEWTHAI_PAIR_N)return;
-  if(!p.seq){const a=Math.random()<.5,keys=[SP.a.th,SP.a.th,SP.b.th,SP.b.th,a?SP.a.th:SP.b.th].sort(()=>Math.random()-.5);
-   const ws=SP.words?SP.words.slice().sort(()=>Math.random()-.5):null;
-   p.seq=keys.map((k,i)=>({k,say:ws?ws[i%ws.length]+k:k}))}
+  if(!p.seq){const N=window.TEWTHAI_PAIR_N,rnd=()=>Math.random()-.5,P=[{a:SP.a,b:SP.b}].concat(SP.more||[]);
+   if(SP.words){const a=Math.random()<.5,keys=[SP.a.th,SP.a.th,SP.b.th,SP.b.th,a?SP.a.th:SP.b.th].sort(rnd),ws=SP.words.slice().sort(rnd);
+    p.seq=keys.map((k,i)=>({k,say:ws[i%ws.length]+k,pair:P[0]}))}
+   // Several pairs: every pair is used, and a pair asked twice is asked once each way.
+   else{const ord=P.map((_,i)=>i).sort(rnd),ix=Array.from({length:N},(_,i)=>ord[i%ord.length]).sort(rnd),seen={};
+    p.seq=ix.map(j=>{const c=seen[j]===undefined?Math.random()<.5:!seen[j];seen[j]=c;const w=c?P[j].a:P[j].b;return {k:w.th,say:w.th,pair:P[j]}})}}
   if(p.cur)return say(p.cur.say,b);p.cur=p.seq[p.n];render();$('pairfb').textContent='';return say(S.pair.cur.say,$('pairplay'))}
  if(b.dataset.pair){const p=S.pair;if(!p.cur){$('pairfb').textContent=T('กด "เริ่มฟัง" ก่อน','Tap Start first');return}
-  const ok=b.dataset.pair===p.cur.k;p.res=p.res||[];p.res[p.n]=ok;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;render();
+  const ok=b.dataset.pair===p.cur.k;p.res=p.res||[];p.res[p.n]=ok;p.n++;if(ok){p.ok++;win(2)}else miss();const was=p.cur;p.cur=null;p.last=was.pair;render();
   const fb=$('pairfb');fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?T('ถูก! ','Right! ')+was.say:T('ยังไม่ใช่ เสียงนั้นคือ ','Not quite, it was ')+was.say;
   document.querySelector(`[data-pair="${was.k}"]`).classList.add(ok?'ok':'no');return}
  if(b.dataset.rp){const RP=data().RP;const r=RP[S.rp],o=r.o[+b.dataset.rp];const fb=$('rpfb');

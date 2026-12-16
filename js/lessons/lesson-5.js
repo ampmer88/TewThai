@@ -49,7 +49,7 @@ const cfg={
    o:[['สาม#','sǎam',1,'ถูกต้อง ตอบจำนวนตั๋ว','Correct — the number of tickets.'],
       ['สามสิบ#','sǎam-sìp',0,'เยอะเกินไปสำหรับจำนวนตั๋ว','Too many tickets — thirty is too much.']]}],
  otherTh:'เพื่อนร่วมงาน', otherEn:'Coworker',
- soundPair:{a:{th:'สาม',ro:'sǎam',en:'three — rising tone'},b:{th:'ส้ม',ro:'sôm',en:'orange — falling tone'},
+ soundPair:{a:{th:'สาม',ro:'sǎam',en:'three — rising tone'},b:{th:'ส้ม',ro:'sôm',en:'orange — falling tone'},more:[{a:{th:'ห้า',ro:'hâa',en:'five — falling tone'},b:{th:'หา',ro:'hǎa',en:'to look for — rising tone'}},{a:{th:'สี่',ro:'sìi',en:'four — low tone'},b:{th:'สี',ro:'sǐi',en:'colour — rising tone'}}],
   titleTh:'สาม หรือ ส้ม?',titleEn:'sǎam or sôm?',shortEn:'sǎam / sôm',
   introTh:'ตัวเลขใช้ทุกวัน คุ้มที่จะแยกวรรณยุกต์ให้แม่น',introEn:'Numbers come up constantly — worth nailing the tones.'},
  speakIdx:[0,1,5],

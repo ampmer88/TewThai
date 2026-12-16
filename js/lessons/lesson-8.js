@@ -65,12 +65,12 @@ function views(App){
   <p class="lead sm">${T('สังเกตลักษณนาม: จาน = plate, ชาม = bowl, ไม้ = stick ส่วนนี้ไว้ฟังให้คุ้นหู ไม่บังคับเข้าคลังทบทวน','Note the counter word: jaan = plate, chaam = bowl, máai = stick. Listen-only: these do not go into your daily review.')}</p>
   ${MENU.map(m=>{const o=`เอา${m[0]}หนึ่ง${m[3]}${P()}`;return `<div class="ph">${pb(o)}<div class="th">${m[0]} <span class="en">· ${m[2]}</span></div><div class="ro">${m[1]}</div><div class="en">${T('สั่ง','Order')}: ${o} · ao ${m[1]} nʉ̀ng ${m[4]} ${PR()} <span class="sm">(1 ${m[5]})</span></div></div>`}).join('')}
   <p class="note">${T('ป้าย: สุภาพ = ใช้กับทุกคน · ทั่วไป = ใช้ได้ในร้านทั่วไป · กันเอง = เพื่อนหรือคนคุ้นเคย · ระวัง = อย่าใช้กับคนไม่สนิท','Tags: Polite = anyone · Everyday = fine in shops · Casual = friends · Careful = not with strangers')}</p>`,
- ()=>{const p=S.pair;return `<h2>${T('ไก่ หรือ ไข่?','Chicken or egg?')}</h2>
+ ()=>{const p=S.pair,SP=window.TEWTHAI_LESSONS[8].soundPair,D=(p.cur&&p.cur.pair)||p.last||SP;return `<h2>${T('มีลม หรือ ไม่มีลม?','Puff of air or not?')}</h2>
   <p class="lead">${T('สองคำนี้ต่างกันแค่ "ลมที่พ่นออกจากปาก" ตอนเริ่มพูด','The only difference is a puff of air at the start.')}</p>
   <ul class="how"><li><b>ไข่ kài</b> ${T('มีลมพ่นออกมาชัดๆ เหมือน k ในคำว่า <i>key</i>','strong puff of air, like the k in <i>key</i>')}</li>
   <li><b>ไก่ gài</b> ${T('ไม่มีลมพ่นออกมา เหมือน k ในคำว่า <i>sky</i> (แม้คาราโอเกะเขียน g แต่ไม่ใช่ g ในภาษาอังกฤษ)','no puff, like the k in <i>sky</i> (written g, but not an English g)')}</li></ul>
   <p class="lead">${T('ลองเอามือไว้หน้าปาก พูด ไข่ แล้วจะรู้สึกลมโดนมือ พูด ไก่ แล้วแทบไม่รู้สึก จากนั้นกดฟังแล้วเลือกคำที่ได้ยิน','Hold your hand in front of your mouth: you feel air on kài, almost none on gài. Then listen and pick what you hear.')}</p>
-  <div class="big"><button class="opt" data-pair="ไก่"><div class="th">ไก่</div><div class="ro">gài</div><div class="en">chicken · no puff of air</div></button><button class="opt" data-pair="ไข่"><div class="th">ไข่</div><div class="ro">kài</div><div class="en">egg · puff of air</div></button></div>
+  <div class="big">${[D.a,D.b].map(x=>`<button class="opt" data-pair="${x.th}"><div class="th">${x.th}</div><div class="ro">${x.ro}</div><div class="en">${x.en}</div></button>`).join('')}</div>
   ${window.TEWTHAI_PAIR_STATUS(App)}
   <div class="fb" id="pairfb"></div>
   `},
@@ -101,7 +101,7 @@ window.TEWTHAI_LESSONS[8]={
  t:['บท 8 สั่งที่ร้านตามสั่ง','Lesson 8: Ordering at a food stall'],
  s:['ยูนิต 3 อาหาร · ประมาณ 20 นาที · 17 วลี','Unit 3 Food · about 20 min · 17 phrases'],
  steps:STEPS, makeViews:views, PH, RP, otherTh:'แม่ค้า', otherEn:'Vendor', doneTh:'สั่งสำเร็จ!', doneEn:'Order complete!', doneSubTh:'คุณสั่งกะเพราหมูไข่ดาว ได้อาหารแล้ว', doneSubEn:'You got your basil pork with a fried egg.', MENU, casual:CASUAL, spoken:SPOKEN,
- soundPair:{a:{th:'ไก่',ro:'gài',en:'chicken'},b:{th:'ไข่',ro:'kài',en:'egg'}},
+ soundPair:{a:{th:'ไก่',ro:'gài',en:'chicken — no puff of air'},b:{th:'ไข่',ro:'kài',en:'egg — puff of air'},more:[{a:{th:'ป่า',ro:'bpàa',en:'forest — no puff of air'},b:{th:'ผ้า',ro:'pâa',en:'cloth — puff of air'}},{a:{th:'ตา',ro:'dtaa',en:'eye — no puff of air'},b:{th:'ทา',ro:'taa',en:'to paint on — puff of air'}}]},
  realQuiz:{opts:[
   ['ป้า','bpâa',1,'ถูก "ป้า" เหมาะกับคนวัยแม่','Right: "bpâa" fits someone your mum\'s age'],
   ['พี่','pîi',1,'ได้ "พี่" ฟังดูเป็นมิตรและไม่ทำให้รู้สึกแก่ หลายคนชอบ','Also fine: "pîi" is friendly and flattering'],

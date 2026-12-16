@@ -49,7 +49,7 @@ const cfg={
  t:['บท 2 ฉันชื่อ... มาจาก...','Lesson 2: My name is... I am from...'],
  s:['ยูนิต 1 ทักทาย · ประมาณ 20 นาที · 15 วลี','Unit 1 Greetings · about 20 min · 15 phrases'],
  PH, RP, otherTh:'คนขับแท็กซี่', otherEn:'Taxi driver',
- soundPair:{a:{th:'มา',ro:'maa',en:'to come — mid tone'},b:{th:'ม้า',ro:'máa',en:'horse — high tone'},
+ soundPair:{a:{th:'มา',ro:'maa',en:'to come — mid tone'},b:{th:'ม้า',ro:'máa',en:'horse — high tone'},more:[{a:{th:'นา',ro:'naa',en:'rice field — mid tone'},b:{th:'น้า',ro:'náa',en:'aunt (younger) — high tone'}},{a:{th:'ขาว',ro:'kǎao',en:'white — rising tone'},b:{th:'ข้าว',ro:'kâao',en:'rice — falling tone'}}],
   titleTh:'มา หรือ ม้า?',titleEn:'maa or máa?',shortEn:'maa / máa',
   introTh:'วรรณยุกต์เปลี่ยนความหมายได้แม้คำสั้นๆ',introEn:'Tone alone changes the meaning, even in a short word.'},
  speakIdx:[0,1,7],
