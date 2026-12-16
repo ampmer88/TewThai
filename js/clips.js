@@ -30,7 +30,8 @@ const spriteBlob=v=>SPRITE_LOAD[v]||(SPRITE_LOAD[v]=(async()=>{
  for(let i=0;i<50&&!SPRITE[v].__v;i++)await wait(100);
  const r=await fetch(`audio/lines/${v}.mp3?v=${SPRITE[v].__v||''}`);if(!r.ok)throw new Error('sprite '+r.status);
  return await r.blob()})().catch(e=>{SPRITE_LOAD[v]=null;throw e}));
-const lineSpan=(text,male)=>{const v=male?'m':'f',k=norm(text);return k!=='__v'&&SPRITE[v][k]||null};
+// (a display-only trailing hyphen is stripped before playing, e.g. "มะ-" -> "มะ", but the recording is indexed with it)
+const lineSpan=(text,male)=>{const v=male?'m':'f',k=norm(text);return k!=='__v'&&(SPRITE[v][k]||SPRITE[v][k+'-'])||null};
 const playSprite=async(male,span)=>{const b=await spriteBlob(male?'m':'f');
  const u=URL.createObjectURL(b.slice(span[2],span[3],'audio/mpeg'));
  try{await playOne(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}};

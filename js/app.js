@@ -29,8 +29,11 @@ const ICON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"
 let tts=null, dict=null;
 // "Slow voice": every recording plays at 80% speed (pitch unchanged); on by default
 const VOICE_RATE=()=>S.slow?0.8:1;
+// Lesson 0 (sounds, tones, letters) always uses the female voice: the male voice squeaks on
+// some isolated practice syllables (e.g. ก๊า), and one voice for the whole lesson avoids switching.
+const voiceMale=()=>S.male&&!(S.view==='lesson'&&S.les===0);
 const say=async(text,btn)=>{btn&&btn.classList.add('on');if(window.TEWTHAI_CLIPS)window.TEWTHAI_CLIPS.rate=VOICE_RATE();
- try{ if(window.TEWTHAI_CLIPS&&await window.TEWTHAI_CLIPS.play(text,S.male)){}
+ try{ if(window.TEWTHAI_CLIPS&&await window.TEWTHAI_CLIPS.play(text,voiceMale())){}
   else if(tts){await tts.speak(text,{language:'th'});}
   else if('speechSynthesis' in window){await new Promise(r=>{const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';u.rate=VOICE_RATE();const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('th'));if(v)u.voice=v;u.onend=u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);});}
  }catch(e){} btn&&btn.classList.remove('on');};
