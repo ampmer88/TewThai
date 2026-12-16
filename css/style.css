@@ -428,3 +428,9 @@ body.inles .nav{border-top:2px solid var(--line)}
 .rv-add{text-align:start;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .rv-add summary{cursor:pointer;font-weight:600}
 .rv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rv-chips .vchip[disabled]{opacity:.6;cursor:default}
+/* lesson 0 cheat sheet: tappable letters with their names */
+.lchips{display:flex;flex-wrap:wrap;gap:6px}
+.lchip{display:inline-flex;flex-direction:column;align-items:center;min-width:56px;padding:4px 8px;border:2px solid var(--line);border-bottom-width:3px;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;line-height:1.25}
+.lchip .th2{font-size:22px}.lchip .ro{font-size:11px;white-space:nowrap}
+.lchip.on{border-color:var(--red)}
+.cs .wd .en:empty{display:none}
