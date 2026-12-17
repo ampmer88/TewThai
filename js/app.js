@@ -9,6 +9,14 @@ if(!S.track){S.view='welcome';S.pick='speak'}
 const setTrack=t=>{S.track=t;try{localStorage.setItem('tewthai-track',t)}catch(e){}};
 try{const j=JSON.parse(localStorage.getItem(PROG_KEY)||'null');if(j){S.xp=+j.xp||0;S.completedLessons=new Set(j.done||[])}}catch(e){}
 let progSaved='';
+// the lesson you are in the middle of: step and everything inside it, so leaving (or closing the app) never loses your place
+const SESS_KEY='tewthai-lesson-session';
+const SESS_F=['step','q','pair','rp','spk','mood','rpFail','bld','dk','ans'];
+const loadSess=()=>{try{return JSON.parse(localStorage.getItem(SESS_KEY)||'null')}catch(e){return null}};
+const saveSess=()=>{try{if(S.view!=='lesson')return;if(S.step===LES[S.les].st.length-1){localStorage.removeItem(SESS_KEY);return}
+ const o={les:S.les,done:[...S.done],earned:S.xp-S.xp0,el:Date.now()-S.t0};SESS_F.forEach(k=>o[k]=S[k]);localStorage.setItem(SESS_KEY,JSON.stringify(o))}catch(e){}};
+const restoreSess=k=>{const o=loadSess();if(!o||o.les!==k||!LES[k]||!(o.step>0)||o.step>=LES[k].st.length-1)return false;
+ SESS_F.forEach(f=>{if(o[f]!==undefined)S[f]=o[f]});S.done=new Set(o.done||[]);S.xp0=S.xp-(o.earned||0);S.t0=Date.now()-(o.el||0);return true};
 const saveProgress=()=>{const v=JSON.stringify({xp:S.xp,done:[...S.completedLessons]});if(v===progSaved)return;progSaved=v;try{localStorage.setItem(PROG_KEY,v)}catch(e){}};
 const RV=()=>window.TEWTHAI_REVIEW,ACT=()=>window.TEWTHAI_ACTIVE;
 const UNITS=[
@@ -60,6 +68,7 @@ Object.keys(window.TEWTHAI_LESSONS||{}).forEach(key=>{
  LES[key]={t:raw.t,s:raw.s,st:raw.steps,v:raw.makeViews(App),data:raw};
 });
 const lessonKeys=Object.keys(LES).map(Number).sort((a,b)=>a-b);
+{const o=loadSess();if(o&&LES[o.les]){S.lastLes=o.les;S.lastStep=o.step}}
 const L=()=>LES[S.les];
 
 const welcomeHTML=()=>{const BUB='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg>',BOOK='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>';
@@ -243,6 +252,7 @@ const render=()=>{saveProgress();
   <div class="lb-step">${T("บท","Lesson")} ${S.les} · ${T(L().st[S.step][0],L().st[S.step][1])}</div>`;
  $('steps').innerHTML=L().st.map((s,i)=>`<button data-step="${i}" class="${i===S.step?'on':S.done.has(i)?'done':''}">${i+1}. ${S.en?s[1]:s[0]}</button>`).join('');
  $('main').innerHTML=`<section class="card">${L().v[S.step]()}</section>`;
+ saveSess();
  if(S.step===L().st.length-1){S.completedLessons.add(S.les);RV()&&RV().addLesson(S.les);ACT()&&ACT().noteDone(S.les);saveProgress();if(!S.confetti){S.confetti=true;setTimeout(confetti,150)}}
  $('back').disabled=S.step===0;$('back').setAttribute('aria-label',T('ย้อน','Back'));
  const last=S.step===L().st.length-1,bldOpen=L().st[S.step][1]==='Build it'&&S.bld&&S.bld.i<S.bld.items.length;
@@ -265,7 +275,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const data=()=>L().data;
 
- if(b.id==='go-home'){if(S.step>0&&S.step<L().st.length-1)return openLeave();S.view='study';render();window.scrollTo({top:0});return}
+ if(b.id==='go-home'){S.view='study';render();window.scrollTo({top:0});return}
  if(b.id==='leave-stay')return closeLeave();
  if(RV()&&RV().click(b,App))return;
  if(ACT()&&ACT().click(b,App))return;
@@ -279,7 +289,7 @@ document.addEventListener('click',e=>{
  if(S.view==='study'&&S.studySub==='read'&&window.TEWTHAI_READ&&window.TEWTHAI_READ.click(b,App))return;
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.pop!==undefined){const k=+b.dataset.pop;S.pop=S.pop===k?undefined:k;render();return}
- if(b.dataset.openLesson!==undefined){S.pop=undefined;S.les=+b.dataset.openLesson;S.view='lesson';S.step=String(S.lastLes)===String(S.les)&&!S.completedLessons.has(S.les)?(S.lastStep||0):0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.spk=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
+ if(b.dataset.openLesson!==undefined){S.pop=undefined;S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.spk=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;restoreSess(S.les);render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
   if(ans===null||ans===undefined){fb.className='fb bad';fb.textContent=T('กดฟังก่อน','Tap Play first');return}

@@ -8,7 +8,7 @@
 (function(){
 const KEY='tewthai-active',AFTER_LESSONS=3,MAX_CARDS=8;
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
-const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');return {fin:j.fin||{},seq:j.seq||0,act:j.act||{}}}catch(e){return {fin:{},seq:0,act:{}}}};
+const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');return {fin:j.fin||{},seq:j.seq||0,act:j.act||{},sess:j.sess||null}}catch(e){return {fin:{},seq:0,act:{},sess:null}}};
 let DB=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const LS=()=>window.TEWTHAI_LESSONS||{};
@@ -37,7 +37,11 @@ const waitText=(s,T)=>T(`พร้อมหลังเรียนอีก ${s
 
 // session
 const A={k:null,q:[],shown:false,n:0,got:0,total:0,retry:new Set()};
-const start=k=>{A.k=+k;A.q=cardIdx(k);A.total=A.q.length;A.shown=false;A.n=0;A.got=0;A.retry=new Set();A.end=false;
+// a round you leave half-way is kept (DB.sess), and picks up at the same phrase next time
+const keep=()=>{DB.sess={k:A.k,q:A.q,total:A.total,n:A.n,got:A.got,retry:[...A.retry]};save()};
+const start=k=>{k=+k;const o=DB.sess;A.shown=false;A.end=false;
+ if(o&&o.k===k&&o.q&&o.q.length){A.k=k;A.q=o.q;A.total=o.total;A.n=o.n;A.got=o.got;A.retry=new Set(o.retry||[])}
+ else{A.k=k;A.q=cardIdx(k);A.total=A.q.length;A.n=0;A.got=0;A.retry=new Set();keep()}
  RV()&&RV().addLesson&&RV().addLesson(A.k)};
 
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -69,11 +73,11 @@ const endHTML=App=>{const {T,S}=App;const nx=readyKeys(S.completedLessons).find(
   <div class="end-acts">${L?`<button class="btn" data-act-start="${nx}">${T(`พูดเอง บทต่อไป: บท ${nx}`,`Next Active: Lesson ${nx}`)} →</button>`:''}<button class="btn sec" id="act-x">${T('กลับหน้าแรก','Back to Home')}</button></div></section>`};
 
 // home card: the oldest lesson that is ready
-const homeHTML=App=>{const {T,S}=App;const k=readyKeys(S.completedLessons)[0];if(k===undefined)return '';const l=LS()[k],n=cardIdx(k).length;
+const homeHTML=App=>{const {T,S}=App;const rk=readyKeys(S.completedLessons),o=DB.sess,mid=o&&rk.includes(o.k)&&o.n>0;const k=mid?o.k:rk[0];if(k===undefined)return '';const l=LS()[k],n=cardIdx(k).length;
  const name=T(l.t[0].replace(/^บท ?\d+:? ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
  return `<div class="act-home"><span class="act-new">${T('ใหม่ · พูดเอง','NEW · Active mode')}</span>
   <div class="act-hrow"><span class="act-hic">${MIC}</span><div><div class="act-ht">${T(`บท ${k} กลับมาแล้ว รอบนี้พูดเอง`,`Lesson ${k} is back. Now you say it`)}</div><div class="act-hs">${name} · ${T(`ดูภาษาอังกฤษ แล้วพูดไทยเอง ${n} ประโยค`,`See the English, say ${n} phrases in Thai`)}</div></div></div>
-  <button class="act-go" data-act-start="${k}">${T(`เริ่มพูดเอง · บท ${k}`,`Start Active · Lesson ${k}`)}</button></div>`};
+  <button class="act-go" data-act-start="${k}">${mid?T(`ทำต่อ · บท ${k} (${o.n}/${o.total})`,`Continue Active · Lesson ${k} (${o.n}/${o.total})`):T(`เริ่มพูดเอง · บท ${k}`,`Start Active · Lesson ${k}`)}</button></div>`};
 
 // path: stars under a finished tile and a mic badge when Active is ready
 const tileExtra=(k,done,x,y,popped)=>{const s=status(k,done);if(!s)return '';
@@ -90,8 +94,8 @@ const click=(b,App)=>{const {S,render}=App;
  if(b.dataset.actg){const i=A.q.shift(),g=b.dataset.actg,R=RV();
   if(R&&R.grade)R.grade(A.k+':'+i,g);
   if(g==='again'&&!A.retry.has(i)){A.retry.add(i);A.q.push(i)}else{A.n++;if(g==='good'&&!A.retry.has(i))A.got++}
-  S.xp+=1;A.shown=false;
-  if(!A.q.length){A.end=true;DB.act[A.k]={d:today(),got:A.got,of:A.total};save();S.xp+=10;App.saveProgress&&App.saveProgress();if(App.confetti)setTimeout(App.confetti,150)}
+  S.xp+=1;A.shown=false;if(A.q.length)keep();
+  if(!A.q.length){A.end=true;DB.act[A.k]={d:today(),got:A.got,of:A.total};DB.sess=null;save();S.xp+=10;App.saveProgress&&App.saveProgress();if(App.confetti)setTimeout(App.confetti,150)}
   render();return true}
  return false};
 

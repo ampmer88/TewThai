@@ -6,7 +6,7 @@
 (function(){
 const KEY='tewthai-srs',DAILY_MAX=20,MIN_EASE=1.3;
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
-const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');return {cards:j.cards||{},log:j.log||{}}}catch(e){return {cards:{},log:{}}}};
+const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');return {cards:j.cards||{},log:j.log||{},sess:j.sess||null}}catch(e){return {cards:{},log:{}}}};
 let DB=load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 
@@ -18,7 +18,8 @@ const inDeck=k=>lessonIds(k).some(id=>DB.cards[id]);
 const doneToday=()=>DB.log[today()]||0;
 const dueIds=()=>{const d=today();return Object.keys(DB.cards).filter(id=>DB.cards[id].d<=d&&phrase(id)).sort((a,b)=>DB.cards[a].d-DB.cards[b].d||DB.cards[a].r-DB.cards[b].r)};
 // at most DAILY_MAX cards per sitting, so a big backlog never turns into one endless session
-const dueCount=()=>Math.min(dueIds().length,DAILY_MAX);
+const doneInSitting=()=>DB.sess&&DB.sess.day===today()?DB.sess.n:0;
+const dueCount=()=>Math.min(dueIds().length,Math.max(0,DAILY_MAX-doneInSitting()));
 const tomorrowCount=()=>{const d=today()+1;return Object.values(DB.cards).filter(c=>c.d<=d).length};
 
 // next interval in days for each rating, without changing the card
@@ -33,7 +34,11 @@ const dayLabel=(n,T)=>n===0?T('<10 นาที','<10 min'):n<30?n+T(' วัน
 
 // session state: a queue of ids; a card not yet passed ("again", or "hard" when new) goes back three places later
 const R={q:[],shown:false,n:0,ok:0};
-const start=()=>{R.q=dueIds().slice(0,dueCount());R.shown=false;R.n=0;R.ok=0;R.total=R.q.length};
+// every rating is saved as it happens; the day's count is kept too, so leaving half-way and coming
+// back today carries on at "5/12" instead of starting a new count
+const start=()=>{R.q=dueIds().slice(0,dueCount());R.shown=false;R.n=0;R.ok=0;
+ const p=DB.sess;if(p&&p.day===today()&&R.q.length){R.n=p.n;R.ok=p.ok}else if(!R.q.length)DB.sess=null;R.total=R.n+R.q.length};
+const keep=()=>{DB.sess=R.q.length?{day:today(),n:R.n,ok:R.ok}:null;save()};
 
 const html=App=>{const {T,S,fill,fillr,pb}=App;
  if(!R.q.length)return endHTML(App);
@@ -78,7 +83,7 @@ const click=(b,App)=>{const {S,say,render}=App;
  if(b.id==='rv-show'){R.shown=true;render();const p=phrase(R.q[0]);if(p&&DB.cards[R.q[0]].r>=2)say(App.fill(p.th));return true}
  if(b.dataset.rvg){const id=R.q.shift(),g=b.dataset.rvg,done=grade(id,g);R.shown=false;
   if(!done)R.q.splice(Math.min(3,R.q.length),0,id);else{R.n++;if(g!=='hard')R.ok++;S.xp+=1}
-  render();if(R.q.length)autoPlay(App);return true}
+  keep();render();if(R.q.length)autoPlay(App);return true}
  if(b.dataset.rvadd!==undefined){addLesson(+b.dataset.rvadd);start();render();if(R.q.length)autoPlay(App);return true}
  return false};
 const autoPlay=App=>{const id=R.q[0],p=phrase(id);if(p&&DB.cards[id].r<2)setTimeout(()=>App.say(App.fill(p.th),document.getElementById('rv-play')),250)};

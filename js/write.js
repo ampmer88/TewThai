@@ -25,6 +25,9 @@ const L=[
 const GROUPS=[['m','กลาง','Mid',9],['h','สูง','High',11],['l','ต่ำ','Low',24]];
 const SZ=300; // canvas logical size
 const W={g:'m',i:0,mode:'trace',strokes:[],cur:null,res:null,best:{}};
+// remembered on this device: which letter you were on, the mode and your best scores
+const WKEY='tewthai-write-state';try{const j=JSON.parse(localStorage.getItem(WKEY)||'{}');['g','i','mode','best'].forEach(k=>{if(j[k]!==undefined)W[k]=j[k]})}catch(e){}
+const saveW=()=>{try{localStorage.setItem(WKEY,JSON.stringify({g:W.g,i:W.i,mode:W.mode,best:W.best}))}catch(e){}};
 let cv=null,ctx=null,glyphMask=null,nearMask=null,maskFor='';
 const masks=()=>{if(maskFor!==cur()[0]){glyphMask=mkMask(0);nearMask=mkMask(NEAR);maskFor=cur()[0]}};
 // Fit the letter so its ink box is ~62% of the canvas height (or 70% wide), centred.
@@ -132,7 +135,8 @@ const mount=App=>{if(W.sheet){mountSheet();return}cv=document.getElementById('wc
 
 const reset=()=>{W.strokes=[];W.cur=null;W.res=null};
 // returns true if handled
-const click=(b,App)=>{
+const click=(b,App)=>{const r=click1(b,App);if(r)saveW();return r};
+const click1=(b,App)=>{
  if(b.id==='wsheet'){W.sheet=true;W.sheetAll=false;App.rerender();window.scrollTo({top:0});return true}
  if(b.id==='wsheet-clear'){if(W.ink)W.ink[cur()[0]]=[];App.rerender();return true}
  if(b.id==='wsheet-close'){W.sheet=false;App.rerender();return true}

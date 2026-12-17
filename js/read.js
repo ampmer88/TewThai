@@ -57,6 +57,9 @@ const storyHTML=App=>{const {T,pb}=App,st=STORIES[R.si];
   <p class="rd-note">${T('กดที่คำเพื่อฟังทีละคำ ลองปิดคาราโอเกะแล้วอ่านจากตัวไทยอย่างเดียว','Tap a word to hear it. Try turning karaoke off and reading the Thai only.')}</p>
   ${R.si<STORIES.length-1?`<button class="btn sec" data-rs="${R.si+1}" style="width:100%">${T('เรื่องต่อไป','Next story')} ›</button>`:''}`};
 const R={si:0,kara:true,ten:true,v:0,mode:'learn',ci:0,q:null,n:0,ok:0,seen:{}};
+// remembered on this device, so leaving the tab (or the app) keeps your place
+const RKEY='tewthai-read-state';try{Object.assign(R,JSON.parse(localStorage.getItem(RKEY)||'{}'))}catch(e){}
+const saveR=()=>{try{localStorage.setItem(RKEY,JSON.stringify(R))}catch(e){}};
 
 const vowelChips=T=>`<div class="rd-vowels">${V.map((v,i)=>`<button class="rd-v ${i===R.v?'on':''}" data-rv="${i}" aria-label="${v[5]}">${v[1]}</button>`).join('')}</div>`;
 
@@ -95,7 +98,8 @@ const html=App=>{const {T}=App;
   <p class="rd-note">${T('ตอนนี้ใช้อักษรกลางและอักษรต่ำ เสียงวรรณยุกต์จะเปลี่ยนตามความยาวสระ: สระสั้นกับอักษรกลาง = เสียงเอก (กิ gì) สระสั้นกับอักษรต่ำ = เสียงตรี (มิ mí)','Mid and low class letters only for now. Short vowels change the tone: mid class + short = low tone (กิ gì), low class + short = high tone (มิ mí).')}</p>
  </div>`};
 
-const click=(b,App)=>{
+const click=(b,App)=>{const r=click1(b,App);if(r)saveR();return r};
+const click1=(b,App)=>{
  if(b.dataset.rv!==undefined){R.v=+b.dataset.rv;R.q=null;App.rerender();if(R.mode==='learn')spell(App,C[R.ci],V[R.v]);return true}
  if(b.dataset.rc!==undefined){R.ci=+b.dataset.rc;App.rerender();spell(App,C[R.ci],V[R.v]);return true}
  if(b.id==='rd-spell'){spell(App,C[R.ci],V[R.v],b);return true}
