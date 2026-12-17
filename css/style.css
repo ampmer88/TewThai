@@ -1121,3 +1121,20 @@ body.v-home main{padding-top:0}
 .ur-tip{margin:10px 0 0;font-size:14px}.ur-tip.ok{color:light-dark(#2f5d22,#9fd18a)}.ur-tip.no{color:var(--redd)}
 .ur-ctx{font-size:13px;color:var(--mute);margin-top:6px}.ur-ctx .th{font-size:16px;color:var(--ink)}
 .ur-end .ur-emo{font-size:52px}.ur-unl{font-size:14px}
+/* unit review: round node on the path + results */
+.mtile.ur-node{width:92px;height:92px;border-radius:50%}
+.mtile.ur-node svg{width:38px;height:38px}
+.mtile.ur-node.next{background:var(--gold);color:#5a3a00;box-shadow:0 7px 0 var(--gold3),0 0 0 8px var(--bg),0 0 0 12px var(--uc);animation:urpulse 1.8s ease-in-out infinite}
+.mtile.ur-node.todo{background:light-dark(#e6d8c4,#2c231e);color:light-dark(#8a7560,#7a6a5c);cursor:default}
+.mtile.ur-node.done{background:var(--uc);color:#fff}.ur-nd{font-size:38px;font-weight:800}
+@keyframes urpulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.mtile.ur-node.next{animation:none}}
+.ur-nl{position:absolute;transform:translateX(-50%);white-space:nowrap;font:600 13px Mitr,sans-serif;color:var(--ink);background:var(--bg);padding:0 6px;border-radius:8px}
+.ur-start{color:#8a5a12}
+.ph-go svg{width:16px;height:16px}
+.ur-ring{--p:0;width:150px;height:150px;margin:16px auto 6px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--cream2) 0);display:grid;place-items:center}
+.ur-ring>span{width:118px;height:118px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ur-ring b{font:600 36px Mitr,sans-serif;line-height:1}.ur-ring small{font-size:12px;color:var(--mute);margin-top:4px}
+.ur-res{display:grid;gap:8px;margin:14px 0 4px;text-align:start}
+.ur-rrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 14px;border-radius:16px;background:var(--cream2)}
+.ur-rrow span{font-size:14px}.ur-rrow b{font:600 20px Mitr,sans-serif}.ur-rrow small{grid-column:1/-1;font-size:12px;color:var(--mute)}

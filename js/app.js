@@ -138,9 +138,12 @@ const linkPath=(a,b)=>{const h=TILE/2,rr=18;
 const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
  const dn=ks.filter(k=>S.completedLessons.has(k)).length,pct=ks.length?Math.round(dn/ks.length*100):0;
  const pi=ks.indexOf(S.pop),pts=ks.map((k,i)=>({k,x:COLS[i%COLS.length],y:i*ROW+(ks[0]===nk?84:50)+(pi>=0&&i>pi?(ks.indexOf(nk)>pi?240:200)+(ACT()&&ACT().status(S.pop,S.completedLessons)?54:0):0)}));
- const H=pts.length?pts[pts.length-1].y+TILE/2+30+(pi>=0&&pi===ks.length-1?210+(ACT()&&ACT().status(S.pop,S.completedLessons)?54:0):0):0;
+ const shift=pi>=0?(ks.indexOf(nk)>pi?240:200)+(ACT()&&ACT().status(S.pop,S.completedLessons)?54:0):0;
+ // the unit review sits on the path as a round node after the unit's last lesson
+ const urp=UR()&&UR().hasReview(ui,App)&&pts.length?{x:COLS[ks.length%COLS.length],y:ks.length*ROW+(ks[0]===nk?84:50)+shift}:null,urNext=urp&&UR().pending(S)===ui;
+ const H=urp?urp.y+TILE/2+44:pts.length?pts[pts.length-1].y+TILE/2+30+(pi>=0&&pi===ks.length-1?210+(ACT()&&ACT().status(S.pop,S.completedLessons)?54:0):0):0;
  const links=pts.slice(1).map((p,i)=>{const done=S.completedLessons.has(pts[i].k);return `<path d="${linkPath(pts[i],p)}" fill="none" stroke="${done?u.color:'var(--line)'}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" ${done?'opacity=".55"':''}/>`}).join('');
- const tiles=pts.map(p=>{const done=S.completedLessons.has(p.k),isNext=p.k===nk,l=LES[p.k];
+ const urBlock=UR()&&UR().pending(S),tiles=pts.map(p=>{const done=S.completedLessons.has(p.k),isNext=p.k===nk&&!(urBlock>=0&&urBlock<ui),l=LES[p.k];
   const cls=done?'done':isNext?'next':'todo';
   const last=p===pts[pts.length-1];
   const icon=done?GLYPH.check:isNext?GLYPH.play:p.k===0?GLYPH.sound:last?GLYPH.bolt:GLYPH.chat;
@@ -150,8 +153,7 @@ const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
  return `<div class="munit" style="--uc:${u.color}">
   <div class="mbanner"><div class="mb-t"><div class="mb-n">${T('ยูนิต','Unit')} ${ui+1} · ${T('บท','Lessons')} ${ks[0]}–${ks[ks.length-1]}</div><div class="mb-h">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</div></div>
    <div class="mb-r" style="--p:${pct}%"><span>${pct}%</span></div></div>
-  <div class="mpath" style="height:${H}px">${tiles}</div>
-  ${UR()?UR().pathHTML(ui,App):''}
+  <div class="mpath" style="height:${H}px">${tiles}${urp?UR().node(ui,App,urp.x,urp.y,urNext):''}</div>
  </div>`};
 const pathHTML=()=>{const nk=nextLessonKey();return UNITS.map((u,ui)=>unitPathHTML(u,ui,nk)).join('')};
 
@@ -162,7 +164,7 @@ const progressHTML=()=>{const nk=nextLessonKey(),ui=Math.max(0,UNITS.findIndex(u
  const stName=i=>nl&&nl.st[i]?T(nl.st[i][0],nl.st[i][1]):'';
  return `<div class="ph-top"><div class="ph-row"><div><div class="ph-hi">${T('สวัสดี!','Hi there!')}</div><div class="ph-sub">${S.track==='read'?T('สายอ่าน · อ่านไทยออก','Reading Thai · letters & words'):T('สายพูด · นักท่องเที่ยวและคนทำงานในไทย','Speaking Thai · tourists & expats')}</div></div>
   <span class="ph-xp">${IC('M13 2L4 14h7l-1 8 9-12h-7z')}${S.xp} XP</span></div>
-  <div class="ph-btns">${nl?`<button class="ph-go" data-open-lesson="${nk}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>${S.completedLessons.size?T(`เรียนต่อ บทที่ ${nk}`,`Continue Lesson ${nk}`):T(`เริ่ม บทที่ ${nk}`,`Start Lesson ${nk}`)}</button>`:''}${RV()?`<button class="ph-rv" id="rv-open">${T('ทบทวนวันนี้','Today\'s review')}${due?` <b>${due}</b>`:''}</button>`:''}</div></div>
+  <div class="ph-btns">${UR()&&UR().pending(S)>=0?UR().goBtn(App):nl?`<button class="ph-go" data-open-lesson="${nk}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>${S.completedLessons.size?T(`เรียนต่อ บทที่ ${nk}`,`Continue Lesson ${nk}`):T(`เริ่ม บทที่ ${nk}`,`Start Lesson ${nk}`)}</button>`:''}${RV()?`<button class="ph-rv" id="rv-open">${T('ทบทวนวันนี้','Today\'s review')}${due?` <b>${due}</b>`:''}</button>`:''}</div></div>
  <div class="ph-card"><div class="ph-k">${T('ยูนิต','Unit')} ${ui+1} · ${T(u.title[0],u.title[1]).replace(/^(ยูนิต|Unit)\s*\d+\s*[:·.]?\s*/,'')}</div><div class="ph-t">${T('ความคืบหน้า','Your progress')}</div>
   <div class="ph-stats"><div class="ph-s"><span class="ph-ic i1">${IC('M4 5h7v14H4zM13 5h7v14h-7z')}</span><div><div class="ph-l">${T('จบในยูนิตนี้','Lessons done')}</div><div class="ph-v v1">${ud} / ${uk.length}</div></div></div>
   <div class="ph-s"><span class="ph-ic i2">${IC('M4 12a8 8 0 1 0 3-6.3M4 4v4h4')}</span><div><div class="ph-l">${T('ประโยคที่เก็บไว้','Phrases saved')}</div><div class="ph-v v2">${saved}</div></div></div></div></div>
