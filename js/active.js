@@ -1,12 +1,12 @@
 // Active mode ("พูดเอง"), after the Assimil "second wave": a lesson you finished comes back a bit later,
 // and this time you only see the English and say the Thai yourself, then check the answer.
-// A lesson becomes ready once 3 more lessons are finished after it, or 3 days have passed since
-// you finished it, whichever comes first. Each answer is self-graded (Got it / Almost / Missed)
+// A lesson becomes ready once 3 more lessons are finished after it (time alone never unlocks it:
+// you have to keep learning). Each answer is self-graded (Got it / Almost / Missed)
 // and that grade goes into the review deck (review.js), so it sets when the phrase comes back.
 // Finishing a lesson's Active round gives that lesson its second star on the path.
 // Kept on this device (localStorage).
 (function(){
-const KEY='tewthai-active',AFTER_LESSONS=3,AFTER_DAYS=3,MAX_CARDS=8;
+const KEY='tewthai-active',AFTER_LESSONS=3,MAX_CARDS=8;
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');return {fin:j.fin||{},seq:j.seq||0,act:j.act||{}}}catch(e){return {fin:{},seq:0,act:{}}}};
 let DB=load();
@@ -24,19 +24,16 @@ const cardIdx=k=>{const l=LS()[k];if(!l||!l.PH||+k===0)return [];
  const pick=sent.length>MAX_CARDS?Array.from({length:MAX_CARDS},(_,j)=>sent[Math.floor(j*sent.length/MAX_CARDS)]):sent.concat(rest).slice(0,MAX_CARDS);
  return pick.slice(0,MAX_CARDS).map(o=>o.i).sort((a,b)=>a-b)};
 
-// how far a finished lesson is from being ready: {ready} or {lessons, days} still to go
+// how far a finished lesson is from being ready: {ready}, {done}, or {lessons} still to go
 const status=(k,done)=>{if(!done.has(+k)||!cardIdx(k).length)return null;
  if(DB.act[k])return {done:true};
  const f=DB.fin[k];
  const later=f?Object.values(DB.fin).filter(o=>o.n>f.n).length:[...done].filter(x=>x>+k).length;
- const days=f?today()-f.d:0;
- if(later>=AFTER_LESSONS||(f&&days>=AFTER_DAYS))return {ready:true};
- return {lessons:AFTER_LESSONS-later,days:f?AFTER_DAYS-days:null}};
+ if(later>=AFTER_LESSONS)return {ready:true};
+ return {lessons:AFTER_LESSONS-later}};
 const readyKeys=done=>[...done].sort((a,b)=>a-b).filter(k=>{const s=status(k,done);return s&&s.ready});
 const isDone=k=>!!DB.act[k];
-const waitText=(s,T)=>s.days!=null&&s.days<s.lessons
- ?T(`พร้อมในอีก ${s.days} วัน`,`Ready in ${s.days} day${s.days===1?'':'s'}`)
- :T(`พร้อมหลังเรียนอีก ${s.lessons} บท`,`Ready after ${s.lessons} more lesson${s.lessons===1?'':'s'}`);
+const waitText=(s,T)=>T(`พร้อมหลังเรียนอีก ${s.lessons} บท`,`Ready after ${s.lessons} more lesson${s.lessons===1?'':'s'}`);
 
 // session
 const A={k:null,q:[],shown:false,n:0,got:0,total:0,retry:new Set()};
