@@ -142,13 +142,27 @@ const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
  </div>`};
 const pathHTML=()=>{const nk=nextLessonKey();return UNITS.map((u,ui)=>unitPathHTML(u,ui,nk)).join('')};
 
+const IC=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const progressHTML=()=>{const nk=nextLessonKey(),ui=Math.max(0,UNITS.findIndex(u=>u.keys.includes(nk===undefined?lessonKeys[lessonKeys.length-1]:nk))),u=UNITS[ui],uk=u.keys.filter(k=>LES[k]),ud=uk.filter(k=>S.completedLessons.has(k)).length;
+ const due=RV()?RV().dueCount():0,saved=RV()&&RV().savedCount?RV().savedCount():0,nl=nk!==undefined?LES[nk]:null;
+ const nSt=nl?nl.st.length:0,at=nl&&String(S.lastLes)===String(nk)?Math.min(S.lastStep||0,nSt-1):0,pct=nSt?Math.round(at/nSt*100):0;
+ const stName=i=>nl&&nl.st[i]?T(nl.st[i][0],nl.st[i][1]):'';
+ return `<div class="ph-top"><div class="ph-row"><div><div class="ph-hi">${T('สวัสดี!','Hi there!')}</div><div class="ph-sub">${S.track==='read'?T('สายอ่าน · อ่านไทยออก','Reading Thai · letters & words'):T('สายพูด · นักท่องเที่ยวและคนทำงานในไทย','Speaking Thai · tourists & expats')}</div></div>
+  <span class="ph-xp">${IC('M13 2L4 14h7l-1 8 9-12h-7z')}${S.xp} XP</span></div>
+  <div class="ph-btns">${nl?`<button class="ph-go" data-open-lesson="${nk}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>${S.completedLessons.size?T(`เรียนต่อ บทที่ ${nk}`,`Continue Lesson ${nk}`):T(`เริ่ม บทที่ ${nk}`,`Start Lesson ${nk}`)}</button>`:''}${RV()?`<button class="ph-rv" id="rv-open">${T('ทบทวนวันนี้','Today\'s review')}${due?` <b>${due}</b>`:''}</button>`:''}</div></div>
+ <div class="ph-card"><div class="ph-k">${T('ยูนิต','Unit')} ${ui+1} · ${T(u.title[0],u.title[1]).replace(/^(ยูนิต|Unit)\s*\d+\s*[:·.]?\s*/,'')}</div><div class="ph-t">${T('ความคืบหน้า','Your progress')}</div>
+  <div class="ph-stats"><div class="ph-s"><span class="ph-ic i1">${IC('M4 5h7v14H4zM13 5h7v14h-7z')}</span><div><div class="ph-l">${T('จบในยูนิตนี้','Lessons done')}</div><div class="ph-v v1">${ud} / ${uk.length}</div></div></div>
+  <div class="ph-s"><span class="ph-ic i2">${IC('M4 12a8 8 0 1 0 3-6.3M4 4v4h4')}</span><div><div class="ph-l">${T('ประโยคที่เก็บไว้','Phrases saved')}</div><div class="ph-v v2">${saved}</div></div></div></div></div>
+ ${nl?`<button class="ph-next" data-open-lesson="${nk}"><span class="ph-blob" aria-hidden="true"></span><span class="ph-in"><span class="ph-k2">${T('บทต่อไป','Next lesson')}</span><span class="ph-nt">${T(nl.t[0],nl.t[1]).replace(/^(บท(ที่)?|Lesson)\s*\d+\s*[:·.]?\s*/,'')}</span>
+  <span class="ph-row2"><span class="ph-ring" style="--p:${pct}"><span><b>${at}/${nSt}</b><small>${T('ขั้น','steps')}</small></span></span>
+  <span class="ph-steps">${[0,1,2].filter(i=>nl.st[at+i]).map((i,j)=>`<span><i class="${j?'':'on'}"></i>${j?T('ต่อด้วย','Then')+': ':T('เริ่มที่','Start')+': '}${stName(at+i)}</span>`).join('')}</span></span></span></button>`:''}
+ <div class="ph-blocks"><div class="ph-b b1"><b>${S.completedLessons.size}</b><span>${T('บทเรียน','Lessons')}</span></div><div class="ph-b b2"><b>${S.xp}</b><span>XP</span></div><div class="ph-b b3"><b>${due}</b><span>${T('รอทบทวน','To review')}</span></div></div>`};
 const homeTabHTML=()=>`<section class="home mhome">
- <div class="hbar"><div class="hlogo">TewThai</div><div class="hpills"><span class="pill p-xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>${S.xp} XP</span><span class="pill p-ls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>${S.completedLessons.size}/${lessonKeys.length}</span></div></div>
- ${RV()?RV().homeHTML(App):''}
+ ${progressHTML()}
+ <h2 class="ph-units">${T('ยูนิตทั้งหมด','Your units')}</h2>
  <div class="mfield">${pathHTML()}</div>
  ${nextLessonKey()===undefined?`<p class="lead" style="text-align:center">${T('🎉 เรียนครบทุกบทที่มีอยู่แล้ว เก่งมาก!','🎉 You have finished every lesson so far. Great job!')}</p>`:''}
 </section>`;
-
 const convOpen=()=>{if(!S.cOpenU){const nk=nextLessonKey();const i=UNITS.findIndex(u=>u.keys.includes(nk));S.cOpenU=new Set([i<0?0:i])}return S.cOpenU};
 const conversationsHTML=()=>{const nk=nextLessonKey(),op=convOpen();
  const chev='<svg class="cu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
@@ -201,6 +215,7 @@ const meTabHTML=()=>{const due=RV()?RV().dueCount():0,pct=Math.round(S.completed
 </section>`};
 
 const render=()=>{saveProgress();
+ if(S.view==='lesson'){S.lastLes=S.les;S.lastStep=S.step}
  document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'')+' v-'+S.view;
  const inLesson=S.view==='lesson';
  $('tabbar').classList.toggle('hide',inLesson||S.view==='review'||S.view==='welcome');
@@ -261,7 +276,7 @@ document.addEventListener('click',e=>{
  if(S.view==='study'&&S.studySub==='read'&&window.TEWTHAI_READ&&window.TEWTHAI_READ.click(b,App))return;
  if(b.dataset.sub){S.studySub=b.dataset.sub;return render()}
  if(b.dataset.pop!==undefined){const k=+b.dataset.pop;S.pop=S.pop===k?undefined:k;render();return}
- if(b.dataset.openLesson!==undefined){S.pop=undefined;S.les=+b.dataset.openLesson;S.view='lesson';S.step=0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.spk=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
+ if(b.dataset.openLesson!==undefined){S.pop=undefined;S.les=+b.dataset.openLesson;S.view='lesson';S.step=String(S.lastLes)===String(S.les)&&!S.completedLessons.has(S.les)?(S.lastStep||0):0;S.done=new Set();S.q={i:0,ok:0,cur:null,ans:null};S.pair={n:0,ok:0,cur:null};S.rp=0;S.spk=0;S.mood=null;S.rpFail=false;S.bld=null;S.dk={};S.ans={ok:0,n:0};S.xp0=S.xp;S.t0=Date.now();S.tEnd=0;S.confetti=false;render();window.scrollTo({top:0});return}
  if(b.id==='qplay'){const Q0=data().Q0;const it=Q0[S.q.i];S.q.cur=Math.floor(Math.random()*it.o.length);return say(it.o[S.q.cur][0],b)}
  if(b.dataset.q){const Q0=data().Q0;const it=Q0[S.q.i],i=+b.dataset.q,fb=$('qfb');let ans=it.r!==undefined?S.q.cur:it.a;
   if(ans===null||ans===undefined){fb.className='fb bad';fb.textContent=T('กดฟังก่อน','Tap Play first');return}

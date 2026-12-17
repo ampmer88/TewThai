@@ -88,5 +88,6 @@ document.addEventListener('keydown',e=>{if(!document.querySelector('.rv')||e.tar
  const b=e.key===' '||e.key==='Enter'?document.getElementById('rv-show'):'1234'.includes(e.key)&&e.key?document.querySelectorAll('[data-rvg]')[+e.key-1]:null;
  if(b){e.preventDefault();b.click()}});
 
-window.TEWTHAI_REVIEW={html,homeHTML,click,addLesson,dueCount};
+const savedCount=()=>Object.keys(DB.cards).length;
+window.TEWTHAI_REVIEW={html,homeHTML,click,addLesson,dueCount,savedCount};
 })();
