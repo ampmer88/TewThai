@@ -66,7 +66,7 @@ const html=App=>{const {T}=App;if(!A)return '';if(A.end)return endHTML(App);
   ${A.shown?`<div class="rv-ans"><div class="rv-th">${App.pb(t.me).replace('class="play"','class="play mini"')} <span class="th">${esc(t.me)}</span></div><div class="ro">${esc(t.mr)}</div></div>`:`<div class="act-hint">${T('พูดออกเสียงก่อน แล้วค่อยดูคำตอบ','Say it out loud first, then check')}</div>`}</div>
   ${A.shown?`<p class="rv-ask">${T('พูดได้แค่ไหน','How did you do?')}</p><div class="rv-grades act-grades"><button class="rv-g g2" data-ur-g="good"><b>${T('ได้','Got it')}</b></button><button class="rv-g g1" data-ur-g="hard"><b>${T('เกือบ','Almost')}</b></button><button class="rv-g g0" data-ur-g="again"><b>${T('ไม่ได้','Missed')}</b></button></div>`
    :`<button class="btn rv-show" id="ur-show">${T('พูดแล้ว ดูคำตอบ','I said it — show answer')}</button>`}`}
- return `<section class="card rv ur">${head(App)}${body}</section>`};
+ return `<section class="card rv ur">${head(App)}${body}<button class="ur-leave" id="ur-x">${T('ออกก่อน · เก็บที่ทำไว้ กลับมาทำต่อได้','Leave for now · your place is saved')}</button></section>`};
 // overall %: right-first-try replies + Active 'Got it', with 'Almost' counting half
 const scoreOf=r=>{const tot=(r.rpOf||0)+(r.of||0),g=r.g||{};return tot?Math.round(((r.rp||0)+(g.good||0)+0.5*(g.hard||0))/tot*100):0};
 const endHTML=App=>{const {T}=App;const r=DB.res[A.u]||{},g=r.g||{};
@@ -95,7 +95,7 @@ const node=(ui,App,x,y,next)=>{const {T,S}=App;const done=isDone(ui),ready=unitD
  const cls=done?'done':ready?'next':'todo';
  return `${next?`<div class="mstart ur-start" style="left:${x}px;top:${y-100}px">${T('ทวนก่อนไปต่อ','Review first')}</div>`:''}<button class="mtile ur-node ${cls}" style="left:${x}px;top:${y}px" ${ready?`data-ur-start="${ui}"`:''} aria-label="${T(`ทวนท้ายยูนิต ${ui+1}`,`Unit ${ui+1} review`)}${done?' ✓':''}">${done?'<span class="ur-nd">✓</span>':ICON}</button>
  <div class="ur-nl" style="left:${x}px;top:${y+48}px">${T('ทวนท้ายยูนิต','Unit review')}${done&&r&&r.rpOf?` · ${scoreOf(r)}%`:''}</div>`};
-const goBtn=App=>{const {T,S}=App;const ui=pending(S);return `<button class="ph-go" data-ur-start="${ui}">${ICON}${T(`ทวนท้ายยูนิต ${ui+1}`,`Unit ${ui+1} review`)}</button>`};
+const goBtn=App=>{const {T,S}=App;const ui=pending(S);return `<button class="ph-go" data-ur-start="${ui}">${ICON}${DB.sess&&DB.sess.u===ui?T(`ทวนยูนิต ${ui+1} ต่อ (ขั้น ${DB.sess.st+1}/4)`,`Continue Unit ${ui+1} review (${DB.sess.st+1}/4)`):T(`ทวนท้ายยูนิต ${ui+1}`,`Unit ${ui+1} review`)}</button>`};
 
 // ---- clicks -------------------------------------------------------------------------------
 const go=(App,fn)=>{fn();keep();App.render();window.scrollTo({top:0})};
