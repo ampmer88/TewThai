@@ -10,11 +10,11 @@
 //   home  = not in Thailand: the same challenges, done at home (record yourself, a Thai friend on a call).
 // - Reading path: reading challenges (words on a menu, a message from grandma, a story aloud),
 //   unlocked by correct answers in the Read quiz.
-// - No XP: the learner just reports Done / Partly / Not yet. A finished challenge can make a
+// - XP (owner, 17 Dec): the learner reports Done (+20 XP) / Partly (+10 XP) / Not yet (nothing, kept for later). A finished challenge can make a
 //   picture card to keep or share; a photo is optional, stays in this page only and is never uploaded.
 // Kept on this device (localStorage).
 (function(){
-const KEY='tewthai-challenge',TRIP_DAYS=14,WEEK_MAX=2;
+const KEY='tewthai-challenge',TRIP_DAYS=14,WEEK_MAX=2,XP={done:20,part:10};
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000)};
 const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'{}');return {where:j.where||null,trip:j.trip||null,cur:j.cur||null,off:j.off||[],res:j.res||{},later:!!j.later,step:j.step||'brief',opt:j.opt||{photo:true,th:true,ro:true}}}catch(e){return {where:null,trip:null,cur:null,off:[],res:{},later:false,step:'brief',opt:{photo:true,th:true,ro:true}}}};
 let DB=load();
@@ -181,10 +181,10 @@ const briefHTML=(App,c)=>{const {T}=App;
 const checkHTML=(App,c)=>{const {T}=App;
  const o=(r,cls,t,d)=>`<button class="ch-res ${cls}" data-chres="${r}"><b>${t}</b><span>${d}</span></button>`;
  return `<section class="card ch">${top(App,c)}<div class="ch-hero"><span class="ch-emo" aria-hidden="true">${c.ic}</span><h2>${T('เป็นยังไงบ้าง?','How did it go?')}</h2><p>${T(c.t[0],c.t[1])}</p></div>
-  <div class="ch-ress">${o('done','r2',T('ทำได้หมด','Done'),T('พูดได้ทุกประโยค','I said all of it'))}${o('part','r1',T('ได้บางส่วน','Partly'),T('พูดได้บางประโยค ก็นับว่าเก่งแล้ว','I said some of it, and that counts'))}${o('not','r0',T('ยังไม่ได้ทำ','Not yet'),T('เก็บไว้ทำวันอื่น','Keep it for another day'))}</div>
+  <div class="ch-ress">${o('done','r2',T(`ทำได้หมด · +${XP.done} XP`,`Done · +${XP.done} XP`),T('พูดได้ทุกประโยค','I said all of it'))}${o('part','r1',T(`ได้บางส่วน · +${XP.part} XP`,`Partly · +${XP.part} XP`),T('พูดได้บางประโยค ก็นับว่าเก่งแล้ว','I said some of it, and that counts'))}${o('not','r0',T('ยังไม่ได้ทำ','Not yet'),T('เก็บไว้ทำวันอื่น','Keep it for another day'))}</div>
   <button class="btn sec ch-back" id="ch-brief">‹ ${T('ดูประโยคอีกครั้ง','See the lines again')}</button></section>`};
 const photoHTML=(App,c)=>{const {T}=App;
- return `<section class="card ch">${top(App,c)}<div class="ch-hero"><span class="ch-emo" aria-hidden="true">🎉</span><h2>${T('ภารกิจสำเร็จ!','Mission complete!')}</h2><p>${T('อยากใส่รูปในการ์ดไหม? ไม่ใส่ก็ได้','Want a photo on your card? You can skip it.')}</p></div>
+ return `<section class="card ch">${top(App,c)}<div class="ch-hero"><span class="ch-emo" aria-hidden="true">🎉</span><h2>${T('ภารกิจสำเร็จ!','Mission complete!')}</h2><div class="ch-xp">+${(DB.res[DB.last]||{}).xp||0} XP</div><p>${T('อยากใส่รูปในการ์ดไหม? ไม่ใส่ก็ได้','Want a photo on your card? You can skip it.')}</p></div>
   <label class="ch-ph${photo?' has':''}">${photo?`<img src="${photo.src}" alt="">`:`<span class="ch-phic">${CAM}</span><b>${T('เลือกรูป','Choose a photo')}</b><span>${T('เช่น ขนมที่ซื้อ หรือร้านที่ไป','e.g. your snack, or the place you went')}</span>`}<input type="file" accept="image/*" id="ch-file" hidden></label>
   <p class="ch-small">${T('รูปใช้ทำการ์ดเท่านั้น ไม่อัปโหลด ไม่เก็บไว้ในแอป และตัดข้อมูลตำแหน่งออก','The photo is only used for your card: it is not uploaded or kept in the app, and location data is removed.')}</p>
   <button class="btn ch-main" id="ch-make">${photo?T('ทำการ์ดของฉัน','Make my card'):T('ทำการ์ด (ไม่ใส่รูป)','Make my card without a photo')}</button>
@@ -250,7 +250,7 @@ const click=(b,App)=>{const {S,T}=App;
  if(b.id==='ch-copy'){const c=byId(DB.cur);try{navigator.clipboard.writeText(c.W[0]);b.textContent=T('คัดลอกแล้ว ✓','Copied ✓')}catch(e){}return true}
  if(b.dataset.chres){const r=b.dataset.chres;
   if(r==='not'){DB.later=true;DB.step='brief';save();goHome(App);return true}
-  DB.res[DB.cur]={d:today(),r};DB.last=DB.cur;DB.cur=null;DB.later=false;save();clearMedia();if(App.confetti)setTimeout(App.confetti,150);show(App,'photo');return true}
+  S.xp+=XP[r];App.saveProgress&&App.saveProgress();DB.res[DB.cur]={d:today(),r,xp:XP[r]};DB.last=DB.cur;DB.cur=null;DB.later=false;save();clearMedia();if(App.confetti)setTimeout(App.confetti,150);show(App,'photo');return true}
  if(b.id==='ch-nophoto'){photo=null;App.render();return true}
  if(b.id==='ch-make'){show(App,'card');makeCard(App);return true}
  if(b.dataset.chopt){DB.opt[b.dataset.chopt]=!DB.opt[b.dataset.chopt];save();App.render();makeCard(App);return true}
