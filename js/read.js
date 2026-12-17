@@ -47,16 +47,15 @@ const SYL={};C.forEach(c=>V.forEach(v=>{SYL[syl(c,v)]=rom(c,v)}));
 const wordTh=w=>w.replace(/-/g,''),wordRo=w=>w.split('-').map(x=>{if(!(x in SYL))throw new Error('untaught syllable '+x);return SYL[x]}).join('-');
 const lineTh=l=>l.split(' ').map(wordTh).join(' ');
 const storyHTML=App=>{const {T,pb}=App,st=STORIES[R.si];
- return `<div class="rd-stlist">${STORIES.map((x,i)=>`<button class="vchip" data-rs="${i}" aria-pressed="${i===R.si}">${i+1}. ${wordTh(x.t)}</button>`).join('')}</div>
-  <div class="rd-story"><h3>${wordTh(st.t)} <span class="rd-sten">${st.en}</span></h3>
-   <div class="row" style="margin:4px 0 10px;gap:8px;flex-wrap:wrap"><button class="btn" id="rd-stplay">▶ ${T('ฟังทั้งเรื่อง','Play story')}</button>
-    <button class="wmode" data-rk aria-pressed="${R.kara}">${T('คาราโอเกะ','Karaoke')}</button><button class="wmode" data-ren aria-pressed="${R.ten}">${T('คำแปล','English')}</button></div>
+ return `<div class="rd-stlist">${STORIES.map((x,i)=>`<button class="rd-sch" data-rs="${i}" aria-pressed="${i===R.si}">${i+1}. ${wordTh(x.t)}</button>`).join('')}</div>
+  <div class="rd-story"><div class="rd-sthead"><div><div class="rd-stn">${T(`เรื่องที่ ${R.si+1} · ${st.l.length} บรรทัด`,`Story ${R.si+1} · ${st.l.length} lines`)}</div><h3>${st.en}</h3></div><button class="rd-stall" id="rd-stplay">▶ ${T('ฟังทั้งเรื่อง','Read it all')}</button></div>
+   <div class="rd-sttog"><button class="rd-tg" data-rk aria-pressed="${R.kara}">${T('คาราโอเกะ','Karaoke')}</button><button class="rd-tg" data-ren aria-pressed="${R.ten}">${T('คำแปล','English')}</button></div>
    ${st.l.map((ln,i)=>`<div class="rd-line">${pb(lineTh(ln[0])).replace('class="play"','class="play mini"')}
     <div><div class="rd-words">${ln[0].split(' ').map(w=>`<button class="rd-w" data-rw="${wordTh(w)}"><span class="th">${wordTh(w)}</span>${R.kara?`<span class="ro">${wordRo(w)}</span>`:''}</button>`).join('')}</div>
     ${R.ten?`<div class="rd-en">${ln[1]}</div>`:''}</div></div>`).join('')}
-   <p class="rd-note">${T('กดที่คำเพื่อฟังทีละคำ ลองปิดคาราโอเกะแล้วอ่านจากตัวไทยอย่างเดียว','Tap a word to hear it. Try turning karaoke off and reading the Thai only.')}</p>
-   ${R.si<STORIES.length-1?`<button class="btn sec" data-rs="${R.si+1}" style="width:100%">${T('เรื่องต่อไป','Next story')} ›</button>`:''}
-  </div>`};
+  </div>
+  <p class="rd-note">${T('กดที่คำเพื่อฟังทีละคำ ลองปิดคาราโอเกะแล้วอ่านจากตัวไทยอย่างเดียว','Tap a word to hear it. Try turning karaoke off and reading the Thai only.')}</p>
+  ${R.si<STORIES.length-1?`<button class="btn sec" data-rs="${R.si+1}" style="width:100%">${T('เรื่องต่อไป','Next story')} ›</button>`:''}`};
 const R={si:0,kara:true,ten:true,v:0,mode:'learn',ci:0,q:null,n:0,ok:0,seen:{}};
 
 const vowelChips=T=>`<div class="rd-vowels">${V.map((v,i)=>`<button class="rd-v ${i===R.v?'on':''}" data-rv="${i}" aria-label="${v[5]}">${v[1]}</button>`).join('')}</div>`;
@@ -80,19 +79,19 @@ const newQ=()=>{const v=V[R.v],pool=C.map(c=>({c,v}));const ans=pool[Math.floor(
  const dis=new Set([rom(ans.c,ans.v)]);const opts=[rom(ans.c,ans.v)];
  const cands=[...C.map(c=>rom(c,ans.v)),...V.map(v=>rom(ans.c,v))].sort(()=>Math.random()-.5);
  for(const o of cands){if(opts.length>=4)break;if(!dis.has(o)){dis.add(o);opts.push(o)}}
- R.q={s:syl(ans.c,ans.v),a:rom(ans.c,ans.v),opts:opts.sort(()=>Math.random()-.5),pick:null}};
+ R.q={s:syl(ans.c,ans.v),eq:ans.c[0]+' + '+ans.v[1],a:rom(ans.c,ans.v),opts:opts.sort(()=>Math.random()-.5),pick:null}};
 
 const quizHTML=App=>{const {T}=App;if(!R.q)newQ();const q=R.q;
- return `<div class="rd-quiz"><div class="rd-lbl">${T('อ่านว่าอะไร?','How do you read this?')}</div><div class="rd-q">${q.s}</div>
+ return `<div class="rd-quiz"><div class="rd-qtop"><span>${T('อ่านว่าอะไร?','How do you read this?')}</span><span class="rd-score">${T('ถูก','Correct')} ${R.ok}/${R.n}</span></div>
+  <div class="rd-qcard"><div class="rd-q">${q.s}</div><div class="rd-qeq">${q.eq}</div></div>
   <div class="rd-opts">${q.opts.map(o=>`<button class="opt rd-o ${q.pick!=null?(o===q.a?'ok':o===q.pick?'no':''):''}" data-ro="${o}" ${q.pick!=null?'disabled':''}><span class="ro">${o}</span></button>`).join('')}</div>
   <div class="fb ${q.pick!=null?(q.pick===q.a?'good':'bad'):''}" id="rdfb">${q.pick!=null?(q.pick===q.a?T('ถูก!','Right!'):T(`ยังไม่ใช่ อ่านว่า ${q.a}`,`Not quite — it's ${q.a}`))+(WORDS[q.s]?` · ${q.s} = ${WORDS[q.s]}`:''):''}</div>
-  <div class="rd-score">${T('ถูก','Correct')} ${R.ok}/${R.n}</div>
-  ${q.pick!=null?`<button class="btn" id="rd-next">${T('ข้อต่อไป','Next')}</button>`:''}</div>`};
+  ${q.pick!=null?`<button class="btn rd-next" id="rd-next">${T('ข้อต่อไป','Next')}</button>`:''}</div>`};
 
 const html=App=>{const {T}=App;
  return `<div class="rd">
     <div class="rd-tabs" role="group"><button class="rd-tab" data-rm="learn" aria-pressed="${R.mode==='learn'}">${T('ผสมคำ','Blend')}</button><button class="rd-tab" data-rm="quiz" aria-pressed="${R.mode==='quiz'}">${T('ทดสอบอ่าน','Read quiz')}</button><button class="rd-tab" data-rm="story" aria-pressed="${R.mode==='story'}">${T('เรื่องสั้น','Stories')}</button></div>
-  ${R.mode==='learn'?learnHTML(App):R.mode==='quiz'?vowelChips(T)+`<div class="wcard">${quizHTML(App)}</div>`:`<div class="wcard">${storyHTML(App)}</div>`}
+  ${R.mode==='learn'?learnHTML(App):R.mode==='quiz'?quizHTML(App)+`<div class="rd-lab">${T('เลือกสระที่จะฝึก','Practise a vowel')}</div>`+vowelChips(T):storyHTML(App)}
   <p class="rd-note">${T('ตอนนี้ใช้อักษรกลางและอักษรต่ำ เสียงวรรณยุกต์จะเปลี่ยนตามความยาวสระ: สระสั้นกับอักษรกลาง = เสียงเอก (กิ gì) สระสั้นกับอักษรต่ำ = เสียงตรี (มิ mí)','Mid and low class letters only for now. Short vowels change the tone: mid class + short = low tone (กิ gì), low class + short = high tone (มิ mí).')}</p>
  </div>`};
 

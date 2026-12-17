@@ -74,8 +74,7 @@ function views(App){
   ${S.pair.n>=window.TEWTHAI_PAIR_N?'':`<div class="big popts">${[D.a,D.b].map(x=>`<button class="opt" data-pair="${x.th}"><div class="th">${x.th}</div><div class="ro">${x.ro}</div><div class="en">${x.en}</div></button>`).join('')}</div>`}
   <div class="fb" id="pairfb"></div>
   `},
- ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
-  ${[1,4,5].map(i=>{const p=PH[i];return `<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="row"><button class="btn mic" data-mic="${i}">${T('● พูด','● Speak')}</button><span class="heard" id="h${i}"></span></div></div>`}).join('')}
+ ()=>window.TEWTHAI_SPEAK_STEP(App,PH,[1,4,5])+`
   <p class="note">${T('ในแอปจริงจะอัดเสียงแล้วเปิดเทียบกับเสียงเจ้าของภาษา หน้านี้ใช้การแปลงเสียงเป็นข้อความ และใช้ได้เฉพาะบางเบราว์เซอร์','The real app records you and plays it beside a native speaker. This uses speech-to-text instead, which only works in some browsers.')}</p>`,
  ()=>{const r=RP[Math.min(S.rp,RP.length-1)],MC=window.TEWTHAI_LESSONS[8];if(S.rpFail)return window.TEWTHAI_MOOD_FAIL(App,MC);if(S.rp>=RP.length)return window.TEWTHAI_MOOD_END(App,MC,RP);if(S.rp>=RP.length)return `<h2>${T('สั่งสำเร็จ!','Order complete!')}</h2><p class="lead">${T('คุณสั่งกะเพราหมูไข่ดาว ได้อาหารแล้ว','You got your basil pork with a fried egg.')}</p><button class="btn sec" id="rpreset">${T('เล่นอีกครั้ง','Play again')}</button>`;
   return `<h2>${T('บทสนทนาจำลอง','Role-play')} ${S.rp+1}/${RP.length}</h2><p class="lead">${T('คุณคือลูกค้า เลือกสิ่งที่จะพูด','You are the customer. Choose what to say.')}</p>${window.TEWTHAI_MOOD_BAR(App,MC,r)}

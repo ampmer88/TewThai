@@ -45,6 +45,13 @@ window.TEWTHAI_PHRASE_CMP=function(App,p,sp,slang){
 window.TEWTHAI_PHRASE_DECK=function(App,PH,spoken,slang){return window.TEWTHAI_DECK(App,'ph',PH.map((p,j)=>window.TEWTHAI_PHRASE_CMP(App,p,(spoken||[])[j],slang)),{unit:['วลี','phrase']})};
 // Sounds drill: a fixed set of 5 listen-and-pick questions.
 window.TEWTHAI_PAIR_N=5;
+window.TEWTHAI_SPEAK_STEP=function(App,PH,SPEAK){const {T,S,pb,fill,fillr}=App;const n=SPEAK.length,k=Math.min(S.spk||0,n-1),i=SPEAK[k],p=PH[i];
+   return `<div class="lb-sub">${T(`ข้อ ${k+1} จาก ${n}`,`${k+1} of ${n}`)}</div><h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังก่อน แล้วกดไมค์พูดตาม','Listen first, then tap the mic and say it.')}</p>
+   <div class="spk-card">${pb(fill(p.th))}<div><div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="en">${p.en}</div></div></div>
+   <div class="spk-stage"><button class="spk-mic mic" data-mic="${i}" aria-label="${T('พูด','Speak')}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div class="plab">${T('แตะแล้วพูด','Tap and speak')}</div></div>
+   <div class="heard spk-res" id="h${i}" aria-live="polite"></div>
+   <div class="pdots">${SPEAK.map((_,j)=>`<button class="pd pdot ${j<k?'ok':j===k?'cur':''}" data-spk="${j}" aria-label="${T('ข้อ','Phrase')} ${j+1}"></button>`).join('')}</div>
+   ${k<n-1?`<button class="btn sec spk-next" data-spk="${k+1}">${T('ประโยคต่อไป','Next phrase')} ›</button>`:''}`};
 window.TEWTHAI_PAIR_STATUS=function(App){const {T,S}=App;const p=S.pair,N=window.TEWTHAI_PAIR_N;
  const dots=Array.from({length:N},(_,i)=>`<span class="pd ${i<p.n?(p.res&&p.res[i]?'ok':'no'):i===p.n&&p.cur?'cur':''}"></span>`).join('');
  if(p.n>=N)return `<div class="pdots">${dots}</div><div class="pdone"><div class="score">${p.ok}/${N}</div><div>${p.ok===N?T('เยี่ยมมาก! แยกเสียงได้ครบทุกข้อ','Perfect! You heard every one right.'):p.ok>=3?T('ดีมาก ลองอีกรอบให้ได้เต็ม','Nice! Try again for a perfect score.'):T('ฟังอีกรอบนะ ค่อยๆ ฟังความต่าง','Have another go and listen for the difference.')}</div><button class="btn sec" id="pair-reset">${T('ฝึกอีกรอบ','Practise again')}</button></div>`;
@@ -137,8 +144,7 @@ window.TEWTHAI_MAKE_STANDARD_LESSON=function(App,cfg){
    ${window.TEWTHAI_PAIR_STATUS(App)}
    ${S.pair.n>=window.TEWTHAI_PAIR_N?'':`<div class="big popts"><button class="opt" data-pair="${D.a.th}"><div class="th">${D.a.th}</div><div class="ro">${D.a.ro}</div><div class="en">${D.a.en}</div></button><button class="opt" data-pair="${D.b.th}"><div class="th">${D.b.th}</div><div class="ro">${D.b.ro}</div><div class="en">${D.b.en}</div></button></div>`}
    <div class="fb" id="pairfb"></div>`},
-  ()=>`<h2>${T('พูดตาม','Say it yourself')}</h2><p class="lead">${T('ฟังต้นฉบับ แล้วกดไมค์พูดตาม','Listen, then tap the mic and say it.')}</p>
-   ${SPEAK.map(i=>{const p=PH[i];return `<div class="ph">${pb(fill(p.th))}<div class="th">${fill(p.th)}</div><div class="ro">${fillr(p.ro)}</div><div class="row"><button class="btn mic" data-mic="${i}">${T('● พูด','● Speak')}</button><span class="heard" id="h${i}"></span></div></div>`}).join('')}`,
+  ()=>window.TEWTHAI_SPEAK_STEP(App,PH,SPEAK),
   ()=>{const r=RP[Math.min(S.rp,RP.length-1)],BG=cfg.bargain;
    if(S.rpFail)return window.TEWTHAI_MOOD_FAIL(App,cfg);
    if(S.rp>=RP.length)return window.TEWTHAI_MOOD_END(App,cfg,RP);
