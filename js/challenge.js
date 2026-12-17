@@ -108,6 +108,8 @@ const setWhere=w=>{if(w==='trip'){if(DB.where!=='trip')DB.trip=today()}else DB.t
 const atHome=c=>!isRead(c)&&where()==='home';
 
 const unlocked=(c,App)=>{if(isRead(c)){const R=RD();return !!R&&(R.state.ok||0)>=c.ok}
+ // a unit's main challenge waits for that unit's review (unitreview.js), when there is one
+ const UR=window.TEWTHAI_UNITREVIEW;if(c.main&&UR&&!UR.isDone(c.u))return false;
  return c.need.every(k=>App.S.completedLessons.has(k))};
 const eligible=App=>{const read=App.S.track==='read',trip=where()==='trip';
  return (read?READ:SPEAK).filter(c=>!DB.res[c.id]&&(read||trip||c.main)&&unlocked(c,App))};
