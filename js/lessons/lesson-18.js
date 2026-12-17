@@ -41,8 +41,8 @@ const cfg={
    "t": "gen"
   },
   {
-   "th": "ห้องน้ำตัน#",
-   "ro": "hɔ̂ng-náam dtan #",
+   "th": "ชักโครกตัน#",
+   "ro": "chák-krôok dtan #",
    "en": "The toilet is blocked.",
    "t": "gen"
   },
@@ -117,8 +117,8 @@ const cfg={
    "ɛɛ mâi yen ləəi #"
   ],
   [
-   "น้ำอุ่นไม่มา#",
-   "nám ùn mâi maa #"
+   "น้ำไม่อุ่นเลย#",
+   "nám mâi ùn ləəi #"
   ],
   [
    "น้ำไม่มา#",
@@ -126,21 +126,18 @@ const cfg={
   ],
   null,
   [
-   "ชักโครกตัน#",
-   "chák-krôok dtan #"
+   "โถส้วมตัน#",
+   "tǒo-sûam dtan #"
   ],
   [
-   "เน็ตไม่ได้#",
-   "nét mâi dâi #"
+   "เน็ตใช้ไม่ได้#",
+   "nét chái mâi dâi #"
   ],
   [
    "ห้องหนึ่งศูนย์สอง#",
    "hɔ̂ng nʉ̀ng sǔun sɔ̌ɔng #"
   ],
-  [
-   "ขอผ้าเช็ดตัวอีก#",
-   "kɔ̌ɔ phâa-chét-dtua ìik #"
-  ],
+  null,
   null,
   [
    "ส่งช่างมาหน่อย#",
@@ -157,8 +154,8 @@ const cfg={
   null,
   null,
   [
-   "ด่วนหน่อยนะ#",
-   "dùan nɔ̀i ná #"
+   "เร็วๆ หน่อยนะ#",
+   "reo-reo nɔ̀i ná #"
   ]
  ],
  "RP": [
@@ -264,8 +261,8 @@ const cfg={
      "Right — permission for the technician to enter."
     ],
     [
-     "ห้องน้ำตัน#",
-     "hɔ̂ng-náam dtan #",
+     "ชักโครกตัน#",
+     "chák-krôok dtan #",
      0,
      "ไม่ได้ตอบคำถาม",
      "That doesn't answer."
@@ -392,8 +389,8 @@ const cfg={
    "v": "มีไรอีกมั้ย",
    "vr": "mii rai ìik mái",
    "ve": "Anything else?",
-   "m": "เน็ตไม่ได้ด้วย#",
-   "mr": "nét mâi dâi dûai #",
+   "m": "เน็ตก็ใช้ไม่ได้#",
+   "mr": "nét gɔ̂ɔ chái mâi dâi #",
    "me": "Internet's down too.",
    "n": [
     "\"เน็ต\" ใช้แทน \"ไวไฟ\" และ \"อินเทอร์เน็ต\"",

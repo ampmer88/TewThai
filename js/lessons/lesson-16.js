@@ -102,17 +102,14 @@ const cfg={
   }
  ],
  "spoken": [
-  [
-   "ลดได้มั้ย#",
-   "lót dâi mái #"
-  ],
+  null,
   [
    "ลดหน่อยนะ#",
    "lót nɔ̀i ná #"
   ],
   [
-   "สุดเท่าไหร่#",
-   "sùt tâo-rài #"
+   "ลดสุดได้เท่าไหร่#",
+   "lót sùt dâi tâo-rài #"
   ],
   [
    "สองร้อยได้มั้ย#",
@@ -127,7 +124,10 @@ const cfg={
    "ยังแพงอ่ะ#",
    "yang pɛɛng à #"
   ],
-  null,
+  [
+   "ร้านอื่นถูกกว่า#",
+   "ráan ʉ̀ʉn tùuk gwàa #"
+  ],
   [
    "งั้นไม่เอาดีกว่า#",
    "ngán mâi ao dii gwàa #"
@@ -137,10 +137,13 @@ const cfg={
    "oo-kee #"
   ],
   [
-   "แถมหน่อยดิ",
-   "tɛ̌ɛm nɔ̀i dì"
+   "แถมหน่อย#",
+   "tɛ̌ɛm nɔ̀i #"
   ],
-  null,
+  [
+   "มีเงินสดไม่เยอะ#",
+   "mii ngən-sòt mâi yə́ #"
+  ],
   null,
   [
    "ขอคิดก่อน#",
@@ -360,8 +363,8 @@ const cfg={
    "v": "แปดร้อยจ้า",
    "vr": "bpɛ̀ɛt-rɔ́ɔi jâa",
    "ve": "800!",
-   "m": "ลดได้มั้ย#",
-   "mr": "lót dâi mái #",
+   "m": "ลดได้ไหม#",
+   "mr": "lót dâi mǎi #",
    "me": "Any discount?",
    "n": [
     "\"จ้า\" เป็นคำลงท้ายที่แม่ค้าใช้บ่อย ฟังดูเป็นกันเอง",
@@ -392,12 +395,12 @@ const cfg={
    "v": "ไม่ได้อ่ะ ทุนไม่ถึง",
    "vr": "mâi dâi à, tun mâi tʉ̌ng",
    "ve": "Can't — below cost.",
-   "m": "สุดเท่าไหร่#",
-   "mr": "sùt tâo-rài #",
+   "m": "ลดสุดได้เท่าไหร่#",
+   "mr": "lót sùt dâi tâo-rài #",
    "me": "What's the lowest?",
    "n": [
-    "\"สุด\" ย่อมาจาก \"ราคาสุดท้าย\"",
-    "\"sùt\" is short for \"raa-kaa sùt-táai\" (final price)."
+    "\"ลดสุด\" คือลดได้มากที่สุด ใช้ถามราคาต่ำสุดที่ร้านยอมขาย",
+    "\"lót sùt\" means the biggest discount — the lowest price they will take."
    ]
   },
   {
@@ -420,12 +423,12 @@ const cfg={
    "v": "ใส่ถุงมั้ย",
    "vr": "sài tǔng mái",
    "ve": "Need a bag?",
-   "m": "แถมหน่อยดิ#",
-   "mr": "tɛ̌ɛm nɔ̀i dì #",
+   "m": "แถมหน่อย#",
+   "mr": "tɛ̌ɛm nɔ̀i #",
    "me": "Throw something in?",
    "n": [
-    "\"ดิ\" ทำให้ประโยคฟังเป็นกันเองแบบขอเล่นๆ",
-    "\"dì\" makes it a playful, casual request."
+    "\"แถม\" คือขอของเพิ่มฟรี \"หน่อย\" ทำให้ฟังเป็นการขอแบบสุภาพ",
+    "\"tɛ̌ɛm\" is asking for a free extra; \"nɔ̀i\" softens it into a polite ask."
    ]
   },
   {

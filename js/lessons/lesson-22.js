@@ -123,7 +123,10 @@ const cfg={
   null,
   null,
   null,
-  null
+  [
+   "กูกลับละนะ",
+   "guu glàp lá ná"
+  ]
  ],
  "RP": [
   {

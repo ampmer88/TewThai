@@ -89,8 +89,8 @@ const cfg={
    "t": "gen"
   },
   {
-   "th": "มีทอนไหม#",
-   "ro": "mii tɔɔn mǎi #",
+   "th": "มีเงินทอนไหม#",
+   "ro": "mii ngən-tɔɔn mǎi #",
    "en": "Do you have change?",
    "t": "gen"
   },
@@ -153,8 +153,8 @@ const cfg={
    "jɔ̀ɔt nîi lɛ̀ #"
   ],
   [
-   "ข้างหน้าจอดเลย#",
-   "kâang-nâa jɔ̀ɔt ləəi #"
+   "จอดข้างหน้านี้เลย#",
+   "jɔ̀ɔt kâang-nâa níi ləəi #"
   ],
   null,
   [
@@ -211,8 +211,8 @@ const cfg={
      "Right — Bangkok taxis should use the meter. You can always ask."
     ],
     [
-     "มีทอนไหม#",
-     "mii tɔɔn mǎi #",
+     "มีเงินทอนไหม#",
+     "mii ngən-tɔɔn mǎi #",
      0,
      "ยังไม่ถึงตอนจ่ายเงิน",
      "It is not time to pay yet."
@@ -314,8 +314,8 @@ const cfg={
    "me": "Do you have change? (holding a 500)",
    "o": [
     [
-     "มีทอนไหม#",
-     "mii tɔɔn mǎi #",
+     "มีเงินทอนไหม#",
+     "mii ngən-tɔɔn mǎi #",
      1,
      "ถูกต้อง ถามก่อนยื่นแบงก์ใหญ่ แท็กซี่หลายคันไม่ค่อยมีเงินทอน",
      "Right — ask before handing over a big note; many drivers carry little change."

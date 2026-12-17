@@ -164,10 +164,7 @@ const cfg={
    "ไปตลาดป่ะ#",
    "bpai dtà-làat bpà #"
   ],
-  [
-   "ป้ายหน้าจอด#",
-   "bpâai nâa jɔ̀ɔt #"
-  ],
+  null,
   null
  ],
  "RP": [

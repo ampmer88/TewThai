@@ -83,8 +83,8 @@ const cfg={
    "t": "gen"
   },
   {
-   "th": "ก่อนอาหารหรือหลังอาหาร#",
-   "ro": "gɔ̀ɔn aa-hǎan rʉ̌ʉ lǎng aa-hǎan #",
+   "th": "ก่อนอาหารหรือหลังอาหาร#?",
+   "ro": "gɔ̀ɔn aa-hǎan rʉ̌ʉ lǎng aa-hǎan #?",
    "en": "Before or after meals?",
    "t": "gen"
   },
@@ -142,8 +142,8 @@ const cfg={
   ],
   null,
   [
-   "ก่อนหรือหลังข้าว#",
-   "gɔ̀ɔn rʉ̌ʉ lǎng kâao #"
+   "ก่อนหรือหลังอาหาร#?",
+   "gɔ̀ɔn rʉ̌ʉ lǎng aa-hǎan #?"
   ],
   [
    "กินแล้วง่วงมั้ย#",
@@ -273,8 +273,8 @@ const cfg={
    "me": "Before or after meals?",
    "o": [
     [
-     "ก่อนอาหารหรือหลังอาหาร#",
-     "gɔ̀ɔn aa-hǎan rʉ̌ʉ lǎng aa-hǎan #",
+     "ก่อนอาหารหรือหลังอาหาร#?",
+     "gɔ̀ɔn aa-hǎan rʉ̌ʉ lǎng aa-hǎan #?",
      1,
      "ถูกต้อง",
      "Correct."

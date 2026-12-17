@@ -128,10 +128,7 @@ const cfg={
    "แป๊บเดียวเอง#",
    "bpɛ́p diao eeng #"
   ],
-  [
-   "เดินไหวมั้ย#",
-   "dəən wǎi mái #"
-  ],
+  null,
   null,
   [
    "ไปไง#",
@@ -150,8 +147,8 @@ const cfg={
    "fàng dtrong-kâam ... #"
   ],
   [
-   "ติด...#",
-   "dtìt ... #"
+   "ติดกับ...#",
+   "dtìt gàp ... #"
   ],
   [
    "ตรงไปแล้วขวา#",
@@ -373,12 +370,12 @@ const cfg={
    "v": "ไม่ไกล แป๊บเดียวเอง",
    "vr": "mâi glai, bpɛ́p diao eeng",
    "ve": "Not far, just a sec away.",
-   "m": "เดินไหวมั้ย#",
-   "mr": "dəən wǎi mái #",
-   "me": "Walkable?",
+   "m": "เดินไปได้ไหม#",
+   "mr": "dəən bpai dâi mǎi #",
+   "me": "Can I walk there?",
    "n": [
-    "\"แป๊บเดียว\" ใช้ได้ทั้งเวลาและระยะทางสั้นๆ ส่วน \"เดินไหว\" คือเดินไปได้ไม่เหนื่อยเกิน",
-    "\"bpɛ́p diao\" means \"just a moment\" — for time or distance. \"dəən wǎi\" = walkable without too much effort."
+    "\"แป๊บเดียว\" ใช้ได้ทั้งเวลาและระยะทางสั้นๆ ส่วน \"เดินไปได้ไหม\" ใช้ถามว่าไกลเกินเดินไหม",
+    "\"bpɛ́p diao\" means \"just a moment\" — for time or distance. \"dəən bpai dâi mǎi\" asks if it is close enough to walk."
    ]
   },
   {

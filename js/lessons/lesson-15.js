@@ -95,8 +95,8 @@ const cfg={
    "t": "gen"
   },
   {
-   "th": "จ่ายโอนได้ไหม#",
-   "ro": "jàai oon dâi mǎi #",
+   "th": "โอนได้ไหม#",
+   "ro": "oon dâi mǎi #",
    "en": "Can I pay by transfer (QR)?",
    "t": "gen"
   },
@@ -301,8 +301,8 @@ const cfg={
    "me": "Can I pay by transfer?",
    "o": [
     [
-     "จ่ายโอนได้ไหม#",
-     "jàai oon dâi mǎi #",
+     "โอนได้ไหม#",
+     "oon dâi mǎi #",
      1,
      "ถูกต้อง ร้านส่วนใหญ่มี QR ให้สแกน",
      "Right — most stalls have a QR code."
