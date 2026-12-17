@@ -10,7 +10,7 @@ const setTrack=t=>{S.track=t;try{localStorage.setItem('tewthai-track',t)}catch(e
 try{const j=JSON.parse(localStorage.getItem(PROG_KEY)||'null');if(j){S.xp=+j.xp||0;S.completedLessons=new Set(j.done||[])}}catch(e){}
 let progSaved='';
 const saveProgress=()=>{const v=JSON.stringify({xp:S.xp,done:[...S.completedLessons]});if(v===progSaved)return;progSaved=v;try{localStorage.setItem(PROG_KEY,v)}catch(e){}};
-const RV=()=>window.TEWTHAI_REVIEW;
+const RV=()=>window.TEWTHAI_REVIEW,ACT=()=>window.TEWTHAI_ACTIVE;
 const UNITS=[
  {title:['ยูนิต 1 ทักทายและแนะนำตัว','Unit 1 Greetings & intros'],keys:[0,1,2,3,4],color:'#d42a1f'},
  {title:['ยูนิต 2 ชีวิตประจำวัน','Unit 2 Daily life'],keys:[5,6,7],color:'#6b3f2a'},
@@ -88,6 +88,7 @@ const floatXP=n=>{const d=document.createElement('div');d.className='xpfloat';d.
 const win=n=>{S.xp+=n;S.ans.ok++;S.ans.n++;sfx(true);floatXP(n);const x=document.querySelector('.lb-xp');if(x)x.textContent='⭐ '+S.xp};
 const miss=()=>{S.ans.n++;sfx(false)};
 App.win=win;App.miss=miss;App.say=(t,b)=>say(t,b);App.rerender=()=>render();App.render=()=>render();
+App.confetti=()=>confetti();App.saveProgress=()=>saveProgress();
 const confetti=()=>{if(reduced())return;const box=document.createElement('div');box.className='confetti';const C=['#d42a1f','#ffc531','#6b3f2a','#f08a7e','#fbe3e0','#c48f00'];
  box.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.2).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('');
  document.body.appendChild(box);setTimeout(()=>box.remove(),3400);if(S.sfx){sfx(true);setTimeout(()=>sfx(true),180)}};
@@ -125,16 +126,16 @@ const linkPath=(a,b)=>{const h=TILE/2,rr=18;
  return `M ${a.x+d*h} ${a.y} H ${b.x-d*rr} Q ${b.x} ${a.y} ${b.x} ${a.y+rr} V ${b.y-h}`};
 const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
  const dn=ks.filter(k=>S.completedLessons.has(k)).length,pct=ks.length?Math.round(dn/ks.length*100):0;
- const pi=ks.indexOf(S.pop),pts=ks.map((k,i)=>({k,x:COLS[i%COLS.length],y:i*ROW+(ks[0]===nk?84:50)+(pi>=0&&i>pi?(ks.indexOf(nk)>pi?240:200):0)}));
- const H=pts.length?pts[pts.length-1].y+TILE/2+30+(pi>=0&&pi===ks.length-1?210:0):0;
+ const pi=ks.indexOf(S.pop),pts=ks.map((k,i)=>({k,x:COLS[i%COLS.length],y:i*ROW+(ks[0]===nk?84:50)+(pi>=0&&i>pi?(ks.indexOf(nk)>pi?240:200)+(ACT()&&ACT().status(S.pop,S.completedLessons)?54:0):0)}));
+ const H=pts.length?pts[pts.length-1].y+TILE/2+30+(pi>=0&&pi===ks.length-1?210+(ACT()&&ACT().status(S.pop,S.completedLessons)?54:0):0):0;
  const links=pts.slice(1).map((p,i)=>{const done=S.completedLessons.has(pts[i].k);return `<path d="${linkPath(pts[i],p)}" fill="none" stroke="${done?u.color:'var(--line)'}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" ${done?'opacity=".55"':''}/>`}).join('');
  const tiles=pts.map(p=>{const done=S.completedLessons.has(p.k),isNext=p.k===nk,l=LES[p.k];
   const cls=done?'done':isNext?'next':'todo';
   const last=p===pts[pts.length-1];
   const icon=done?GLYPH.check:isNext?GLYPH.play:p.k===0?GLYPH.sound:last?GLYPH.bolt:GLYPH.chat;
   const name=T(l.t[0].replace(/^บท ?\d+ ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
-  const pop=S.pop===p.k?`<div class="mpop" style="top:${p.y+TILE/2+18}px;left:${Math.min(Math.max(p.x-130,0),PATH_W-260)}px"><i style="left:${p.x-Math.min(Math.max(p.x-130,0),PATH_W-260)}px"></i><div class="mp-n">${T('บท','Lesson')} ${p.k}${done?' · '+T('เรียนจบแล้ว','done'):''}</div><div class="mp-t">${name}</div><div class="mp-s">${T(l.s[0],l.s[1])}</div><button class="btn mp-go" data-open-lesson="${p.k}">${done?T('เรียนอีกครั้ง','Practise again'):T('เริ่มเรียน','Start')}</button></div>`:'';
-  return `${isNext?`<div class="mstart" style="left:${p.x}px;top:${p.y-TILE/2-44}px">${T('เริ่ม','START')}</div>`:''}<button class="mtile ${cls}" style="left:${p.x}px;top:${p.y}px" data-pop="${p.k}" aria-expanded="${S.pop===p.k}" aria-label="${T('บท','Lesson')} ${p.k}: ${name}${done?' ✓':''}">${icon}</button>${pop}`}).join('');
+  const pop=S.pop===p.k?`<div class="mpop" style="top:${p.y+TILE/2+18}px;left:${Math.min(Math.max(p.x-130,0),PATH_W-260)}px"><i style="left:${p.x-Math.min(Math.max(p.x-130,0),PATH_W-260)}px"></i><div class="mp-n">${T('บท','Lesson')} ${p.k}${done?' · '+T('เรียนจบแล้ว','done'):''}</div><div class="mp-t">${name}</div><div class="mp-s">${T(l.s[0],l.s[1])}</div><button class="btn mp-go" data-open-lesson="${p.k}">${done?T('เรียนอีกครั้ง','Practise again'):T('เริ่มเรียน','Start')}</button>${ACT()?ACT().popExtra(p.k,S.completedLessons,T):''}</div>`:'';
+  return `${isNext?`<div class="mstart" style="left:${p.x}px;top:${p.y-TILE/2-44}px">${T('เริ่ม','START')}</div>`:''}<button class="mtile ${cls}" style="left:${p.x}px;top:${p.y}px" data-pop="${p.k}" aria-expanded="${S.pop===p.k}" aria-label="${T('บท','Lesson')} ${p.k}: ${name}${done?' ✓':''}">${icon}</button>${ACT()?ACT().tileExtra(p.k,S.completedLessons,p.x,p.y,S.pop===p.k):''}${pop}`}).join('');
  return `<div class="munit" style="--uc:${u.color}">
   <div class="mbanner"><div class="mb-t"><div class="mb-n">${T('ยูนิต','Unit')} ${ui+1} · ${T('บท','Lessons')} ${ks[0]}–${ks[ks.length-1]}</div><div class="mb-h">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</div></div>
    <div class="mb-r" style="--p:${pct}%"><span>${pct}%</span></div></div>
@@ -153,7 +154,7 @@ const progressHTML=()=>{const nk=nextLessonKey(),ui=Math.max(0,UNITS.findIndex(u
  <div class="ph-card"><div class="ph-k">${T('ยูนิต','Unit')} ${ui+1} · ${T(u.title[0],u.title[1]).replace(/^(ยูนิต|Unit)\s*\d+\s*[:·.]?\s*/,'')}</div><div class="ph-t">${T('ความคืบหน้า','Your progress')}</div>
   <div class="ph-stats"><div class="ph-s"><span class="ph-ic i1">${IC('M4 5h7v14H4zM13 5h7v14h-7z')}</span><div><div class="ph-l">${T('จบในยูนิตนี้','Lessons done')}</div><div class="ph-v v1">${ud} / ${uk.length}</div></div></div>
   <div class="ph-s"><span class="ph-ic i2">${IC('M4 12a8 8 0 1 0 3-6.3M4 4v4h4')}</span><div><div class="ph-l">${T('ประโยคที่เก็บไว้','Phrases saved')}</div><div class="ph-v v2">${saved}</div></div></div></div></div>
- ${nl?`<button class="ph-next" data-open-lesson="${nk}"><span class="ph-blob" aria-hidden="true"></span><span class="ph-in"><span class="ph-k2">${T('บทต่อไป','Next lesson')}</span><span class="ph-nt">${T(nl.t[0],nl.t[1]).replace(/^(บท(ที่)?|Lesson)\s*\d+\s*[:·.]?\s*/,'')}</span>
+ ${ACT()?ACT().homeHTML(App):''}${nl?`<button class="ph-next" data-open-lesson="${nk}"><span class="ph-blob" aria-hidden="true"></span><span class="ph-in"><span class="ph-k2">${T('บทต่อไป','Next lesson')}</span><span class="ph-nt">${T(nl.t[0],nl.t[1]).replace(/^(บท(ที่)?|Lesson)\s*\d+\s*[:·.]?\s*/,'')}</span>
   <span class="ph-row2"><span class="ph-ring" style="--p:${pct}"><span><b>${at}/${nSt}</b><small>${T('ขั้น','steps')}</small></span></span>
   <span class="ph-steps">${[0,1,2].filter(i=>nl.st[at+i]).map((i,j)=>`<span><i class="${j?'':'on'}"></i>${j?T('ต่อด้วย','Then')+': ':T('เริ่มที่','Start')+': '}${stName(at+i)}</span>`).join('')}</span></span></span></button>`:''}
  <div class="ph-blocks"><div class="ph-b b1"><b>${S.completedLessons.size}</b><span>${T('บทเรียน','Lessons')}</span></div><div class="ph-b b2"><b>${S.xp}</b><span>XP</span></div><div class="ph-b b3"><b>${due}</b><span>${T('รอทบทวน','To review')}</span></div></div>`};
@@ -218,7 +219,7 @@ const render=()=>{saveProgress();
  if(S.view==='lesson'){S.lastLes=S.les;S.lastStep=S.step}
  document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'')+' v-'+S.view;
  const inLesson=S.view==='lesson';
- $('tabbar').classList.toggle('hide',inLesson||S.view==='review'||S.view==='welcome');
+ $('tabbar').classList.toggle('hide',inLesson||S.view==='review'||S.view==='active'||S.view==='welcome');
  $('steps').classList.toggle('show',inLesson);
  $('lessonnav').classList.toggle('show',inLesson);
  document.querySelectorAll('#tabbar .tab').forEach(b=>b.setAttribute('aria-pressed',!inLesson&&b.dataset.tab===S.view));
@@ -228,6 +229,7 @@ const render=()=>{saveProgress();
   if(S.view==='welcome'){$('ttl').textContent='TewThai';$('sub').textContent='';$('main').innerHTML=welcomeHTML();}
   else if(S.view==='home'){$('ttl').textContent='TewThai';$('sub').textContent=T('เรียนพูดไทยสำหรับนักท่องเที่ยวและคนต่างชาติ','Learn Thai — for tourists & expats');$('main').innerHTML=homeTabHTML();}
   else if(S.view==='study'){$('ttl').textContent='TewThai';$('sub').textContent=T('บทเรียนทั้งหมด','All lessons');$('main').innerHTML=studyTabHTML();if(S.studySub==='write'&&window.TEWTHAI_WRITE)window.TEWTHAI_WRITE.mount(App);}
+  else if(S.view==='active'&&ACT()){$('ttl').textContent=T('พูดเอง','Active mode');$('sub').textContent=T('ดูภาษาอังกฤษ แล้วพูดไทยเอง','See the English, say the Thai yourself');$('main').innerHTML=ACT().html(App);}
   else if(S.view==='review'&&RV()){$('ttl').textContent=T('ทบทวนวันนี้','Today\'s review');$('sub').textContent=T('ทวนประโยคที่เรียนแล้ว ก่อนจะลืม','Go over phrases you have learned, just before you forget them');$('main').innerHTML=RV().html(App);}
   else {$('ttl').textContent=T('โปรไฟล์ของคุณ','Your profile');$('sub').textContent=S.track==='read'?T('ผู้เรียน TewThai · สายอ่าน','TewThai learner · Reading'):T('ผู้เรียน TewThai · สายพูด','TewThai learner · Speaking');$('main').innerHTML=meTabHTML();}
   return;
@@ -241,7 +243,7 @@ const render=()=>{saveProgress();
   <div class="lb-step">${T("บท","Lesson")} ${S.les} · ${T(L().st[S.step][0],L().st[S.step][1])}</div>`;
  $('steps').innerHTML=L().st.map((s,i)=>`<button data-step="${i}" class="${i===S.step?'on':S.done.has(i)?'done':''}">${i+1}. ${S.en?s[1]:s[0]}</button>`).join('');
  $('main').innerHTML=`<section class="card">${L().v[S.step]()}</section>`;
- if(S.step===L().st.length-1){S.completedLessons.add(S.les);RV()&&RV().addLesson(S.les);saveProgress();if(!S.confetti){S.confetti=true;setTimeout(confetti,150)}}
+ if(S.step===L().st.length-1){S.completedLessons.add(S.les);RV()&&RV().addLesson(S.les);ACT()&&ACT().noteDone(S.les);saveProgress();if(!S.confetti){S.confetti=true;setTimeout(confetti,150)}}
  $('back').disabled=S.step===0;$('back').setAttribute('aria-label',T('ย้อน','Back'));
  const last=S.step===L().st.length-1,bldOpen=L().st[S.step][1]==='Build it'&&S.bld&&S.bld.i<S.bld.items.length;
  $('next').textContent=last?T('เสร็จสิ้น','Finish'):bldOpen?T('ข้าม','Skip'):T('ต่อไป','Continue');
@@ -266,6 +268,7 @@ document.addEventListener('click',e=>{
  if(b.id==='go-home'){if(S.step>0&&S.step<L().st.length-1)return openLeave();S.view='study';render();window.scrollTo({top:0});return}
  if(b.id==='leave-stay')return closeLeave();
  if(RV()&&RV().click(b,App))return;
+ if(ACT()&&ACT().click(b,App))return;
  if(b.id==='leave-go'){closeLeave();S.view='study';render();window.scrollTo({top:0});return}
  if(b.dataset.tab){S.view=b.dataset.tab;render();window.scrollTo({top:0});return}
  if(b.dataset.cunit!==undefined){const o=convOpen(),i=+b.dataset.cunit;o.has(i)?o.delete(i):o.add(i);return render()}

@@ -89,5 +89,6 @@ document.addEventListener('keydown',e=>{if(!document.querySelector('.rv')||e.tar
  if(b){e.preventDefault();b.click()}});
 
 const savedCount=()=>Object.keys(DB.cards).length;
-window.TEWTHAI_REVIEW={html,homeHTML,click,addLesson,dueCount,savedCount};
+const card=id=>DB.cards[id]||null;
+window.TEWTHAI_REVIEW={html,homeHTML,click,addLesson,dueCount,savedCount,card,plan,grade,dayLabel};
 })();
