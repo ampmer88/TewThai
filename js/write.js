@@ -22,14 +22,26 @@ const L=[
  ['ส','sɔ̌ɔ sʉ̌a','เสือ','tiger','h'],['ห','hɔ̌ɔ hìip','หีบ','chest','h'],['ฬ','lɔɔ jù-laa','จุฬา','kite','l'],
  ['อ','ɔɔ àang','อ่าง','basin','m'],['ฮ','hɔɔ nók-hûuk','นกฮูก','owl','l']
 ];
-const GROUPS=[['m','กลาง','Mid',9],['h','สูง','High',11],['l','ต่ำ','Low',24]];
+// Vowels: written around a consonant, shown here on a dotted circle ◌ (the usual placeholder).
+// [form, Paiboon, Thai name, English hint, 'v']. Only the vowel's own strokes are scored, not the ◌.
+const VW=[
+ ['◌ะ','a','สระอะ','short "a"','v'],['◌า','aa','สระอา','long "aa"','v'],['◌ิ','i','สระอิ','short "i"','v'],['◌ี','ii','สระอี','long "ee"','v'],
+ ['◌ึ','ʉ','สระอึ','short "ue"','v'],['◌ื','ʉʉ','สระอือ','long "ue" (with อ after)','v'],['◌ุ','u','สระอุ','short "u"','v'],['◌ู','uu','สระอู','long "oo"','v'],
+ ['เ◌','ee','สระเอ','"ay", written before','v'],['แ◌','ɛɛ','สระแอ','"a" in cat, written before','v'],['โ◌','oo','สระโอ','"o", written before','v'],
+ ['ใ◌','ai','ไม้ม้วน','"ai" (only 20 words)','v'],['ไ◌','ai','ไม้มลาย','"ai", written before','v'],['◌ำ','am','สระอำ','"am"','v'],['◌ั','a','ไม้หันอากาศ','short "a" before a final','v']
+];
+L.push(...VW);
+const CARRIER='◌',isV=c=>c[4]==='v';
+// where the ◌ sits inside a vowel form (after เ แ โ ใ ไ, at the start otherwise), with the font already set by fit()
+const carrierX=(x,ch,px)=>px+x.measureText(ch.slice(0,ch.indexOf(CARRIER))).width;
+const GROUPS=[['m','อักษรกลาง','Mid',9],['h','อักษรสูง','High',11],['l','อักษรต่ำ','Low',24],['v','สระ','Vowels',VW.length]];
 const SZ=300; // canvas logical size
 const W={g:'m',i:0,mode:'trace',strokes:[],cur:null,res:null,best:{}};
 // remembered on this device: which letter you were on, the mode and your best scores
 const WKEY='tewthai-write-state';try{const j=JSON.parse(localStorage.getItem(WKEY)||'{}');['g','i','mode','best'].forEach(k=>{if(j[k]!==undefined)W[k]=j[k]})}catch(e){}
 const saveW=()=>{try{localStorage.setItem(WKEY,JSON.stringify({g:W.g,i:W.i,mode:W.mode,best:W.best}))}catch(e){}};
 let cv=null,ctx=null,glyphMask=null,nearMask=null,maskFor='';
-const masks=()=>{if(maskFor!==cur()[0]){glyphMask=mkMask(0);nearMask=mkMask(NEAR);maskFor=cur()[0]}};
+const masks=()=>{if(maskFor!==cur()[0]){glyphMask=mkMask(0);nearMask=mkMask(isV(cur())?NEAR_V:NEAR);maskFor=cur()[0]}};
 // Fit the letter so its ink box is ~62% of the canvas height (or 70% wide), centred.
 const fit=(x,ch)=>{x.font=`100px ${FONT}`;x.textAlign='left';x.textBaseline='alphabetic';let m=x.measureText(ch);
  const h=(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)||70,w=(m.actualBoundingBoxRight+m.actualBoundingBoxLeft)||60;
@@ -41,7 +53,7 @@ const cur=()=>lettersOf(W.g)[W.i];
 
 // Printable A4 practice sheet: 1 row of solid letters, 4 rows to trace (faint), 3 empty rows.
 const sheetPage=c=>{const cells=(cls,n=8)=>Array.from({length:n},()=>`<div class="a4c ${cls}">${cls==='blank'?'':c[0]}</div>`).join('');
- return `<div class="a4"><div class="a4hd"><div class="a4big">${c[0]}</div><div><div class="a4name">${c[0]} ${c[2]} <span>${c[1]}</span></div><div class="a4mean">${c[3]} · ${({m:'Mid',h:'High',l:'Low'})[c[4]]} class</div></div><div class="a4brand">TewThai</div></div>
+ return `<div class="a4"><div class="a4hd"><div class="a4big">${c[0]}</div><div><div class="a4name">${c[0]} ${c[2]} <span>${c[1]}</span></div><div class="a4mean">${c[3]} · ${({m:'Mid class',h:'High class',l:'Low class',v:'Vowel'})[c[4]]}</div></div><div class="a4brand">TewThai</div></div>
   <div class="a4grid">${cells('solid')}${cells('trace')}${cells('trace')}${cells('trace')}${cells('trace')}${cells('blank')}${cells('blank')}${cells('blank')}</div>
   <div class="a4ft">Name: ______________________ &nbsp; Date: ____________</div></div>`};
 window.TEWTHAI_SHEET=sheetPage;
@@ -66,34 +78,42 @@ const mountSheet=()=>{const page=document.querySelector('.a4wrap.drawable .a4');
 const html=App=>{if(W.sheet)return sheetHTML(App);const {T}=App,list=lettersOf(W.g),c=cur(),r=W.res;
  const stars=n=>[0,1,2].map(i=>`<span class="wstar ${i<n?'on':''}">★</span>`).join('');
  return `<div class="wr">
- <div class="vchips" role="group" aria-label="${T('กลุ่มอักษร','Letter group')}">${GROUPS.map(([k,th,en,n])=>`<button class="vchip" data-wg="${k}" aria-pressed="${W.g===k}">${T('อักษร'+th,en)} · ${n}</button>`).join('')}</div>
+ <div class="vchips" role="group" aria-label="${T('กลุ่มอักษร','Letter group')}">${GROUPS.map(([k,th,en,n])=>`<button class="vchip" data-wg="${k}" aria-pressed="${W.g===k}">${T(th,en)} · ${n}</button>`).join('')}</div>
  <div class="wletters">${list.map((x,i)=>`<button class="wl ${i===W.i?'on':''} ${W.best[x[0]]?'done':''}" data-wi="${i}" aria-label="${x[1]}">${x[0]}</button>`).join('')}</div>
  <div class="wcard">
   <div class="whd"><div><div class="wname"><span class="wbig">${c[0]}</span> <span class="ro">${c[1]}</span></div><div class="wmean">${c[2]} · ${c[3]}</div></div>
-   ${App.pb(c[0]+' '+c[2])}</div>
+   ${App.pb(isV(c)?c[2]:c[0]+' '+c[2])}</div>
   <div class="wmodes" role="group">
    <button class="wmode" data-wm="trace" aria-pressed="${W.mode==='trace'}">${T('ลากตามเส้น','Trace')}</button>
    <button class="wmode" data-wm="write" aria-pressed="${W.mode==='write'}">${T('เขียนเอง','Write')}</button>
   </div>
   <div class="wstage"><canvas id="wcv" width="${SZ}" height="${SZ}" aria-label="${T('พื้นที่เขียน','Writing area')}"></canvas></div>
   <div class="fb ${r?(r.pass?'good':'bad'):''}" id="wfb">${r?`${stars(r.stars)} ${r.pass?T('เยี่ยม!','Nice!'):T('ลองอีกครั้ง','Try again')} · ${T('ครอบคลุม','covered')} ${r.cov}% · ${T('แม่นยำ','accuracy')} ${r.pre}%`
-   :W.mode==='trace'?T('ลากนิ้วตามตัวอักษรสีจาง เริ่มที่หัว (วงกลมเล็ก) ก่อน','Trace over the faint letter. Thai letters usually start at the little loop (the "head").')
+   :W.mode==='trace'&&isV(c)?T('ลากนิ้วตามสระสีจาง ไม่ต้องลากวงกลมจุด','Trace over the faint vowel. Skip the dotted circle.'):W.mode==='write'&&isV(c)?T('เขียนสระจากความจำ ข้างวงกลมจุด แล้วกดตรวจ','Write the vowel from memory next to the dotted circle, then tap Check.'):W.mode==='trace'?T('ลากนิ้วตามตัวอักษรสีจาง เริ่มที่หัว (วงกลมเล็ก) ก่อน','Trace over the faint letter. Thai letters usually start at the little loop (the "head").')
    :T('เขียนตัวอักษรจากความจำ แล้วกดตรวจ','Write the letter from memory, then tap Check.')}</div>
   <div class="wbtns"><button class="btn sec" id="wclear">${T('ล้าง','Clear')}</button><button class="btn" id="wcheck">${T('ตรวจ','Check')}</button><button class="btn sec" id="wnext">${T('ตัวถัดไป','Next letter')} ›</button></div>
  </div>
  <button class="btn sec wsheet-btn" id="wsheet">${T('แผ่นฝึกเขียน A4 (พิมพ์ได้)','Printable A4 practice sheet')}</button>
- <p class="lead wnote">${T('อักษรกลาง/สูง/ต่ำ มีผลต่อเสียงวรรณยุกต์ ยังไม่ต้องจำตอนนี้','The class (mid/high/low) affects tones when reading — you don\'t need to memorise it yet.')}</p>
+ <p class="lead wnote">${isV(c)?T('วงกลมจุด ◌ คือที่ของพยัญชนะ เขียนเฉพาะสระ ไม่ต้องลากวงกลม','The dotted circle ◌ marks where a consonant goes. Write only the vowel, not the circle.'):T('อักษรกลาง/สูง/ต่ำ มีผลต่อเสียงวรรณยุกต์ ยังไม่ต้องจำตอนนี้','The class (mid/high/low) affects tones when reading — you don\'t need to memorise it yet.')}</p>
  </div>`};
 
 const mkMask=(lw)=>{const c=document.createElement('canvas');c.width=c.height=SZ;const x=c.getContext('2d');
- x.fillStyle='#000';x.strokeStyle='#000';const [px,py]=fit(x,cur()[0]);
- x.lineJoin='round';x.lineWidth=lw;x.fillText(cur()[0],px,py);if(lw)x.strokeText(cur()[0],px,py);
+ x.fillStyle='#000';x.strokeStyle='#000';const ch=cur()[0],[px,py]=fit(x,ch);
+ if(isV(cur())){ // the vowel's strokes only: draw the whole form, wipe out the ◌, then widen for the "near" mask
+  x.fillText(ch,px,py);x.globalCompositeOperation='destination-out';x.lineWidth=5;x.fillText(CARRIER,carrierX(x,ch,px),py);x.strokeText(CARRIER,carrierX(x,ch,px),py);x.globalCompositeOperation='source-over';
+  if(lw){const d=document.createElement('canvas');d.width=d.height=SZ;const y=d.getContext('2d');for(let a=0;a<360;a+=15)for(const r of [lw/2,lw]){y.drawImage(c,r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180))}y.drawImage(c,0,0);return y.getImageData(0,0,SZ,SZ).data}
+  return x.getImageData(0,0,SZ,SZ).data}
+ x.lineJoin='round';x.lineWidth=lw;x.fillText(ch,px,py);if(lw)x.strokeText(ch,px,py);
  return x.getImageData(0,0,SZ,SZ).data};
 
 const drawGrid=()=>{ctx.clearRect(0,0,SZ,SZ);ctx.fillStyle='#fffaf2';ctx.fillRect(0,0,SZ,SZ);
  for(let i=1;i<12;i++){const p=i*SZ/12;ctx.strokeStyle=i%3?'#f6ead9':'#ead2bf';ctx.lineWidth=1;
   ctx.beginPath();ctx.moveTo(p,0);ctx.lineTo(p,SZ);ctx.stroke();ctx.beginPath();ctx.moveTo(0,p);ctx.lineTo(SZ,p);ctx.stroke()}};
-const drawGlyph=(col)=>{ctx.fillStyle=col;const [px,py]=fit(ctx,cur()[0]);ctx.fillText(cur()[0],px,py)};
+const drawGlyph=(col)=>{const ch=cur()[0];const [px,py]=fit(ctx,ch);
+ if(isV(cur())){const c=document.createElement('canvas');c.width=c.height=SZ;const x=c.getContext('2d');x.font=ctx.font;x.fillStyle=col;x.fillText(ch,px,py);
+  x.globalCompositeOperation='destination-out';x.lineWidth=5;x.fillText(CARRIER,carrierX(x,ch,px),py);x.strokeText(CARRIER,carrierX(x,ch,px),py);
+  ctx.fillStyle='#d9d2c8';ctx.fillText(CARRIER,carrierX(ctx,ch,px),py);ctx.drawImage(c,0,0);return}
+ ctx.fillStyle=col;ctx.fillText(ch,px,py)};
 const drawInk=(col)=>{ctx.strokeStyle=col;ctx.lineWidth=14;ctx.lineCap='round';ctx.lineJoin='round';
  [...W.strokes,W.cur].filter(Boolean).forEach(s=>{ctx.beginPath();s.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke()})};
 const paint=()=>{if(!ctx)return;drawGrid();
@@ -104,13 +124,14 @@ const paint=()=>{if(!ctx)return;drawGrid();
 // 1) Ink is also tried after scaling/moving it onto the letter's box (size/position don't matter).
 // 2) A letter pixel counts as covered if the ink passes within ~20px of it.
 // 3) Ink counts as accurate if it stays within ~20px of the letter.
-const NEAR=20,THICK=30;
+// vowels are small and differ by a short stroke (ิ/ี, ุ/ู, เ/แ), so they are checked more tightly
+const NEAR=20,THICK=30,NEAR_V=10,THICK_V=16;
 const bbox=(m)=>{let x0=SZ,y0=SZ,x1=0,y1=0;for(let y=0;y<SZ;y+=2)for(let x=0;x<SZ;x+=2)if(m[(y*SZ+x)*4+3]>128){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return [x0,y0,x1,y1]};
 const inkMask=(strokes,lw)=>{const c=document.createElement('canvas');c.width=c.height=SZ;const x=c.getContext('2d');
  x.strokeStyle='#000';x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';
  strokes.forEach(s=>{x.beginPath();s.forEach((p,j)=>j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.length===1)x.lineTo(s[0][0]+.1,s[0][1]);x.stroke()});
  return x.getImageData(0,0,SZ,SZ).data};
-const rawScore=strokes=>{const wide=inkMask(strokes,THICK),thin=inkMask(strokes,8);let g=0,gc=0,k=0,kn=0;
+const rawScore=strokes=>{const wide=inkMask(strokes,isV(cur())?THICK_V:THICK),thin=inkMask(strokes,8);let g=0,gc=0,k=0,kn=0;
  for(let i=3;i<wide.length;i+=8){if(glyphMask[i]>128){g++;if(wide[i]>128)gc++}if(thin[i]>128){k++;if(nearMask[i]>128)kn++}}
  return {cov:g?gc/g:0,pre:k?kn/k:0}};
 const aligned=strokes=>{const pts=strokes.flat();if(!pts.length)return strokes;
@@ -119,9 +140,10 @@ const aligned=strokes=>{const pts=strokes.flat();if(!pts.length)return strokes;
  let sx=(gx1-gx0)/iw,sy=(gy1-gy0)/ih;const r=sx/sy;if(r>1.5)sx=sy*1.5;if(r<1/1.5)sy=sx*1.5; // keep the shape roughly
  const cx=(gx0+gx1)/2,cy=(gy0+gy1)/2,icx=(ix0+ix1)/2,icy=(iy0+iy1)/2;
  return strokes.map(s=>s.map(p=>[cx+(p[0]-icx)*sx,cy+(p[1]-icy)*sy]))};
-const score=()=>{masks();const a=rawScore(W.strokes),b=rawScore(aligned(W.strokes));
+// vowels: where the mark sits next to the ◌ is part of the answer, so no resizing/moving of the ink
+const score=()=>{masks();const a=rawScore(W.strokes),b=isV(cur())?a:rawScore(aligned(W.strokes));
  const f=o=>Math.min(o.cov,o.pre),best=f(b)>f(a)?b:a,sc=f(best);
- const pass=best.cov>=0.65&&best.pre>=0.65;const stars=!pass?0:sc>=0.9?3:sc>=0.78?2:1;
+ const pass=isV(cur())?best.cov>=0.85&&best.pre>=0.7:best.cov>=0.65&&best.pre>=0.65;const stars=!pass?0:sc>=0.9?3:sc>=0.78?2:1;
  return {cov:Math.round(best.cov*100),pre:Math.round(best.pre*100),pass,stars}};
 
 const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*SZ/r.width,(e.clientY-r.top)*SZ/r.height]};
