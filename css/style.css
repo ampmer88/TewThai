@@ -1166,3 +1166,8 @@ body.v-home main{padding-top:0}
 .rp-hear{text-align:center;margin:6px 0 14px}
 .rp .ur-opt .th{font-size:22px}
 .rp .big-emoji{font-size:56px;line-height:1.2;text-align:center}
+/* bottom menu: colour icons (style A); the tabs you're not on are muted so the bar stays calm */
+.tab .ic svg.tic{width:36px;height:36px;transition:filter .15s,opacity .15s}
+.tab[aria-pressed=false] .ic svg.tic{filter:grayscale(1);opacity:.7}
+:root[data-theme=dark] .tab[aria-pressed=false] .ic svg.tic{filter:grayscale(1) brightness(1.8);opacity:.75}
+.tab[aria-pressed=true] .ic svg.tic{transform:translateY(-1px)}
