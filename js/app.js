@@ -1,6 +1,9 @@
 // TewThai lesson engine — drives whichever lessons are registered in window.TEWTHAI_LESSONS
 (function(){
 const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,slow:(()=>{try{return localStorage.getItem('tewthai-slow')!=='0'}catch(e){return true}})(),ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,dk:{},ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
+// remember the learner's settings (voice ครับ/ค่ะ, explanation language, karaoke, sound) between visits
+const PREF_KEY='tewthai-prefs';try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');for(const k of ['male','ro','en','sfx'])if(typeof p[k]==='boolean')S[k]=p[k]}catch(e){}
+let prefSaved='';const savePrefs=()=>{const v=JSON.stringify({male:S.male,ro:S.ro,en:S.en,sfx:S.sfx});if(v===prefSaved)return;prefSaved=v;try{localStorage.setItem(PREF_KEY,v)}catch(e){}};
 // XP and finished lessons are kept on this device
 const PROG_KEY='tewthai-progress';
 try{S.track=localStorage.getItem('tewthai-track')}catch(e){S.track=null}
@@ -229,7 +232,7 @@ const meTabHTML=()=>{const due=RV()?RV().dueCount():0,pct=Math.round(S.completed
  ${settingsHTML()}
 </section>`};
 
-const render=()=>{saveProgress();
+const render=()=>{saveProgress();savePrefs();
  if(S.view==='lesson'){S.lastLes=S.les;S.lastStep=S.step}
  document.body.className=(S.en?'lang-en':'lang-th')+(S.ro?'':' hide-ro')+(S.view==='lesson'?' inles':'')+' v-'+S.view;
  const inLesson=S.view==='lesson';
