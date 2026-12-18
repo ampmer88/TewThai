@@ -1144,3 +1144,25 @@ body.v-home main{padding-top:0}
 /* small phones: keep the page subtitle clear of the food picture on the right */
 @media (max-width:400px){.top p{padding-right:76px}}
 .srow.ch-srow>.seg{margin-inline-start:0;width:100%}
+/* Read track: phrase packs on Home + pack screen */
+.rp-card{margin:18px 0 0;border-radius:28px;background:light-dark(#2f6b4f,#1f4636);color:#fff;padding:16px;box-shadow:0 6px 0 light-dark(#1f4a37,#132c22)}
+.rp-card.lock{background:light-dark(#6d5a48,#3a2f27);box-shadow:0 6px 0 light-dark(#4f4034,#241d18)}
+.rp-tag{display:inline-block;background:rgba(255,255,255,.92);color:#2f3b33;border-radius:999px;padding:3px 10px;font:600 12px Mitr,sans-serif}
+.rp-tag2{display:block;width:max-content;max-width:100%;margin:10px auto 2px;background:var(--cream2);color:var(--ink)}
+.rp-hd{display:flex;gap:12px;align-items:center;margin-top:12px}
+.rp-e{font-size:30px;line-height:1;flex:none}
+.rp-hd .rp-e{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.rp-t{font:600 20px Mitr,sans-serif;line-height:1.25}.rp-s{font-size:13px;opacity:.9;margin-top:2px}
+.rp-pv{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rp-pv li{background:rgba(255,255,255,.16);border-radius:12px;padding:4px 10px;font-size:15px}
+.rp-go{width:100%;margin-top:14px}.rp-card .btn:not(.sec){background:var(--gold);color:#4a3000;box-shadow:0 5px 0 var(--gold3)}
+.rp-list{display:grid;gap:8px}
+.rp-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.rp-row .rp-e{font-size:22px}.rp-rt{flex:1;font-weight:600}.rp-st{font-size:13px;color:var(--mute)}
+.rp-row.done .rp-st{color:var(--green,#2f8a4f);font-weight:800;font-size:18px}.rp-row.lock{opacity:.55;cursor:default}
+.rp-note{text-align:center;font-size:13px;color:var(--mute)}
+.rp-k{color:var(--red);font-weight:inherit}
+.rp-lines{display:grid;gap:10px}.rp-kn{font-size:12px;color:var(--mute);margin-top:2px}
+.rp-hear{text-align:center;margin:6px 0 14px}
+.rp .ur-opt .th{font-size:22px}
+.rp .big-emoji{font-size:56px;line-height:1.2;text-align:center}
