@@ -1182,3 +1182,16 @@ body.v-home main{padding-top:0}
 .mtile.done .li.ld{--tb:var(--uc)}
 .mtile.next .li.ld{--tb:var(--gold)}
 .mtile.todo .li.ld{--tb:light-dark(#e6d8c4,#2c231e);filter:none;opacity:1}
+/* Home cards: style A colour icons sit straight on the card, no circle or tile behind them */
+:is(.ch-mic,.ch-hic,.ch-phic,.ur-hic,.act-hic,.rv-hi,.ph-ic):has(>.aic){background:none!important;box-shadow:none!important;border:0!important;border-radius:0}
+:is(.ch-hic,.ur-hic,.act-hic,.rv-hi,.ph-ic) .aic{width:40px!important;height:40px!important}
+.ch-mic .aic{width:28px!important;height:28px!important}
+.ch-phic .aic{width:56px!important;height:56px!important}
+/* on coloured cards a thin cream outline keeps the icon readable without a circle behind it */
+:is(.ur-hic,.act-hic,.ch-hic,.ch-mic) .aic{filter:drop-shadow(2px 0 0 #fbf3e6) drop-shadow(-2px 0 0 #fbf3e6) drop-shadow(0 2px 0 #fbf3e6) drop-shadow(0 -2px 0 #fbf3e6)}
+/* Read-track phrase packs: style A icons instead of emoji, no tile behind */
+.rp-e:has(>.aic){background:none!important}
+.rp-hd .rp-e .aic{width:52px;height:52px;filter:drop-shadow(2px 0 0 #fbf3e6) drop-shadow(-2px 0 0 #fbf3e6) drop-shadow(0 2px 0 #fbf3e6) drop-shadow(0 -2px 0 #fbf3e6)}
+.rp-row .rp-e .aic{width:32px;height:32px;display:block}
+.rp-row.lock .rp-e .aic{filter:grayscale(1);opacity:.55}
+.big-emoji .aic{width:72px;height:72px}

@@ -76,7 +76,7 @@ const endHTML=App=>{const {T,S}=App;const nx=readyKeys(S.completedLessons).find(
 const homeHTML=App=>{const {T,S}=App;const rk=readyKeys(S.completedLessons),o=DB.sess,mid=o&&rk.includes(o.k)&&o.n>0;const k=mid?o.k:rk[0];if(k===undefined)return '';const l=LS()[k],n=cardIdx(k).length;
  const name=T(l.t[0].replace(/^บท ?\d+:? ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
  return `<div class="act-home"><span class="act-new">${T('ใหม่ · พูดเอง','NEW · Active mode')}</span>
-  <div class="act-hrow"><span class="act-hic">${MIC}</span><div><div class="act-ht">${T(`บท ${k} กลับมาแล้ว รอบนี้พูดเอง`,`Lesson ${k} is back. Now you say it`)}</div><div class="act-hs">${name} · ${T(`ดูภาษาอังกฤษ แล้วพูดไทยเอง ${n} ประโยค`,`See the English, say ${n} phrases in Thai`)}</div></div></div>
+  <div class="act-hrow"><span class="act-hic">${(window.TEWTHAI_AIC&&window.TEWTHAI_AIC('speak')||MIC)}</span><div><div class="act-ht">${T(`บท ${k} กลับมาแล้ว รอบนี้พูดเอง`,`Lesson ${k} is back. Now you say it`)}</div><div class="act-hs">${name} · ${T(`ดูภาษาอังกฤษ แล้วพูดไทยเอง ${n} ประโยค`,`See the English, say ${n} phrases in Thai`)}</div></div></div>
   <button class="act-go" data-act-start="${k}">${mid?T(`ทำต่อ · บท ${k} (${o.n}/${o.total})`,`Continue Active · Lesson ${k} (${o.n}/${o.total})`):T(`เริ่มพูดเอง · บท ${k}`,`Start Active · Lesson ${k}`)}</button></div>`};
 
 // path: stars under a finished tile and a mic badge when Active is ready

@@ -74,7 +74,7 @@ const addHTML=App=>{const {T}=App;const ks=Object.keys(window.TEWTHAI_LESSONS||{
 
 // the home-screen entry card
 const homeHTML=App=>{const {T}=App;const n=dueCount(),has=Object.keys(DB.cards).length;
- return `<button class="rv-home ${n?'due':''}" id="rv-open"><span class="rv-hi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.3M4 4v4h4"/></svg></span><span class="rv-ht"><b>${T('ทบทวนวันนี้','Today\'s review')}</b><span>${n?T(`${n} ประโยครอทบทวน`,`${n} phrase${n===1?'':'s'} to review`):has?T('ทบทวนครบแล้ว เก่งมาก','All done for today'):T('เรียนจบบทแรกแล้วเริ่มทบทวนได้','Finish a lesson to start reviewing')}</span></span>${n?`<span class="rv-badge">${n}</span>`:''}</button>`};
+ return `<button class="rv-home ${n?'due':''}" id="rv-open"><span class="rv-hi" aria-hidden="true">${window.TEWTHAI_AIC&&window.TEWTHAI_AIC('review')||'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.3M4 4v4h4"/></svg>'}</span><span class="rv-ht"><b>${T('ทบทวนวันนี้','Today\'s review')}</b><span>${n?T(`${n} ประโยครอทบทวน`,`${n} phrase${n===1?'':'s'} to review`):has?T('ทบทวนครบแล้ว เก่งมาก','All done for today'):T('เรียนจบบทแรกแล้วเริ่มทบทวนได้','Finish a lesson to start reviewing')}</span></span>${n?`<span class="rv-badge">${n}</span>`:''}</button>`};
 
 // returns true when the click was handled
 const click=(b,App)=>{const {S,say,render}=App;

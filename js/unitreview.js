@@ -86,7 +86,7 @@ const endHTML=App=>{const {T}=App;const r=DB.res[A.u]||{},g=r.g||{};
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.3M4 4v4h4"/></svg>';
 const homeHTML=App=>{const {T,S}=App;if(S.track==='read')return '';const o=DB.sess,rs=readyUnits(S);const ui=o&&rs.includes(o.u)?o.u:rs[0];if(ui===undefined)return '';
  const mid=o&&o.u===ui&&(o.st>0||o.i>0);
- return `<div class="ur-home"><span class="ur-new">${T('ทวนท้ายยูนิต','Unit review')}</span><div class="ur-hrow"><span class="ur-hic">${ICON}</span><div><div class="ur-ht">${T(`ยูนิต ${ui+1} จบแล้ว ทวนเป็นเรื่องเดียว`,`Unit ${ui+1} done. Put it together`)}</div><div class="ur-hs">${name(ui,T)} · ${T('ไม่มีคำใหม่ · ฟัง พูดตาม เล่นบทบาท พูดเอง','No new words · listen, shadow, role-play, say it')}</div></div></div>
+ return `<div class="ur-home"><span class="ur-new">${T('ทวนท้ายยูนิต','Unit review')}</span><div class="ur-hrow"><span class="ur-hic">${(window.TEWTHAI_AIC&&window.TEWTHAI_AIC('trophy')||ICON)}</span><div><div class="ur-ht">${T(`ยูนิต ${ui+1} จบแล้ว ทวนเป็นเรื่องเดียว`,`Unit ${ui+1} done. Put it together`)}</div><div class="ur-hs">${name(ui,T)} · ${T('ไม่มีคำใหม่ · ฟัง พูดตาม เล่นบทบาท พูดเอง','No new words · listen, shadow, role-play, say it')}</div></div></div>
  <button class="ur-go" data-ur-start="${ui}">${mid?T(`ทำต่อ · ขั้นที่ ${o.st+1}/4`,`Continue · step ${o.st+1} of 4`):T('เริ่มทวน','Start the review')}</button></div>`};
 const hasReview=(ui,App)=>turns(ui,App).length>0;
 // the first finished unit whose review is not done yet: the path and Home point there before new lessons

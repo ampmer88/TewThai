@@ -130,7 +130,8 @@ const task=(c,T)=>{const t=atHome(c)?c.home:c.go;return T(t[0],t[1])};
 const ICO=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const FLAG=ICO('M5 21V4M5 4h11l-2 4 2 4H5'),MIC=ICO('M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3'),
  BOOK=ICO('M4 5h7v14H4zM13 5h7v14h-7z'),CAM=ICO('M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z');
-const icon=c=>isRead(c)?BOOK:atHome(c)?MIC:FLAG;
+const AI=(k,f)=>window.TEWTHAI_AIC&&window.TEWTHAI_AIC(k)||f;
+const icon=c=>isRead(c)?AI('read',BOOK):atHome(c)?AI('speak',MIC):AI('challenge',FLAG);
 const tripNote=T=>{const n=tripDay();return T(`โหมดทริป · วันที่ ${n} จาก ${TRIP_DAYS}`,`Trip mode · day ${n} of ${TRIP_DAYS}`)};
 
 // ---- Home ---------------------------------------------------------------------------------
@@ -187,7 +188,7 @@ const checkHTML=(App,c)=>{const {T}=App;
   <button class="btn sec ch-back" id="ch-brief">‹ ${T('ดูประโยคอีกครั้ง','See the lines again')}</button></section>`};
 const photoHTML=(App,c)=>{const {T}=App;
  return `<section class="card ch">${top(App,c)}<div class="ch-hero"><span class="ch-emo" aria-hidden="true">🎉</span><h2>${T('ภารกิจสำเร็จ!','Mission complete!')}</h2><div class="ch-xp">+${(DB.res[DB.last]||{}).xp||0} XP</div><p>${T('อยากใส่รูปในการ์ดไหม? ไม่ใส่ก็ได้','Want a photo on your card? You can skip it.')}</p></div>
-  <label class="ch-ph${photo?' has':''}">${photo?`<img src="${photo.src}" alt="">`:`<span class="ch-phic">${CAM}</span><b>${T('เลือกรูป','Choose a photo')}</b><span>${T('เช่น ขนมที่ซื้อ หรือร้านที่ไป','e.g. your snack, or the place you went')}</span>`}<input type="file" accept="image/*" id="ch-file" hidden></label>
+  <label class="ch-ph${photo?' has':''}">${photo?`<img src="${photo.src}" alt="">`:`<span class="ch-phic">${AI('camera',CAM)}</span><b>${T('เลือกรูป','Choose a photo')}</b><span>${T('เช่น ขนมที่ซื้อ หรือร้านที่ไป','e.g. your snack, or the place you went')}</span>`}<input type="file" accept="image/*" id="ch-file" hidden></label>
   <p class="ch-small">${T('รูปใช้ทำการ์ดเท่านั้น ไม่อัปโหลด ไม่เก็บไว้ในแอป และตัดข้อมูลตำแหน่งออก','The photo is only used for your card: it is not uploaded or kept in the app, and location data is removed.')}</p>
   <button class="btn ch-main" id="ch-make">${photo?T('ทำการ์ดของฉัน','Make my card'):T('ทำการ์ด (ไม่ใส่รูป)','Make my card without a photo')}</button>
   <div class="ch-row2">${photo?`<button class="btn sec" id="ch-nophoto">${T('เอารูปออก','Remove photo')}</button>`:''}<button class="ch-skip" id="ch-done">${T('ไม่ทำการ์ด','No card, thanks')}</button></div></section>`};
