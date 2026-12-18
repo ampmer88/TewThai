@@ -1171,3 +1171,9 @@ body.v-home main{padding-top:0}
 .tab[aria-pressed=false] .ic svg.tic{filter:grayscale(1);opacity:.7}
 :root[data-theme=dark] .tab[aria-pressed=false] .ic svg.tic{filter:grayscale(1) brightness(1.8);opacity:.75}
 .tab[aria-pressed=true] .ic svg.tic{transform:translateY(-1px)}
+/* lesson path: each tile shows its topic icon (style A); done tiles get a small tick badge, not-yet tiles are greyed */
+.mtile .li{width:58px;height:58px}
+.mtile.todo .li{filter:grayscale(1);opacity:.5}
+:root[data-theme=dark] .mtile.todo .li{filter:grayscale(1) brightness(1.6);opacity:.55}
+.mtile .li-ok{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;background:var(--uc);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
+.mtile .li-ok .gl{width:18px;height:18px}

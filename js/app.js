@@ -2,8 +2,12 @@
 (function(){
 const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpenL:new Set(),les:0,q:{i:0,ok:0,cur:null,ans:null},step:0,male:true,slow:(()=>{try{return localStorage.getItem('tewthai-slow')!=='0'}catch(e){return true}})(),ro:true,en:true,xp:0,pair:{n:0,ok:0,cur:null},rp:0,done:new Set(),completedLessons:new Set(),sfx:true,dk:{},ans:{ok:0,n:0},xp0:0,t0:0,tEnd:0,confetti:false};
 // remember the learner's settings (voice ครับ/ค่ะ, explanation language, karaoke, sound) between visits
-const PREF_KEY='tewthai-prefs';try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');for(const k of ['male','ro','en','sfx'])if(typeof p[k]==='boolean')S[k]=p[k]}catch(e){}
-let prefSaved='';const savePrefs=()=>{const v=JSON.stringify({male:S.male,ro:S.ro,en:S.en,sfx:S.sfx});if(v===prefSaved)return;prefSaved=v;try{localStorage.setItem(PREF_KEY,v)}catch(e){}};
+const PREF_KEY='tewthai-prefs';try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');for(const k of ['male','ro','en','sfx'])if(typeof p[k]==='boolean')S[k]=p[k];if(['auto','light','dark'].includes(p.theme))S.theme=p.theme}catch(e){}
+// Light / dark: 'auto' follows the phone; the page always gets data-theme so every dark rule applies the same way
+const DARKQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+const applyTheme=()=>{const t=S.theme&&S.theme!=='auto'?S.theme:(DARKQ&&DARKQ.matches?'dark':'light');document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1c1512':'#d42a1f'};
+if(!S.theme)S.theme='auto';applyTheme();DARKQ&&DARKQ.addEventListener&&DARKQ.addEventListener('change',()=>{if(S.theme==='auto')applyTheme()});
+let prefSaved='';const savePrefs=()=>{const v=JSON.stringify({male:S.male,ro:S.ro,en:S.en,sfx:S.sfx,theme:S.theme});if(v===prefSaved)return;prefSaved=v;try{localStorage.setItem(PREF_KEY,v)}catch(e){}};
 // XP and finished lessons are kept on this device
 const PROG_KEY='tewthai-progress';
 try{S.track=localStorage.getItem('tewthai-track')}catch(e){S.track=null}
@@ -89,6 +93,7 @@ const settingsHTML=()=>{const seg=(on,id,lab)=>`<button class="sg" id="${id}" ar
  ${CH()?CH().settingsRow(App):''}
  <div class="srow"><span>${T('ฉันพูดเป็น','I speak as')}</span><div class="seg">${seg(S.male,'tg-m',T('ผู้ชาย · ครับ','Male · ครับ'))}${seg(!S.male,'tg-f',T('ผู้หญิง · ค่ะ','Female · ค่ะ'))}</div></div>
  <div class="srow"><span>${T('คำอธิบายเป็น','Explanations in')}</span><div class="seg"><button class="sg" id="tg-lang" aria-pressed="${!S.en}">ไทย</button><button class="sg" id="tg-lang2" aria-pressed="${S.en}">English</button></div></div>
+ <div class="srow"><span>${T('สีหน้าจอ','Screen')}</span><div class="seg">${seg(S.theme==='auto','tg-th-auto',T('ตามเครื่อง','Auto'))}${seg(S.theme==='light','tg-th-light',T('สว่าง','Light'))}${seg(S.theme==='dark','tg-th-dark',T('มืด','Dark'))}</div></div>
  ${sw('tg-slow',S.slow,T('เสียงพูดช้า','Slow voice'))}${sw('tg-ro',S.ro,T('คำอ่านแบบคาราโอเกะ','Karaoke (romanization)'))}${sw('tg-sfx',S.sfx,T('เสียงเอฟเฟกต์','Sound effects'))}
 </div>`};
 
@@ -149,7 +154,7 @@ const unitPathHTML=(u,ui,nk)=>{const ks=u.keys.filter(k=>LES[k]);
  const urBlock=UR()&&UR().pending(S),tiles=pts.map(p=>{const done=S.completedLessons.has(p.k),isNext=p.k===nk&&!(urBlock>=0&&urBlock<ui),l=LES[p.k];
   const cls=done?'done':isNext?'next':'todo';
   const last=p===pts[pts.length-1];
-  const icon=done?GLYPH.check:isNext?GLYPH.play:p.k===0?GLYPH.sound:last?GLYPH.bolt:GLYPH.chat;
+  const li=window.TEWTHAI_LICON&&window.TEWTHAI_LICON(p.k),icon=li?li+(done?`<span class="li-ok">${GLYPH.check}</span>`:''):done?GLYPH.check:isNext?GLYPH.play:p.k===0?GLYPH.sound:last?GLYPH.bolt:GLYPH.chat;
   const name=T(l.t[0].replace(/^บท ?\d+ ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
   const pop=S.pop===p.k?`<div class="mpop" style="top:${p.y+TILE/2+18}px;left:${Math.min(Math.max(p.x-130,0),PATH_W-260)}px"><i style="left:${p.x-Math.min(Math.max(p.x-130,0),PATH_W-260)}px"></i><div class="mp-n">${T('บท','Lesson')} ${p.k}${done?' · '+T('เรียนจบแล้ว','done'):''}</div><div class="mp-t">${name}</div><div class="mp-s">${T(l.s[0],l.s[1])}</div><button class="btn mp-go" data-open-lesson="${p.k}">${done?T('เรียนอีกครั้ง','Practise again'):T('เริ่มเรียน','Start')}</button>${ACT()?ACT().popExtra(p.k,S.completedLessons,T):''}</div>`:'';
   return `${isNext?`<div class="mstart" style="left:${p.x}px;top:${p.y-TILE/2-44}px">${T('เริ่ม','START')}</div>`:''}<button class="mtile ${cls}" style="left:${p.x}px;top:${p.y}px" data-pop="${p.k}" aria-expanded="${S.pop===p.k}" aria-label="${T('บท','Lesson')} ${p.k}: ${name}${done?' ✓':''}">${icon}</button>${ACT()?ACT().tileExtra(p.k,S.completedLessons,p.x,p.y,S.pop===p.k):''}${pop}`}).join('');
@@ -321,7 +326,7 @@ document.addEventListener('click',e=>{
  if(b.id==='tg-m'){S.male=true;window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(true);return render()} if(b.id==='tg-f'){S.male=false;window.TEWTHAI_CLIPS&&window.TEWTHAI_CLIPS.preload(false);return render()}
  if(b.id==='tg-slow'){S.slow=!S.slow;try{localStorage.setItem('tewthai-slow',S.slow?'1':'0')}catch(e){}if(window.TEWTHAI_CLIPS)window.TEWTHAI_CLIPS.rate=VOICE_RATE();return render()} if(b.id==='tg-ro'){S.ro=!S.ro;return render()} if(b.id==='tg-sfx'){S.sfx=!S.sfx;return render()}
  if(b.dataset.dkdir||b.dataset.dkall!==undefined){const w=b.closest('.deckwrap');if(!w)return;const st=S.dk[w.dataset.dk];if(!st)return;
-  if(b.dataset.dkdir)st.i=Math.max(0,st.i+ +b.dataset.dkdir);else st.all=!st.all;render();return} if(b.id==='tg-lang'||b.id==='tg-lang2'){S.en=b.id==='tg-lang2';return render()}
+  if(b.dataset.dkdir)st.i=Math.max(0,st.i+ +b.dataset.dkdir);else st.all=!st.all;render();return} if(b.id==='tg-lang'||b.id==='tg-lang2'){S.en=b.id==='tg-lang2';return render()} if(b.id&&b.id.startsWith('tg-th-')){S.theme=b.id.slice(6);applyTheme();return render()}
  if(b.dataset.say)return say(b.dataset.say,b);
  if(b.id==='playreal'){const C=data().casual||[];(async()=>{for(const c of C){await say(c.v);await say(fill(c.m));}})();return}
  if(b.id==='playall'){const RP=data().RP;(async()=>{for(const r of RP){await say(r.v);await say(fill(r.o[0][0]));}})();return}
