@@ -196,7 +196,7 @@ const conversationsHTML=()=>{const nk=nextLessonKey(),op=convOpen();
   return `<div class="cunit ${open?'open':''}" style="--uc:${u.color}">
    <button class="cu-h" data-cunit="${ui}" aria-expanded="${open}"><span class="cu-t"><span class="cu-n">${T('ยูนิต','Unit')} ${ui+1} · ${dn}/${ks.length} ${T('เรียนจบ','done')}</span><span class="cu-h2">${T(u.title[0].replace(/^ยูนิต \d+ /,''),u.title[1].replace(/^Unit \d+ /,''))}</span></span>${open?`<span class="mb-r" style="--p:${pct}%"><span>${pct}%</span></span>`:chev}</button>
    ${open?`<div class="cu-list">${ks.map(k=>{const l=LES[k],done=S.completedLessons.has(k),isNext=k===nk,name=T(l.t[0].replace(/^บท ?\d+ ?/,''),l.t[1].replace(/^Lesson \d+:? ?/,''));
-    return `<button class="cl ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><span class="cl-i">${done?'✓':k}</span><span class="cl-t">${done?k+' · ':''}${name}<span class="cl-s">${T(l.s[0],l.s[1])}</span></span>${isNext?`<span class="cl-go">${T('เรียนต่อ','Continue')}</span>`:''}</button>`}).join('')}</div>`:''}
+    return `<button class="cl ${done?'done':''} ${isNext?'next':''}" data-open-lesson="${k}"><span class="cl-i">${done?'✓':k}</span><span class="cl-t">${done?k+' · ':''}${name}</span>${isNext?`<span class="cl-go">${T('เรียนต่อ','Continue')}</span>`:''}</button>`}).join('')}</div>`:''}
   </div>`}).join('')}`};
 
 // Vocabulary: search box + unit chips + one flat list per lesson (no nested accordions).
