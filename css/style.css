@@ -1177,3 +1177,8 @@ body.v-home main{padding-top:0}
 :root[data-theme=dark] .mtile.todo .li{filter:grayscale(1) brightness(1.6);opacity:.55}
 .mtile .li-ok{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;background:var(--uc);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg)}
 .mtile .li-ok .gl{width:18px;height:18px}
+/* style D trial on lessons 1-2: one colour = the tile's text colour; small cut-outs use the tile colour */
+.mtile .li.ld{width:46px;height:46px}
+.mtile.done .li.ld{--tb:var(--uc)}
+.mtile.next .li.ld{--tb:var(--gold)}
+.mtile.todo .li.ld{--tb:light-dark(#e6d8c4,#2c231e);filter:none;opacity:1}
