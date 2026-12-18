@@ -5,8 +5,10 @@ const S={view:'home',studySub:'conversations',vOpenU:new Set(),cOpenU:null,vOpen
 const PREF_KEY='tewthai-prefs';try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');for(const k of ['male','ro','en','sfx'])if(typeof p[k]==='boolean')S[k]=p[k];if(['auto','light','dark'].includes(p.theme))S.theme=p.theme}catch(e){}
 // Light / dark: 'auto' follows the phone; the page always gets data-theme so every dark rule applies the same way
 const DARKQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-const applyTheme=()=>{const t=S.theme&&S.theme!=='auto'?S.theme:(DARKQ&&DARKQ.matches?'dark':'light');document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1c1512':'#d42a1f'};
-if(!S.theme)S.theme='auto';applyTheme();DARKQ&&DARKQ.addEventListener&&DARKQ.addEventListener('change',()=>{if(S.theme==='auto')applyTheme()});
+const applyTheme=()=>{const t=S.theme&&S.theme!=='auto'?S.theme:(DARKQ&&DARKQ.matches?'dark':'light');document.documentElement.style.colorScheme=t;document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1c1512':'#d42a1f'};
+if(!S.theme)S.theme='auto';applyTheme();
+// The page that hosts the app can set its own light/dark on <html>; when the learner picked Light or Dark, put their choice back
+new MutationObserver(()=>{if(S.theme&&S.theme!=='auto'&&document.documentElement.dataset.theme!==S.theme)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});DARKQ&&DARKQ.addEventListener&&DARKQ.addEventListener('change',()=>{if(S.theme==='auto')applyTheme()});
 let prefSaved='';const savePrefs=()=>{const v=JSON.stringify({male:S.male,ro:S.ro,en:S.en,sfx:S.sfx,theme:S.theme});if(v===prefSaved)return;prefSaved=v;try{localStorage.setItem(PREF_KEY,v)}catch(e){}};
 // XP and finished lessons are kept on this device
 const PROG_KEY='tewthai-progress';
