@@ -94,7 +94,7 @@ const settingsHTML=()=>{const seg=(on,id,lab)=>`<button class="sg" id="${id}" ar
  <div class="srow"><span>${T('เส้นทาง','My path')}</span><div class="seg">${seg(S.track!=='read','tg-trs',T('พูด','Speak'))}${seg(S.track==='read','tg-trr',T('อ่าน','Read'))}</div></div>
  ${CH()?CH().settingsRow(App):''}
  <div class="srow"><span>${T('ฉันพูดเป็น','I speak as')}</span><div class="seg">${seg(S.male,'tg-m',T('ผู้ชาย · ครับ','Male · ครับ'))}${seg(!S.male,'tg-f',T('ผู้หญิง · ค่ะ','Female · ค่ะ'))}</div></div>
- <div class="srow"><span>${T('คำอธิบายเป็น','Explanations in')}</span><div class="seg"><button class="sg" id="tg-lang" aria-pressed="${!S.en}">ไทย</button><button class="sg" id="tg-lang2" aria-pressed="${S.en}">English</button></div></div>
+ <div class="srow"><span>${T('คำอธิบายเป็น','Explanations in')}</span><div class="seg"><button class="sg" id="tg-lang" aria-pressed="${!S.en}">Thai</button><button class="sg" id="tg-lang2" aria-pressed="${S.en}">English</button></div></div>
  <div class="srow"><span>${T('สีหน้าจอ','Screen')}</span><div class="seg">${seg(S.theme==='auto','tg-th-auto',T('ตามเครื่อง','Auto'))}${seg(S.theme==='light','tg-th-light',T('สว่าง','Light'))}${seg(S.theme==='dark','tg-th-dark',T('มืด','Dark'))}</div></div>
  ${sw('tg-slow',S.slow,T('เสียงพูดช้า','Slow voice'))}${sw('tg-ro',S.ro,T('คำอ่านแบบคาราโอเกะ','Karaoke (romanization)'))}${sw('tg-sfx',S.sfx,T('เสียงเอฟเฟกต์','Sound effects'))}
 </div>`};

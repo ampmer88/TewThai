@@ -75,6 +75,9 @@ function parseArgs(argv) {
   return o;
 }
 
+// Lines the voice misreads are recorded from another spelling but kept under their own text.
+const SPOKEN = JSON.parse(await readFile(path.join(ROOT, "tools", "spoken-overrides.json"), "utf8"));
+
 async function main() {
   const opt = parseArgs(process.argv.slice(2));
   const lines = JSON.parse(await readFile(path.join(ROOT, "tools", "lines.json"), "utf8"));
@@ -101,7 +104,7 @@ async function main() {
       while (i < todo.length) {
         const [t, id] = todo[i++];
         try {
-          await writeFile(path.join(dir, `${id}.mp3`), await tts(key, VOICES[v], t));
+          await writeFile(path.join(dir, `${id}.mp3`), await tts(key, VOICES[v], SPOKEN[t] || t));
           manifest[t] = id; done++;
           if (done % 25 === 0) { await save(); console.log(`  ${v}: ${done}/${todo.length}`); }
         } catch (e) {
